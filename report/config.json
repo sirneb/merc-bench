@@ -1,5 +1,5 @@
 {
-  "dates": "2026-07-25 → 2026-07-26 (Fable 5.1: 2026-09-01 → 2026-09-02; Opus 5.5: 2026-09-26; Sonnet 5.5 + hard tier T13–T15: 2026-09-27 → 2026-10-03; Haiku 5.5: 2026-10-08)",
+  "dates": "2026-07-25 → 2026-07-26 (Fable 5.1: 2026-09-01 → 2026-09-02; Opus 5.5: 2026-09-26; Sonnet 5.5 + hard tier T13–T15: 2026-09-27 → 2026-10-03; Haiku 5.5: 2026-10-08; Fable 5.2: 2026-11-28)",
   "models": [
     {
       "family": "haiku",
@@ -65,6 +65,13 @@
       "model_id": "claude-fable-5-1",
       "color": "var(--fable51)",
       "price": "$10/$50"
+    },
+    {
+      "family": "fable52",
+      "name": "Fable 5.2",
+      "model_id": "claude-fable-5-2",
+      "color": "var(--fable52)",
+      "price": "$8/$40"
     }
   ]
 }

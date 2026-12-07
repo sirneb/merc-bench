@@ -1,0 +1,41 @@
+{
+ "task": "T4",
+ "model": "claude-fable-5-2",
+ "family": "fable52",
+ "effort": "high",
+ "sample": "cc1",
+ "harness": "claude-code",
+ "date": "2026-11-28",
+ "answer": {
+  "text": "Meanwhile modern applications lean heavily on databases, and every query costs time. A cache stores frequent results in memory, letting servers answer repeated requests quickly; this simple layer reduces load, shortens latency, and keeps users happy during bursts of traffic.\n\nHowever tempting, speed carries hidden costs. Stored copies can drift away from the truth when underlying rows change, so engineers must choose an invalidation strategy with care. Some teams expire each cached entry after a fixed interval; others purge entries whenever a write occurs. Neither approach is perfect, and stale data occasionally slips through anyway.\n\nAlong this path, a good plan starts small. Pick a hot lookup, hold its output in RAM, and watch your charts. If load drops and nothing fails, grow slowly; if bugs show up, roll back fast and study logs.\n\nFinally treat every cache as a promise: measure cache hits, tune the cache size, and document what you have done."
+ },
+ "usage": {
+  "input": 2,
+  "cache_write": 2122,
+  "cache_read": 3069,
+  "output": 2826
+ },
+ "duration_s": 26.2,
+ "cost_usd": 0.1476,
+ "cost_basis": "standard list prices, USD/MTok",
+ "cost_estimated": false,
+ "notes": "",
+ "cli": {
+  "attempts": [
+   {
+    "served": [
+     "claude-fable-5-2"
+    ],
+    "stop_reason": "end_turn",
+    "tools": "disabled",
+    "num_turns": 1,
+    "thinking_tokens": 2498,
+    "total_cost_usd": 0.1476218
+   }
+  ],
+  "served_models": [
+   "claude-fable-5-2"
+  ],
+  "total_cost_usd": 0.1476
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "task": "T4",
+ "model": "claude-fable-5-2",
+ "family": "fable52",
+ "effort": "max",
+ "sample": "cc2",
+ "harness": "claude-code",
+ "date": "2026-11-28",
+ "answer": {
+  "text": "Meanwhile modern applications lean on database caching to answer repeated queries quickly. A cache keeps frequently requested rows in memory, so the system avoids slow disk reads; response times fall, load drops, and users notice pages arriving almost at once.\n\nHowever fast a cache seems, it brings real risks. Stale data appears when the source table changes but the cached copy does not; teams must therefore choose expiry times and invalidation rules with care. Memory is finite, so eviction policies decide which entries stay and which entries leave when space runs short under heavy traffic.\n\nAlong with good hit ratios, a solid plan also wants monitoring. Track how much RAM is in play, how long lookups run, and how many calls miss. Graphs and logs show if anything is going wrong, so staff can act fast.\n\nFinally treat the cache as a helper, never the source of truth; test cache rules before calling the work done."
+ },
+ "usage": {
+  "input": 2,
+  "cache_write": 2570,
+  "cache_read": 3069,
+  "output": 6042
+ },
+ "duration_s": 49.4,
+ "cost_usd": 0.2834,
+ "cost_basis": "standard list prices, USD/MTok",
+ "cost_estimated": false,
+ "notes": "",
+ "cli": {
+  "attempts": [
+   {
+    "served": [
+     "claude-fable-5-2"
+    ],
+    "stop_reason": "end_turn",
+    "tools": "disabled",
+    "num_turns": 1,
+    "thinking_tokens": 5734,
+    "total_cost_usd": 0.28342979999999995
+   }
+  ],
+  "served_models": [
+   "claude-fable-5-2"
+  ],
+  "total_cost_usd": 0.2834
+ }
+}

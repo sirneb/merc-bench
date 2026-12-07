@@ -1,0 +1,41 @@
+{
+ "task": "T4",
+ "model": "claude-fable-5-2",
+ "family": "fable52",
+ "effort": "low",
+ "sample": "cc2",
+ "harness": "claude-code",
+ "date": "2026-11-28",
+ "answer": {
+  "text": "Meanwhile, modern applications lean heavily on a database cache to keep response times low. Storing frequent query results in memory avoids repeated disk reads, which reduces load on the primary server and lets many more users be served at once.\n\nHowever, a cache is only useful when its contents stay correct. Stale entries can mislead users; invalidation must be planned with care. Some teams expire records after a fixed interval; others remove them whenever the underlying rows change. Each approach trades freshness against speed, and the right choice depends on how the data is used.\n\nAlong with this, a good plan looks at RAM limits and at traffic growth. Tools for this sit in front of a main SQL host, holding hot rows for quick lookups. Monitoring hit ratios will show if tuning is working or if capacity is running short.\n\nFinally, measure before tuning cache; a cache that is never monitored becomes a liability, and cache work is never done."
+ },
+ "usage": {
+  "input": 2,
+  "cache_write": 2579,
+  "cache_read": 3069,
+  "output": 2019
+ },
+ "duration_s": 19.7,
+ "cost_usd": 0.1227,
+ "cost_basis": "standard list prices, USD/MTok",
+ "cost_estimated": false,
+ "notes": "",
+ "cli": {
+  "attempts": [
+   {
+    "served": [
+     "claude-fable-5-2"
+    ],
+    "stop_reason": "end_turn",
+    "tools": "disabled",
+    "num_turns": 1,
+    "thinking_tokens": 1709,
+    "total_cost_usd": 0.12265380000000001
+   }
+  ],
+  "served_models": [
+   "claude-fable-5-2"
+  ],
+  "total_cost_usd": 0.1227
+ }
+}

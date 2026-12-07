@@ -14,27 +14,27 @@
       <tr><td>Everyday features, tests, routine review</td>
         <td><span class="chip" style="color:var(--sonnet);background:var(--good-bg)">Sonnet @ medium</span> / <span class="chip" style="color:var(--sonnet55);background:var(--good-bg)">Sonnet 5.5 @ medium</span></td>
         <td class="alt">Sonnet @ low</td><td class="alt">Sonnet 5.5 @ xhigh ($1.29, replicated-clean on the ten saturated tasks)</td>
-        <td class="alt">F1/F8; classic-pattern review saturates (T9) in every replicate, Opus 5.5, Fable 5.1 and Sonnet 5.5 included</td></tr>
+        <td class="alt">F1/F8; classic-pattern review saturates (T9) in every replicate, Opus 5.5, Fable 5.1, Fable 5.2 and Sonnet 5.5 included</td></tr>
       <tr><td>Subtle/novel-semantics review, security reads</td>
         <td><span class="chip" style="color:var(--opus);background:var(--good-bg)">Opus 5 @ low–med</span> / <span class="chip" style="color:var(--sonnet55);background:var(--good-bg)">Sonnet 5.5 @ low</span></td>
-        <td class="alt">Sonnet 5.5 @ low ($0.56 sweep)</td><td class="alt">Fable 5.1 @ xhigh</td>
-        <td class="alt">E: Opus 5, Opus 5.5, Sonnet 5.5, Fable 5 and Fable 5.1 all 5/5 at every effort; Sonnet 5 crosses only at high; Opus 4.8 stalls at 4/5 until xhigh (both generations); key on bug novelty — T9 saturates</td></tr>
+        <td class="alt">Sonnet 5.5 @ low ($0.56 sweep)</td><td class="alt">Fable 5.2 @ high</td>
+        <td class="alt">E: Opus 5, Opus 5.5, Sonnet 5.5, Fable 5, Fable 5.1 and Fable 5.2 all 5/5 at every effort; Sonnet 5 crosses only at high; Opus 4.8 stalls at 4/5 until xhigh (both generations); key on bug novelty — T9 saturates</td></tr>
       <tr><td>Exact analysis over big inputs (logs, ledgers, audits)</td>
         <td><span class="chip" style="color:var(--sonnet55);background:var(--good-bg)">Sonnet 5.5 @ xhigh</span> / <span class="chip" style="color:var(--opus);background:var(--good-bg)">Opus 5 @ medium</span> — or any tier + tools</td>
         <td class="alt">Sonnet 5.5 @ xhigh ($1.29, 9 min, clean twice on the ten saturated tasks) · Opus 5.5 @ medium ($2.14, 5 min)</td><td class="alt">Opus 5.5 @ high for long exact simulation (F9); avoid the Haiku tier entirely (Haiku 5.5 never holds the ledger)</td>
-        <td class="alt">T3/F2: the wall; Opus 5 ≥medium, Opus 5.5 ≥medium, Fable 5.1 ≥low, Sonnet 5.5 ≥xhigh, Sonnet@max and Fable@max held it clean twice. Over all 13 tasks only Opus 5.5 (≥xhigh) and Fable 5.1 (≥xhigh) are ever clean; Opus 5.5 ≥high holds the three simulations</td></tr>
+        <td class="alt">T3/F2: the wall; Opus 5 ≥medium, Opus 5.5 ≥medium, Fable 5.1 ≥low, Fable 5.2 ≥low, Sonnet 5.5 ≥xhigh, Sonnet@max and Fable@max held it clean twice. Over all 13 tasks only Opus 5.5 (≥xhigh), Fable 5.2 (high and max) and Fable 5.1 (≥xhigh) are ever clean; Opus 5.5 ≥high holds the three simulations</td></tr>
       <tr><td>Hard debugging, unknown root cause</td>
         <td><span class="chip" style="color:var(--opus55);background:var(--good-bg)">Opus 5.5 @ high</span></td>
-        <td class="alt">Opus 5 @ medium</td><td class="alt">Fable 5.1 @ xhigh</td>
-        <td class="alt">extrapolated from E/T3 walls: "didn't know → tier/generation", now backed by the simulations, where Opus 5.5 @ high is the cheapest config clean on all three (F9); Fable 5.1@xhigh is the cheapest clean Fable-tier config ($19.61 for the 13 tasks)</td></tr>
+        <td class="alt">Opus 5 @ medium</td><td class="alt">Fable 5.2 @ high</td>
+        <td class="alt">extrapolated from E/T3 walls: "didn't know → tier/generation", now backed by the simulations, where Opus 5.5 @ high is the cheapest config clean on all three (F9); Fable 5.2@high is the cheapest clean Fable-tier config ($10.81 for the 13 tasks, against Fable 5.1@xhigh's $19.61) and the fastest clean sweep in the grid (28 min)</td></tr>
       <tr><td>Quick logic checks, invariants, scheduling math</td>
         <td><span class="chip" style="color:var(--sonnet);background:var(--good-bg)">Sonnet @ low</span></td>
         <td class="alt">Haiku 5.5 @ low (both puzzle sets clean at every effort)</td><td class="alt">Opus 5 / Opus 5.5 @ any</td>
-        <td class="alt">F4/T5B: Haiku 4.5 solves the set at low–medium and collapses at high; Haiku 5.5, Opus 5 and Opus 5.5 perfect at every effort (Fable 5.1@medium and Sonnet 5.5@low each dropped one T5B cell once)</td></tr>
+        <td class="alt">F4/T5B: Haiku 4.5 solves the set at low–medium and collapses at high; Haiku 5.5, Opus 5, Opus 5.5 and Fable 5.2 perfect at every effort (Fable 5.1@medium and Sonnet 5.5@low each dropped one T5B cell once)</td></tr>
       <tr><td>Long-horizon autonomy, large migrations</td>
         <td><span class="chip" style="color:var(--opus55);background:var(--good-bg)">Opus 5.5 @ high</span></td>
-        <td class="alt">Opus 5.5 @ medium</td><td class="alt">Fable 5.1 @ xhigh</td>
-        <td class="alt"><span class="verdict unk">LONG-HORIZON NOT MEASURED</span> but the three simulations are the closest proxy: Opus 5.5 is the only model clean on all three long simulations in both replicates (from high, $2.37/13 min); Fable 5.1 matches it only from xhigh at 4–5× the price; Opus 5 and Fable 5 collapse on cold-chain in one of two runs (F9)</td></tr>
+        <td class="alt">Opus 5.5 @ medium</td><td class="alt">Fable 5.2 @ high</td>
+        <td class="alt"><span class="verdict unk">LONG-HORIZON NOT MEASURED</span> but the three simulations are the closest proxy: Opus 5.5 is the cheapest model clean on all three long simulations in both replicates (from high, $2.37/13 min); Fable 5.2 matches it at high and max for 2.6× the price or more, holds cold-chain and Quarry Duel at every effort, but slips on TALLY-12 at low, medium and xhigh; Fable 5.1 matches it only from xhigh at 4–5× the price; Opus 5 and Fable 5 collapse on cold-chain in one of two runs (F9)</td></tr>
       <tr><td>Quick factual Q&amp;A, lookups, summaries, everyday writing</td>
         <td><span class="chip" style="color:var(--haiku55);background:var(--good-bg)">Haiku 5.5 @ low</span> / <span class="chip" style="color:var(--sonnet);background:var(--good-bg)">Sonnet @ low</span></td>
         <td class="alt">—</td><td class="alt">Sonnet @ medium</td>

@@ -1,0 +1,41 @@
+{
+ "task": "T4",
+ "model": "claude-fable-5-2",
+ "family": "fable52",
+ "effort": "low",
+ "sample": "cc1",
+ "harness": "claude-code",
+ "date": "2026-11-28",
+ "answer": {
+  "text": "Meanwhile, modern applications lean heavily on databases, and every query costs time. A cache stores frequent results in memory, so repeated requests return quickly. This idea reduces load on disks, shortens response times, and keeps users happy during traffic periods.\n\nHowever, speed brings risk. When the underlying data changes, a cached copy becomes stale; readers may then see outdated values. Engineers respond with expiration timers, explicit invalidation, and write-through strategies. Each approach trades freshness against complexity; none is free. Choosing wisely requires knowing how often data changes and how much staleness the business can tolerate.\n\nAlong with that, monitoring is vital. Track hit ratios, lag, and RAM consumption daily. A low hit ratio signals a poorly built plan; a high ratio shows that your approach is working, saving costly disk trips.\n\nFinally, treat the cache as a helper, never truth. Measure cache hits, test cache failures, and consider the job done."
+ },
+ "usage": {
+  "input": 2,
+  "cache_write": 1670,
+  "cache_read": 3069,
+  "output": 1865
+ },
+ "duration_s": 18.2,
+ "cost_usd": 0.1019,
+ "cost_basis": "standard list prices, USD/MTok",
+ "cost_estimated": false,
+ "notes": "",
+ "cli": {
+  "attempts": [
+   {
+    "served": [
+     "claude-fable-5-2"
+    ],
+    "stop_reason": "end_turn",
+    "tools": "disabled",
+    "num_turns": 1,
+    "thinking_tokens": 1530,
+    "total_cost_usd": 0.10194980000000001
+   }
+  ],
+  "served_models": [
+   "claude-fable-5-2"
+  ],
+  "total_cost_usd": 0.1019
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "task": "T4",
+ "model": "claude-fable-5-2",
+ "family": "fable52",
+ "effort": "high",
+ "sample": "cc2",
+ "harness": "claude-code",
+ "date": "2026-11-28",
+ "answer": {
+  "text": "Meanwhile modern applications lean heavily on databases, and every repeated query costs time. A cache stores recent results in memory, so later requests return quickly without touching disk. This simple idea reduces load, shortens latency, and keeps impatient users happy.\n\nHowever caching is never free; stale data is the classic danger. When a row changes, the cached copy must be refreshed or removed, and choosing that moment is hard. Short expiry times limit staleness but lower hit rates; long ones do the opposite. Teams must measure real workloads before tuning anything, since guesses usually mislead.\n\nAlong with that, good monitoring is vital. Track hit ratios, RAM footprint, and slow lookups daily. If a hot row falls out too soon, bump its duration; if RAM runs low, trim old rows first. Small, cautious shifts usually bring big gains.\n\nFinally treat every cache as a helper, never the truth. Clear caches safely, test cache failures, and you are done."
+ },
+ "usage": {
+  "input": 2,
+  "cache_write": 2576,
+  "cache_read": 3069,
+  "output": 2831
+ },
+ "duration_s": 26.6,
+ "cost_usd": 0.1551,
+ "cost_basis": "standard list prices, USD/MTok",
+ "cost_estimated": false,
+ "notes": "",
+ "cli": {
+  "attempts": [
+   {
+    "served": [
+     "claude-fable-5-2"
+    ],
+    "stop_reason": "end_turn",
+    "tools": "disabled",
+    "num_turns": 1,
+    "thinking_tokens": 2497,
+    "total_cost_usd": 0.1550858
+   }
+  ],
+  "served_models": [
+   "claude-fable-5-2"
+  ],
+  "total_cost_usd": 0.1551
+ }
+}
