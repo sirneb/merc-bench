@@ -1,0 +1,41 @@
+{
+ "task": "T4",
+ "model": "claude-fable-5-2",
+ "family": "fable52",
+ "effort": "xhigh",
+ "sample": "cc1",
+ "harness": "claude-code",
+ "date": "2026-11-28",
+ "answer": {
+  "text": "Meanwhile modern applications keep asking databases the same questions again and again. A cache answers those repeated questions from memory, sparing the disk and the query planner. Cached reads become faster, load drops, and users notice pages appearing almost instantly.\n\nHowever fast a cache feels, it can lie. Cached results grow stale when the underlying rows change; invalidation is the hard part. Teams choose between expiry timers, explicit purges on write, and write-through designs. Each option trades freshness against complexity, and a poorly tuned policy may serve wrong answers confidently for hours before anyone notices.\n\nAlong with quick lookups, a good caching plan also asks for monitoring. Track hit ratios, RAM consumption, and how long data stays valid. A low hit ratio signals a faulty layout; a high ratio with poor accuracy signals old data. Adjust capacity gradually, and always confirm your assumptions with actual traffic.\n\nFinally treat every cache as a promise; measure it, tune it, and document it until the work is truly done."
+ },
+ "usage": {
+  "input": 2,
+  "cache_write": 2577,
+  "cache_read": 3069,
+  "output": 5510
+ },
+ "duration_s": 46.6,
+ "cost_usd": 0.2623,
+ "cost_basis": "standard list prices, USD/MTok",
+ "cost_estimated": false,
+ "notes": "",
+ "cli": {
+  "attempts": [
+   {
+    "served": [
+     "claude-fable-5-2"
+    ],
+    "stop_reason": "end_turn",
+    "tools": "disabled",
+    "num_turns": 1,
+    "thinking_tokens": 5155,
+    "total_cost_usd": 0.2622618
+   }
+  ],
+  "served_models": [
+   "claude-fable-5-2"
+  ],
+  "total_cost_usd": 0.2623
+ }
+}

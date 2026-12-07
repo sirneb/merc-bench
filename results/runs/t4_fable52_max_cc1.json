@@ -1,0 +1,41 @@
+{
+ "task": "T4",
+ "model": "claude-fable-5-2",
+ "family": "fable52",
+ "effort": "max",
+ "sample": "cc1",
+ "harness": "claude-code",
+ "date": "2026-11-28",
+ "answer": {
+  "text": "Meanwhile modern applications lean heavily on database caching to stay fast. A cache keeps frequently requested results in memory, so repeated queries skip slow disk reads entirely; response times drop, servers breathe easier, and users notice the difference almost immediately.\n\nHowever stale data is the classic danger. When the underlying rows change, a cached copy may linger and mislead readers; teams therefore choose an invalidation strategy with care. Some expire entries after a fixed interval, others purge them on every write, and many combine both approaches so the cache stays reasonably fresh without costly rebuilding.\n\nAlong with invalidation, capacity planning is vital. RAM is costly and cannot hold all rows, so a good policy drops cold data first and holds on to hot data; monitoring hit ratios will show if this tuning is working or if limits should grow.\n\nFinally measure everything: track cache hits, watch memory, and review cache settings regularly, because tuning a database is never done."
+ },
+ "usage": {
+  "input": 2,
+  "cache_write": 2586,
+  "cache_read": 3069,
+  "output": 8743
+ },
+ "duration_s": 72.8,
+ "cost_usd": 0.3917,
+ "cost_basis": "standard list prices, USD/MTok",
+ "cost_estimated": false,
+ "notes": "",
+ "cli": {
+  "attempts": [
+   {
+    "served": [
+     "claude-fable-5-2"
+    ],
+    "stop_reason": "end_turn",
+    "tools": "disabled",
+    "num_turns": 1,
+    "thinking_tokens": 8412,
+    "total_cost_usd": 0.39172580000000007
+   }
+  ],
+  "served_models": [
+   "claude-fable-5-2"
+  ],
+  "total_cost_usd": 0.3917
+ }
+}

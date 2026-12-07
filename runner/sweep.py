@@ -29,6 +29,7 @@ GRID = [
     ("opus55", "claude-opus-5-5", ["low", "medium", "high"]),
     ("fable", "claude-fable-5", ["low", "medium", "high"]),
     ("fable51", "claude-fable-5-1", ["low", "medium", "high"]),
+    ("fable52", "claude-fable-5-2", ["low", "medium", "high"]),
     ("haiku55", "claude-haiku-5-5", ["xhigh"]),
     ("sonnet", "claude-sonnet-5", ["xhigh"]),
     ("sonnet55", "claude-sonnet-5-5", ["xhigh"]),
@@ -37,6 +38,7 @@ GRID = [
     ("opus55", "claude-opus-5-5", ["xhigh"]),
     ("fable", "claude-fable-5", ["xhigh"]),
     ("fable51", "claude-fable-5-1", ["xhigh"]),
+    ("fable52", "claude-fable-5-2", ["xhigh"]),
     ("haiku55", "claude-haiku-5-5", ["max"]),
     ("sonnet", "claude-sonnet-5", ["max"]),
     ("sonnet55", "claude-sonnet-5-5", ["max"]),
@@ -44,6 +46,7 @@ GRID = [
     ("opus55", "claude-opus-5-5", ["max"]),
     ("fable", "claude-fable-5", ["max"]),
     ("fable51", "claude-fable-5-1", ["max"]),
+    ("fable52", "claude-fable-5-2", ["max"]),
 ]
 
 

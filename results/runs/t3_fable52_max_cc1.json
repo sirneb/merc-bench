@@ -1,0 +1,66 @@
+{
+ "task": "T3",
+ "model": "claude-fable-5-2",
+ "family": "fable52",
+ "effort": "max",
+ "sample": "cc1",
+ "harness": "claude-code",
+ "date": "2026-11-28",
+ "answer": {
+  "answers": [
+   {
+    "id": 1,
+    "value": "2965.25"
+   },
+   {
+    "id": 2,
+    "value": "64"
+   },
+   {
+    "id": 3,
+    "value": "#0168"
+   },
+   {
+    "id": 4,
+    "value": "899.37"
+   },
+   {
+    "id": 5,
+    "value": "payroll"
+   },
+   {
+    "id": 6,
+    "value": "87"
+   }
+  ]
+ },
+ "usage": {
+  "input": 2,
+  "cache_write": 49053,
+  "cache_read": 3069,
+  "output": 127636
+ },
+ "duration_s": 880.0,
+ "cost_usd": 5.8909,
+ "cost_basis": "standard list prices, USD/MTok",
+ "cost_estimated": false,
+ "notes": "",
+ "cli": {
+  "attempts": [
+   {
+    "served": [
+     "claude-fable-5-2"
+    ],
+    "stop_reason": "end_turn",
+    "tools": "disabled",
+    "num_turns": 1,
+    "thinking_tokens": 127539,
+    "total_cost_usd": 5.8909177999999995
+   }
+  ],
+  "served_models": [
+   "claude-fable-5-2"
+  ],
+  "total_cost_usd": 5.8909
+ }
+}

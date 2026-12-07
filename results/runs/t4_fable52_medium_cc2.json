@@ -1,0 +1,41 @@
+{
+ "task": "T4",
+ "model": "claude-fable-5-2",
+ "family": "fable52",
+ "effort": "medium",
+ "sample": "cc2",
+ "harness": "claude-code",
+ "date": "2026-11-28",
+ "answer": {
+  "text": "Meanwhile, modern applications lean heavily on databases, and every slow query hurts users. A cache stores frequent results in memory, so repeated requests return quickly without touching disk; this simple idea dramatically reduces load and latency across many busy systems.\n\nHowever, caching introduces real difficulty, because stored data can become stale when the underlying rows change. Engineers must choose invalidation strategies carefully; some expire each cache entry after a fixed time, while others purge entries whenever writes occur. Either way, a cache that lies is worse than a slow database that tells the plain truth.\n\nAlong with invalidation, capacity limits call for thought. RAM is costly, so a policy must discard old or unpopular data to allow room for hot data. Monitoring hit ratios should inform tuning, and warm-up scripts can avoid a cold start during a busy morning.\n\nFinally, treat every cache as a shortcut, never the source of truth; measure, tune, and your cache work is done."
+ },
+ "usage": {
+  "input": 2,
+  "cache_write": 333,
+  "cache_read": 5315,
+  "output": 2131
+ },
+ "duration_s": 20.2,
+ "cost_usd": 0.0916,
+ "cost_basis": "standard list prices, USD/MTok",
+ "cost_estimated": false,
+ "notes": "",
+ "cli": {
+  "attempts": [
+   {
+    "served": [
+     "claude-fable-5-2"
+    ],
+    "stop_reason": "end_turn",
+    "tools": "disabled",
+    "num_turns": 1,
+    "thinking_tokens": 1797,
+    "total_cost_usd": 0.091647
+   }
+  ],
+  "served_models": [
+   "claude-fable-5-2"
+  ],
+  "total_cost_usd": 0.0916
+ }
+}

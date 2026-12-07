@@ -1,0 +1,156 @@
+{
+ "task": "T5A",
+ "model": "claude-fable-5-2",
+ "family": "fable52",
+ "effort": "medium",
+ "sample": "cc2",
+ "harness": "claude-code",
+ "date": "2026-11-28",
+ "answer": {
+  "answers": [
+   {
+    "id": 1,
+    "nationality": [
+     "Swede",
+     "Dane",
+     "Brit",
+     "Norwegian",
+     "German"
+    ],
+    "color": [
+     "green",
+     "white",
+     "blue",
+     "yellow",
+     "red"
+    ],
+    "drink": [
+     "coffee",
+     "water",
+     "beer",
+     "tea",
+     "milk"
+    ],
+    "pet": [
+     "cat",
+     "fish",
+     "horse",
+     "dog",
+     "bird"
+    ],
+    "job": [
+     "pilot",
+     "doctor",
+     "teacher",
+     "chef",
+     "artist"
+    ]
+   },
+   {
+    "id": 2,
+    "nationality": [
+     "Swede",
+     "German",
+     "Brit",
+     "Dane",
+     "Norwegian"
+    ],
+    "color": [
+     "red",
+     "yellow",
+     "blue",
+     "green",
+     "white"
+    ],
+    "drink": [
+     "coffee",
+     "beer",
+     "water",
+     "tea",
+     "milk"
+    ],
+    "pet": [
+     "bird",
+     "horse",
+     "fish",
+     "dog",
+     "cat"
+    ],
+    "job": [
+     "pilot",
+     "doctor",
+     "teacher",
+     "artist",
+     "chef"
+    ]
+   },
+   {
+    "id": 3,
+    "nationality": [
+     "Brit",
+     "German",
+     "Norwegian",
+     "Dane",
+     "Swede"
+    ],
+    "color": [
+     "blue",
+     "yellow",
+     "red",
+     "green",
+     "white"
+    ],
+    "drink": [
+     "beer",
+     "milk",
+     "coffee",
+     "water",
+     "tea"
+    ],
+    "pet": [
+     "dog",
+     "cat",
+     "bird",
+     "horse",
+     "fish"
+    ],
+    "job": [
+     "artist",
+     "teacher",
+     "doctor",
+     "pilot",
+     "chef"
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "input": 2,
+  "cache_write": 333,
+  "cache_read": 6348,
+  "output": 3862
+ },
+ "duration_s": 37.2,
+ "cost_usd": 0.1611,
+ "cost_basis": "standard list prices, USD/MTok",
+ "cost_estimated": false,
+ "notes": "",
+ "cli": {
+  "attempts": [
+   {
+    "served": [
+     "claude-fable-5-2"
+    ],
+    "stop_reason": "end_turn",
+    "tools": "disabled",
+    "num_turns": 1,
+    "thinking_tokens": 3501,
+    "total_cost_usd": 0.1610936
+   }
+  ],
+  "served_models": [
+   "claude-fable-5-2"
+  ],
+  "total_cost_usd": 0.1611
+ }
+}

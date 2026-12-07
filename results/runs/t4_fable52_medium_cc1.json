@@ -1,0 +1,41 @@
+{
+ "task": "T4",
+ "model": "claude-fable-5-2",
+ "family": "fable52",
+ "effort": "medium",
+ "sample": "cc1",
+ "harness": "claude-code",
+ "date": "2026-11-28",
+ "answer": {
+  "text": "Meanwhile, modern applications lean heavily on databases, and every query costs time. A cache stores frequent results in memory, so repeated requests return quickly; the database itself handles fewer reads, and users notice pages loading faster during busy traffic periods.\n\nHowever, caching introduces real difficulty, because stored copies can drift from the truth. Engineers must decide when entries expire and how updates propagate; a stale cache may show old prices or missing orders. Common strategies include time limits, explicit invalidation on writes, and write-through designs, each trading freshness against speed, memory, and overall operational complexity.\n\nAlong this path, a sound plan starts with tracking: which calls occur most, how long data stays valid, and how much RAM is on hand. Small trials show what works; big rollouts follow only with proof, monitoring, and a fallback option.\n\nFinally, treat each cache as a promise: measure cache hits, tune limits, and review every cache until tuning is done."
+ },
+ "usage": {
+  "input": 2,
+  "cache_write": 1715,
+  "cache_read": 3069,
+  "output": 1873
+ },
+ "duration_s": 18.9,
+ "cost_usd": 0.103,
+ "cost_basis": "standard list prices, USD/MTok",
+ "cost_estimated": false,
+ "notes": "",
+ "cli": {
+  "attempts": [
+   {
+    "served": [
+     "claude-fable-5-2"
+    ],
+    "stop_reason": "end_turn",
+    "tools": "disabled",
+    "num_turns": 1,
+    "thinking_tokens": 1543,
+    "total_cost_usd": 0.10298979999999999
+   }
+  ],
+  "served_models": [
+   "claude-fable-5-2"
+  ],
+  "total_cost_usd": 0.103
+ }
+}
