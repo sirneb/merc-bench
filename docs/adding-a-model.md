@@ -110,6 +110,11 @@ generator only warns (`make lint-prose`), it cannot write the conclusions.
       `color`, `price`, optional `note`/`prior_generation`) in the same tier
       position, and extend `dates` with the measurement window
       (`…; <Name>: YYYY-MM-DD → YYYY-MM-DD`).
+- [ ] `report/config.json` → set `"prior_generation": true` on any family that is
+      now more than one release behind the newest in its tier. It is a manual flag:
+      it hides the family from the cost/time chart until the reader turns on
+      "Show prior generation", tags its rows in the map, and exempts it from the
+      `decisions.html` prose lint. Every table and number still includes it.
 - [ ] `report/template.html` → add the `--<family>` colour token in **both** the
       light `:root` block and the dark-mode block.
 

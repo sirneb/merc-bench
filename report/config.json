@@ -7,7 +7,8 @@
       "model_id": "claude-haiku-4-5-20251001",
       "color": "var(--haiku)",
       "price": "$1/$5 per MTok",
-      "note": "no effort parameter; low/high map to thinking settings in Claude Code"
+      "note": "no effort parameter; low/high map to thinking settings in Claude Code",
+      "prior_generation": true
     },
     {
       "family": "haiku55",
@@ -21,7 +22,8 @@
       "name": "Sonnet 5",
       "model_id": "claude-sonnet-5",
       "color": "var(--sonnet)",
-      "price": "$2/$10"
+      "price": "$2/$10",
+      "prior_generation": true
     },
     {
       "family": "sonnet55",
@@ -42,7 +44,7 @@
       "name": "Opus 4.8",
       "model_id": "claude-opus-4-8",
       "color": "var(--opus48)",
-      "price": "$5/$25 · prior generation",
+      "price": "$5/$25",
       "prior_generation": true
     },
     {
@@ -50,7 +52,8 @@
       "name": "Opus 5",
       "model_id": "claude-opus-5",
       "color": "var(--opus)",
-      "price": "$5/$25"
+      "price": "$5/$25",
+      "prior_generation": true
     },
     {
       "family": "opus55",
@@ -71,7 +74,8 @@
       "name": "Fable 5",
       "model_id": "claude-fable-5",
       "color": "var(--fable)",
-      "price": "$10/$50"
+      "price": "$10/$50",
+      "prior_generation": true
     },
     {
       "family": "fable51",
