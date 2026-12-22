@@ -13,41 +13,47 @@ cheapest config), and the tasks that don't define each tier's **perfection floor
 | Haiku 5.5 | never | $0.18–1.12/sweep | 18–111 min |
 | Sonnet 5 | never | $1.57–13.81/sweep | 11–162 min |
 | Sonnet 5.5 | never | $1.69–11.24/sweep | 12–150 min |
+| **Sonnet 5.6** | **`@medium`** | **$1.29** | **8 min** |
 | Opus 4.8 | never | $11.63–25.46/sweep | 61–203 min |
 | Opus 5 | never | $5.24–16.93/sweep | 23–84 min |
-| **Opus 5.5** | **`@xhigh`** | **$7.22** | **32 min** |
+| Opus 5.5 | `@xhigh` | $7.22 | 32 min |
+| Opus 5.6 | `@low` | $2.11 | 7 min |
 | Fable 5 | never | $11.19–50.69/sweep | 35–142 min |
 | Fable 5.1 | `@xhigh` | $19.61 | 48 min |
 | Fable 5.2 | `@high` | $10.81 | 28 min |
 
 "Clean" means zero points dropped in **every** replicate of all thirteen core
-tasks. Only three families ever get there: Opus 5.5 from `@xhigh`, Fable 5.2 at
-`@high` for 1.5× the price (and four minutes faster — the fastest clean sweep in
-the grid), and Fable 5.1 from `@xhigh` at 2.7× the price. What stops everyone else is almost always one
-task — cold-chain (T14), a 30-day perishable-inventory simulation that Opus 5
-holds in one run out of two at every effort, Fable 5 never holds twice, and
-Sonnet 5.5 holds from medium while dropping Quarry Duel. Haiku 5.5, added in
-October 2026 at a tenth of Haiku 4.5's list price, is never clean either — a
-ledger point at every effort, and from `@high` its thinking exhausts the 128k
-output cap on TALLY-12 and Quarry Duel — but it holds cold-chain twice at
-`@xhigh` and `@max` and clears the saturated ten (bar the ledger) for $0.04–0.37.
-Fable 5.2, added in November 2026 at $8/$40, is the first family to hold
-cold-chain and Quarry Duel in both replicates at every effort, and it drops no
-point on any other task either: its only misses in 150 runs are on TALLY-12
-(69–84 % in four of ten runs), which is why it is clean at `@high` and `@max` but
-not at `@low`, `@medium` or `@xhigh`. Six of the grid's 46 configs are
-replicated-clean: two each for Opus 5.5, Fable 5.1 and Fable 5.2.
+tasks. Five families get there, and the two added in December 2026 moved the floor
+furthest. Sonnet 5.6 is clean from `@medium` up, all four efforts, starting at $1.29
+— the cheapest clean sweep in the grid, at under a fifth of the previous best (Opus 5.5
+`@xhigh`, $7.22) and the first clean sweep by any Sonnet. Opus 5.6 is clean at `@low`
+for $2.11 in a little over seven minutes, the fastest clean sweep, and again at `@max`;
+in between it slips on TALLY-12 in one replicate at each of `@medium`, `@high` and
+`@xhigh`, so its floor is a measured point rather than a threshold. Fable 5.2
+(`@high`), Opus 5.5 and Fable 5.1 (both from `@xhigh`) also get there, for 5.6–15× the
+price of Sonnet 5.6. Twelve of the grid's 56 configs are replicated-clean: four for
+Sonnet 5.6 and two each for Opus 5.6, Opus 5.5, Fable 5.1 and Fable 5.2.
+
+What stops everyone else is almost always one task — cold-chain (T14), a 30-day
+perishable-inventory simulation that Opus 5 holds in one run out of two at almost every
+effort, Fable 5 never holds twice, and Sonnet 5.5 holds from medium while dropping
+Quarry Duel. Both 5.6 models hold it in every run at every effort, as Fable 5.2 does.
+Haiku 5.5, at a tenth of Haiku 4.5's list price, is never clean either — a ledger point
+at every effort, and from `@high` its thinking exhausts the 128k output cap on TALLY-12
+and Quarry Duel — but it holds cold-chain twice at `@xhigh` and `@max` and clears the
+saturated ten (bar the ledger) for $0.04–0.37.
+
 Ten of the thirteen tasks are saturated (every tier above the Haiku pair scores
-98–100 % on them); on those
-ten alone the cheapest clean configs are Sonnet 5.5 `@xhigh` ($1.29), Fable 5.2
-`@low` ($2.41, on the lighter tools-disabled harness — see Limits), Opus 5
-`@medium` ($2.76), Opus 5.5 `@xhigh` and Fable 5.1 `@xhigh` — which is why
-T13–T15 were added in September 2026, from a propose → judge → build → pilot →
-critique tournament (`candidates/TOURNAMENT.md` on the `hard-tier-candidates`
-branch). Effort has a ceiling: above xhigh, max buys Opus 5.5 and Fable 5.1
-nothing, Fable 5.2 `@max` costs 2.9× its already-clean `@high` for the same
-scores, and on the Sonnet tier it overruns the 128k output cap or the one-hour
-wall clock and scores zero (recorded as null answers). Replication killed three
+98–100 % on them); on those ten alone the cheapest clean configs are Sonnet 5.6
+`@medium` ($0.59), Opus 5.6 `@low` ($1.03), Sonnet 5.5 `@xhigh` ($1.29), Fable 5.2
+`@low` ($2.41) and Opus 5 `@medium` ($2.76, on the heavier pre-September harness — see
+Limits) — which is why T13–T15 were added in September 2026, from a propose → judge →
+build → pilot → critique tournament (`candidates/TOURNAMENT.md` on the
+`hard-tier-candidates` branch). Effort has a ceiling: beyond a model's floor, max buys
+no additional points — it costs Sonnet 5.6 2.3× its clean `@medium`, Opus 5.6 3.0× its
+clean `@low` and Fable 5.2 2.9× its clean `@high` for the same scores — and on Sonnet 5
+and 5.5 it overruns the 128k output cap or the one-hour wall clock and scores zero
+(recorded as null answers). Replication killed three
 of our own single-sample headlines (Opus 4.8@low's sweep, Sonnet@xhigh's
 crossing, "max never wins") — the full story is in the report. Full findings:
 open [`site/report.html`](site/report.html) (or regenerate it, below).
@@ -113,12 +119,12 @@ way; the correction is documented, not hidden).
 
 ## Provenance
 
-Active dataset: 1,419 graded runs (two replicates per config; a few cells carry three) measured
+Active dataset: 1,719 graded runs (two replicates per config; a few cells carry three) measured
 2026-07-25 → 2026-07-26 (core grid), 2026-09-01 → 09-02 (Fable 5.1), 2026-09-26 (Opus 5.5),
-2026-09-27 → 10-03 (Sonnet 5.5 on all tasks; T13–T15 on every config), 2026-10-08 (Haiku 5.5) and
-2026-11-28 (Fable 5.2) across
-`claude-haiku-4-5`, `claude-haiku-5-5`, `claude-sonnet-5`, `claude-sonnet-5-5`, `claude-opus-4-8`, `claude-opus-5`,
-`claude-opus-5-5`, `claude-fable-5`, `claude-fable-5-1` and `claude-fable-5-2` at effort levels low → max — every record
+2026-09-27 → 10-03 (Sonnet 5.5 on all tasks; T13–T15 on every config), 2026-10-08 (Haiku 5.5),
+2026-11-28 (Fable 5.2) and 2026-12-22 (Opus 5.6 and Sonnet 5.6) across
+`claude-haiku-4-5`, `claude-haiku-5-5`, `claude-sonnet-5`, `claude-sonnet-5-5`, `claude-sonnet-5-6`, `claude-opus-4-8`, `claude-opus-5`,
+`claude-opus-5-5`, `claude-opus-5-6`, `claude-fable-5`, `claude-fable-5-1` and `claude-fable-5-2` at effort levels low → max — every record
 produced through the shipped runner (`runner/sweep.py` reruns the whole grid). Runs from 2026-09-27
 on use `claude -p --tools ""`; earlier runs carry ~20k extra harness system-prompt tokens per call
 (see Limits in the report). A harness budget overrun — the 128k output-token cap or the runner's

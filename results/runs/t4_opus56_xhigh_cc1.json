@@ -1,0 +1,41 @@
+{
+ "task": "T4",
+ "model": "claude-opus-5-6",
+ "family": "opus56",
+ "effort": "xhigh",
+ "sample": "cc1",
+ "harness": "claude-code",
+ "date": "2026-12-22",
+ "answer": {
+  "text": "Meanwhile, as applications grow, databases struggle under repeated reads; a cache keeps popular results in memory, close to the code that needs them. Each hit avoids disk work, shortens response times, and leaves the primary server free for harder questions.\n\nHowever, every cache introduces a second copy of the truth, and copies drift apart. Engineers must decide when entries expire, how writes propagate, and what happens when many clients miss together; a careless cache serves stale answers, while a timid cache barely helps. Short lifetimes, explicit invalidation, and honest measurement keep both problems under control.\n\nAlong with timing, think about capacity: RAM is costly, so a small pool should hold only hot rows and drop cold data first. LRU is a common policy for this, and monitoring hit ratios will show if it works.\n\nFinally, treat the cache as an optimization, never a source of record; measure first, tune carefully, and stop when done."
+ },
+ "usage": {
+  "input": 2,
+  "cache_write": 3108,
+  "cache_read": 1919,
+  "output": 1755
+ },
+ "duration_s": 15.2,
+ "cost_usd": 0.0604,
+ "cost_basis": "standard list prices, USD/MTok",
+ "cost_estimated": false,
+ "notes": "",
+ "cli": {
+  "attempts": [
+   {
+    "served": [
+     "claude-opus-5-6"
+    ],
+    "stop_reason": "end_turn",
+    "tools": "disabled",
+    "num_turns": 1,
+    "thinking_tokens": 1439,
+    "total_cost_usd": 0.0603558
+   }
+  ],
+  "served_models": [
+   "claude-opus-5-6"
+  ],
+  "total_cost_usd": 0.0604
+ }
+}

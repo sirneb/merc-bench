@@ -1,0 +1,41 @@
+{
+ "task": "T4",
+ "model": "claude-sonnet-5-6",
+ "family": "sonnet56",
+ "effort": "max",
+ "sample": "cc2",
+ "harness": "claude-code",
+ "date": "2026-12-22",
+ "answer": {
+  "text": "Meanwhile somewhere a busy database is answering the same question for the thousandth time. A cache spares it that labor by keeping popular results in memory; readers get much quicker replies, while the server saves its strength for harder work.\n\nHowever useful it may be, a cache introduces a hard question: what happens when the underlying data changes? Stale cached entries can mislead users, so teams choose expiry times, write-through updates, or explicit invalidation. Each option trades freshness against speed; the right choice depends on how much an outdated answer would actually cost the business.\n\nAlong with that hazard, capacity is a constraint: RAM is costly, so not all data can fit. LRU, a popular policy, discards rows that last saw a hit long ago. Watch your hit ratio; if it is low, caching is adding cost without much payoff.\n\nFinally check whether a missing index explains the slowness before adding a cache. Fix queries, cache wisely, and you're done."
+ },
+ "usage": {
+  "input": 2,
+  "cache_write": 3113,
+  "cache_read": 2262,
+  "output": 11437
+ },
+ "duration_s": 68.7,
+ "cost_usd": 0.1271,
+ "cost_basis": "standard list prices, USD/MTok",
+ "cost_estimated": false,
+ "notes": "",
+ "cli": {
+  "attempts": [
+   {
+    "served": [
+     "claude-sonnet-5-6"
+    ],
+    "stop_reason": "end_turn",
+    "tools": "disabled",
+    "num_turns": 1,
+    "thinking_tokens": 11114,
+    "total_cost_usd": 0.1270522
+   }
+  ],
+  "served_models": [
+   "claude-sonnet-5-6"
+  ],
+  "total_cost_usd": 0.1271
+ }
+}

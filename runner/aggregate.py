@@ -35,7 +35,7 @@ TASK_DIR = {
     "T15": "t15-quarry-duel",
 }
 EFFORT_ORDER = ["none", "low", "medium", "high", "xhigh", "max"]
-FAMILY_ORDER = ["haiku", "haiku55", "sonnet", "sonnet55", "opus48", "opus5", "opus55", "fable", "fable51", "fable52"]
+FAMILY_ORDER = ["haiku", "haiku55", "sonnet", "sonnet55", "sonnet56", "opus48", "opus5", "opus55", "opus56", "fable", "fable51", "fable52"]
 
 _graders = {}
 

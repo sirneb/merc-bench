@@ -1,0 +1,41 @@
+{
+ "task": "T4",
+ "model": "claude-opus-5-6",
+ "family": "opus56",
+ "effort": "xhigh",
+ "sample": "cc2",
+ "harness": "claude-code",
+ "date": "2026-12-22",
+ "answer": {
+  "text": "Meanwhile databases keep growing, and every repeated query costs time; a cache answers common requests from memory instead of disk. Popular rows stay close to the application, so pages load quickly, servers breathe easily, and users rarely notice the machinery.\n\nHowever fast a cache may be, it can mislead, because stored copies drift away from the original records. Engineers therefore choose expiry times, write policies, and invalidation rules with care; a stale cache can show wrong prices or missing orders. Measuring the hit rate reveals whether the cache truly helps or merely hides slow queries.\n\nAlong with cost, a good plan must think about limits. Fast RAM is small, so old or unusual rows must go as hot rows stay; LRU is a common way to pick which rows to drop. Good monitoring will show if your caching is paying off.\n\nFinally remember that a cache is a promise about freshness, so test it, watch it, and refine it until done."
+ },
+ "usage": {
+  "input": 2,
+  "cache_write": 3113,
+  "cache_read": 1919,
+  "output": 2014
+ },
+ "duration_s": 17.5,
+ "cost_usd": 0.0656,
+ "cost_basis": "standard list prices, USD/MTok",
+ "cost_estimated": false,
+ "notes": "",
+ "cli": {
+  "attempts": [
+   {
+    "served": [
+     "claude-opus-5-6"
+    ],
+    "stop_reason": "end_turn",
+    "tools": "disabled",
+    "num_turns": 1,
+    "thinking_tokens": 1696,
+    "total_cost_usd": 0.0655758
+   }
+  ],
+  "served_models": [
+   "claude-opus-5-6"
+  ],
+  "total_cost_usd": 0.0656
+ }
+}

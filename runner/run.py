@@ -56,6 +56,11 @@ DEFAULT_PRICES = {  # $/MTok: input, cache_write (5-minute cache), cache_read, o
     # Fable 5.2 (2026-11-28): $8/$40 list; cache reads $0.20/MTok (derived from Claude Code
     # list-basis costUSD, CLI 2.1.332, and checked against every fable52 record's cli.total_cost_usd)
     "fable52": (8.0, 10.0, 0.2, 40.0),
+    # Opus 5.6 and Sonnet 5.6 (2026-12-22): $4/$20 and $2/$10 list, cache reads at 0.05x
+    # input ($0.20 and $0.10/MTok). From the platform.claude.com/docs pricing page; both rows
+    # reproduce the CLI's list-basis costUSD exactly (CLI 2.1.355, cache-write and cache-read calls)
+    "opus56": (4.0, 5.0, 0.2, 20.0),
+    "sonnet56": (2.0, 2.5, 0.1, 10.0),
 }
 # `claude -p` writes 1-hour caches, billed at 2x input rather than the 5-minute
 # 1.25x above. Verified for every family against the CLI's own costUSD.
