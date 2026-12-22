@@ -1,0 +1,82 @@
+{
+ "task": "T10",
+ "model": "claude-opus-5-6",
+ "family": "opus56",
+ "effort": "xhigh",
+ "sample": "cc2",
+ "harness": "claude-code",
+ "date": "2026-12-22",
+ "answer": {
+  "robots": [
+   {
+    "id": "R1",
+    "x": 1,
+    "y": 3,
+    "carrying": 1
+   },
+   {
+    "id": "R2",
+    "x": 4,
+    "y": 3,
+    "carrying": 0
+   },
+   {
+    "id": "R3",
+    "x": 3,
+    "y": 3,
+    "carrying": 0
+   }
+  ],
+  "floor_boxes": [
+   {
+    "x": 2,
+    "y": 4,
+    "count": 2
+   },
+   {
+    "x": 5,
+    "y": 4,
+    "count": 1
+   },
+   {
+    "x": 0,
+    "y": 3,
+    "count": 2
+   },
+   {
+    "x": 4,
+    "y": 3,
+    "count": 2
+   }
+  ]
+ },
+ "usage": {
+  "input": 2,
+  "cache_write": 3709,
+  "cache_read": 1919,
+  "output": 770
+ },
+ "duration_s": 7.3,
+ "cost_usd": 0.0455,
+ "cost_basis": "standard list prices, USD/MTok",
+ "cost_estimated": false,
+ "notes": "",
+ "cli": {
+  "attempts": [
+   {
+    "served": [
+     "claude-opus-5-6"
+    ],
+    "stop_reason": "end_turn",
+    "tools": "disabled",
+    "num_turns": 1,
+    "thinking_tokens": 585,
+    "total_cost_usd": 0.0454638
+   }
+  ],
+  "served_models": [
+   "claude-opus-5-6"
+  ],
+  "total_cost_usd": 0.0455
+ }
+}

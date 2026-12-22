@@ -1,0 +1,41 @@
+{
+ "task": "T4",
+ "model": "claude-sonnet-5-6",
+ "family": "sonnet56",
+ "effort": "low",
+ "sample": "cc1",
+ "harness": "claude-code",
+ "date": "2026-12-22",
+ "answer": {
+  "text": "Meanwhile, every busy application asks its database the same questions again and again. A cache stores those answers in fast memory; later requests skip the slow disk work, which cuts delay and frees the server to handle other tasks well.\n\nHowever, speed brings a hard problem: stale data. When a record changes, the cache may still hold the old value. Teams often set a time limit on each entry, or delete it after every write; both methods help. Careful design also decides what to cache, how long to keep it, and when to refresh it.\n\nAlong this road, a small group of rows will draw most traffic. Holding just that hot data in RAM is a big win; stashing all data is not. Watch your hit ratio, and drop rows that fail to pay for that room.\n\nFinally, treat the cache as a helper, not the source of truth, and test cache failures before calling it done."
+ },
+ "usage": {
+  "input": 2,
+  "cache_write": 2306,
+  "cache_read": 2262,
+  "output": 1434
+ },
+ "duration_s": 10.6,
+ "cost_usd": 0.0238,
+ "cost_basis": "standard list prices, USD/MTok",
+ "cost_estimated": false,
+ "notes": "",
+ "cli": {
+  "attempts": [
+   {
+    "served": [
+     "claude-sonnet-5-6"
+    ],
+    "stop_reason": "end_turn",
+    "tools": "disabled",
+    "num_turns": 1,
+    "thinking_tokens": 1151,
+    "total_cost_usd": 0.023794199999999998
+   }
+  ],
+  "served_models": [
+   "claude-sonnet-5-6"
+  ],
+  "total_cost_usd": 0.0238
+ }
+}

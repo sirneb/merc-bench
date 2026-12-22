@@ -1,0 +1,41 @@
+{
+ "task": "T4",
+ "model": "claude-sonnet-5-6",
+ "family": "sonnet56",
+ "effort": "high",
+ "sample": "cc1",
+ "harness": "claude-code",
+ "date": "2026-12-22",
+ "answer": {
+  "text": "Meanwhile, every busy application asks its database the same questions again and again. A cache keeps recent answers in fast memory; this spares the disk, trims response time, and lets one modest server handle far more traffic than ever before.\n\nHowever, speed brings a hard problem: stale data. When a row changes, the cached copy may still show the old value. Teams set an expiry time, delete entries after each write, or update the cache and database together; each choice trades freshness against complexity, so the right answer depends on how much error users tolerate.\n\nAlong with that risk, a popular row's copy can vanish at a bad instant. A swarm of calls all miss it, rush to ask for that data, and swamp a primary box. Locks, random timing, and background jobs all cut this pain.\n\nFinally, measure your hit rate; a cache that rarely helps adds cost, so prune each weak cache before you're done."
+ },
+ "usage": {
+  "input": 2,
+  "cache_write": 2539,
+  "cache_read": 2262,
+  "output": 2332
+ },
+ "duration_s": 16.0,
+ "cost_usd": 0.0337,
+ "cost_basis": "standard list prices, USD/MTok",
+ "cost_estimated": false,
+ "notes": "",
+ "cli": {
+  "attempts": [
+   {
+    "served": [
+     "claude-sonnet-5-6"
+    ],
+    "stop_reason": "end_turn",
+    "tools": "disabled",
+    "num_turns": 1,
+    "thinking_tokens": 2034,
+    "total_cost_usd": 0.0337062
+   }
+  ],
+  "served_models": [
+   "claude-sonnet-5-6"
+  ],
+  "total_cost_usd": 0.0337
+ }
+}

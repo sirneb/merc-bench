@@ -1,0 +1,41 @@
+{
+ "task": "T4",
+ "model": "claude-opus-5-6",
+ "family": "opus56",
+ "effort": "high",
+ "sample": "cc1",
+ "harness": "claude-code",
+ "date": "2026-12-22",
+ "answer": {
+  "text": "Meanwhile, as traffic grows, every database eventually struggles to answer repeated questions quickly; a cache keeps popular results in fast memory. Reads that once touched slow disks now return almost instantly, and the primary server gains room for harder work.\n\nHowever, speed brings a familiar risk: stale data. When a row changes, the cache may still hold the old value; readers then see yesterday's truth. Teams usually answer with short expiry times, explicit invalidation, or writes that update the cache and the database together. Each choice trades freshness against simplicity, so measure real workloads first.\n\nAlong with that, a good plan must limit how much RAM it can occupy; without a cap, hot data and junk will fight for room. Dropping what nobody has sought in days is a common, solid tactic.\n\nFinally, monitor your cache hit rate, rehearse cold starts, and keep every cache disposable. Only then is the job done."
+ },
+ "usage": {
+  "input": 2,
+  "cache_write": 2488,
+  "cache_read": 1919,
+  "output": 1601
+ },
+ "duration_s": 14.7,
+ "cost_usd": 0.0523,
+ "cost_basis": "standard list prices, USD/MTok",
+ "cost_estimated": false,
+ "notes": "",
+ "cli": {
+  "attempts": [
+   {
+    "served": [
+     "claude-opus-5-6"
+    ],
+    "stop_reason": "end_turn",
+    "tools": "disabled",
+    "num_turns": 1,
+    "thinking_tokens": 1287,
+    "total_cost_usd": 0.052315799999999996
+   }
+  ],
+  "served_models": [
+   "claude-opus-5-6"
+  ],
+  "total_cost_usd": 0.0523
+ }
+}

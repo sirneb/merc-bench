@@ -1,0 +1,41 @@
+{
+ "task": "T4",
+ "model": "claude-opus-5-6",
+ "family": "opus56",
+ "effort": "low",
+ "sample": "cc1",
+ "harness": "claude-code",
+ "date": "2026-12-22",
+ "answer": {
+  "text": "Meanwhile, every busy database repeats the same expensive reads thousands of times each hour; a cache keeps those popular answers in fast memory, close to the application, so that users wait less and the disks can rest between new questions.\n\nHowever, speed brings a difficult problem, because stored answers grow stale when the underlying rows change; a cache must therefore expire entries, or the application must remove them after each write. Short lifetimes keep results fresh but send more traffic to the database, while long lifetimes protect the database yet risk showing people outdated facts.\n\nAlong with this, RAM is always small, so a good policy must drop rows that nobody is asking for and hold on to rows that many visitors want; tracking hits and faults will show if your plan is working.\n\nFinally, measure before you cache, cache only what matters, and review the cache often, because tuning is never truly done."
+ },
+ "usage": {
+  "input": 2,
+  "cache_write": 2324,
+  "cache_read": 1919,
+  "output": 1383
+ },
+ "duration_s": 13.3,
+ "cost_usd": 0.0466,
+ "cost_basis": "standard list prices, USD/MTok",
+ "cost_estimated": false,
+ "notes": "",
+ "cli": {
+  "attempts": [
+   {
+    "served": [
+     "claude-opus-5-6"
+    ],
+    "stop_reason": "end_turn",
+    "tools": "disabled",
+    "num_turns": 1,
+    "thinking_tokens": 1093,
+    "total_cost_usd": 0.0466438
+   }
+  ],
+  "served_models": [
+   "claude-opus-5-6"
+  ],
+  "total_cost_usd": 0.0466
+ }
+}

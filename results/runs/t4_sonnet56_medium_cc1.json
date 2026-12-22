@@ -1,0 +1,41 @@
+{
+ "task": "T4",
+ "model": "claude-sonnet-5-6",
+ "family": "sonnet56",
+ "effort": "medium",
+ "sample": "cc1",
+ "harness": "claude-code",
+ "date": "2026-12-22",
+ "answer": {
+  "text": "Meanwhile, every application faces the same problem: its database answers identical questions again and again. A cache stores those answers in fast memory; later requests skip the slow disk work, which lowers latency and frees the server for harder tasks.\n\nHowever, speed brings a question about freshness. When a row changes, the cached copy may become stale. Teams often delete the entry after each write, or give it a short expiry time. Neither method is perfect; a cache can serve old data during a race, so engineers must decide how much staleness users will tolerate.\n\nAlong with that, a rapid burst of traffic can bring pain. If a popular row runs out, lots of calls rush straight to our main data bank; it may stall. A lock allows only a solitary job to fill that missing slot, as all additional traffic waits. Adding random variation to timing also stops lots of data from dying in unison.\n\nFinally, measure hit rates, plan each cache carefully, test failure cases, and document every cache rule before calling it done."
+ },
+ "usage": {
+  "input": 2,
+  "cache_write": 2400,
+  "cache_read": 2262,
+  "output": 2380
+ },
+ "duration_s": 17.0,
+ "cost_usd": 0.0336,
+ "cost_basis": "standard list prices, USD/MTok",
+ "cost_estimated": false,
+ "notes": "",
+ "cli": {
+  "attempts": [
+   {
+    "served": [
+     "claude-sonnet-5-6"
+    ],
+    "stop_reason": "end_turn",
+    "tools": "disabled",
+    "num_turns": 1,
+    "thinking_tokens": 2050,
+    "total_cost_usd": 0.0336302
+   }
+  ],
+  "served_models": [
+   "claude-sonnet-5-6"
+  ],
+  "total_cost_usd": 0.0336
+ }
+}

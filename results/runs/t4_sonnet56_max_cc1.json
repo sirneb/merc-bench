@@ -1,0 +1,41 @@
+{
+ "task": "T4",
+ "model": "claude-sonnet-5-6",
+ "family": "sonnet56",
+ "effort": "max",
+ "sample": "cc1",
+ "harness": "claude-code",
+ "date": "2026-12-22",
+ "answer": {
+  "text": "Meanwhile behind every snappy website sits a database answering the same questions again and again. A cache keeps popular answers in memory, so repeated reads skip slow disk work; pages load faster, servers breathe easier, and hosting bills often shrink.\n\nHowever useful this trick may be, it introduces a stubborn problem: stale data. When a record changes, its cached copy must be refreshed or removed. Teams choose among expiry timers, write-through caches, and explicit invalidation; each option trades freshness against simplicity, and a careless choice can show shoppers an old price after a sale ends.\n\nAlong with staying fast, good caching must cap its RAM footprint by tossing out data that lacks traffic. Crowding is a risk too: if a hot row's TTL runs out, thousands of calls may hit disk in unison; a lock that allows just a solo task to fill it back up can calm that storm.\n\nFinally treat every cache as disposable: measure first, cache only what pays, and test failures before calling the job done."
+ },
+ "usage": {
+  "input": 2,
+  "cache_write": 3112,
+  "cache_read": 2262,
+  "output": 12290
+ },
+ "duration_s": 70.0,
+ "cost_usd": 0.1356,
+ "cost_basis": "standard list prices, USD/MTok",
+ "cost_estimated": false,
+ "notes": "",
+ "cli": {
+  "attempts": [
+   {
+    "served": [
+     "claude-sonnet-5-6"
+    ],
+    "stop_reason": "end_turn",
+    "tools": "disabled",
+    "num_turns": 1,
+    "thinking_tokens": 11947,
+    "total_cost_usd": 0.1355782
+   }
+  ],
+  "served_models": [
+   "claude-sonnet-5-6"
+  ],
+  "total_cost_usd": 0.1356
+ }
+}
