@@ -2092,7 +2092,7 @@
   },
   "T13": {
    "total": 80,
-   "cost_usd": null,
+   "cost_usd": 5.1975,
    "duration_s": 2649.3,
    "n": 2,
    "score_min": 0,
@@ -2108,7 +2108,7 @@
   },
   "T15": {
    "total": 1000,
-   "cost_usd": 3.8368,
+   "cost_usd": 5.2438,
    "duration_s": 2368.2,
    "n": 2,
    "score_min": 0,

@@ -320,7 +320,7 @@ t13_sonnet55_high_cc2.json,T13,sonnet55,high,cc2,64,80,0.6893,False,375.5,66620,
 t13_sonnet55_low_cc1.json,T13,sonnet55,low,cc1,54.83,80,0.3374,False,185.6,31548,2026-09-28,claude-code
 t13_sonnet55_low_cc2.json,T13,sonnet55,low,cc2,71,80,0.342,False,195.2,31769,2026-10-01,claude-code
 t13_sonnet55_max_cc1.json,T13,sonnet55,max,cc1,0,80,,True,2583.9,,2026-09-30,claude-code
-t13_sonnet55_max_cc2.json,T13,sonnet55,max,cc2,0,80,,True,2649.3,,2026-10-03,claude-code
+t13_sonnet55_max_cc2.json,T13,sonnet55,max,cc2,0,80,5.1975,True,2649.3,,2026-10-03,claude-code
 t13_sonnet55_medium_cc1.json,T13,sonnet55,medium,cc1,57.33,80,0.4315,False,234.6,40525,2026-09-28,claude-code
 t13_sonnet55_medium_cc2.json,T13,sonnet55,medium,cc2,69,80,0.4042,False,218.6,37835,2026-10-02,claude-code
 t13_sonnet55_xhigh_cc1.json,T13,sonnet55,xhigh,cc1,80,80,0.9767,False,523.2,94882,2026-09-28,claude-code
@@ -561,7 +561,7 @@ t15_sonnet55_high_cc2.json,T15,sonnet55,high,cc2,1000,1000,0.7791,False,374.6,74
 t15_sonnet55_low_cc1.json,T15,sonnet55,low,cc1,34,1000,0.0786,False,24.3,4396,2026-09-28,claude-code
 t15_sonnet55_low_cc2.json,T15,sonnet55,low,cc2,845,1000,0.6093,False,290.2,57807,2026-10-01,claude-code
 t15_sonnet55_max_cc1.json,T15,sonnet55,max,cc1,1000,1000,3.8368,False,1830.4,373172,2026-09-29,claude-code
-t15_sonnet55_max_cc2.json,T15,sonnet55,max,cc2,0,1000,,True,2368.2,,2026-10-03,claude-code
+t15_sonnet55_max_cc2.json,T15,sonnet55,max,cc2,0,1000,5.2438,True,2368.2,,2026-10-03,claude-code
 t15_sonnet55_medium_cc1.json,T15,sonnet55,medium,cc1,274,1000,0.55,False,258.6,51531,2026-09-28,claude-code
 t15_sonnet55_medium_cc2.json,T15,sonnet55,medium,cc2,1000,1000,0.5454,False,256.7,51257,2026-10-02,claude-code
 t15_sonnet55_xhigh_cc1.json,T15,sonnet55,xhigh,cc1,340,1000,2.6234,False,1320.8,255395,2026-09-29,claude-code

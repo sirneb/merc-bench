@@ -12,7 +12,7 @@ cheapest config), and the tasks that don't define each tier's **perfection floor
 | Haiku 4.5 | never | $1.84–2.43/sweep | 43–60 min |
 | Haiku 5.5 | never | $0.18–1.12/sweep | 18–111 min |
 | Sonnet 5 | never | $1.57–13.81/sweep | 11–162 min |
-| Sonnet 5.5 | never | $1.68–11.23/sweep | 12–150 min |
+| Sonnet 5.5 | never | $1.68–17.83/sweep | 12–150 min |
 | **Sonnet 5.6** | **`@medium`** | **$1.29** | **8 min** |
 | Opus 4.8 | never | $11.63–25.46/sweep | 61–203 min |
 | Opus 5 | never | $5.24–16.93/sweep | 23–84 min |
@@ -130,8 +130,8 @@ on use `claude -p --tools ""`; earlier runs carry ~20k extra harness system-prom
 (see Limits in the report). A harness budget overrun — the 128k output-token cap or the runner's
 one-hour wall clock — is recorded once as a null answer (score 0), not retried and not quarantined; so is a
 complete response that never contains the requested JSON (a model declining the task in prose). Capped runs
-are billed from the CLI's own list-basis cost where that basis is verified for the family (all but Sonnet 5.5,
-which the CLI could not price in its window — its `@max` sweep is therefore flagged ≈ and understated). The study's
+are billed from the CLI's own list-basis cost where that basis is verified on the family's complete runs of the same
+day (for Sonnet 5.5 only 2026-10-03; before that the CLI billed it at Opus 5.5 rates). The study's
 first-generation dataset (284 runs, ~$131, produced through a session-bound
 orchestration harness nobody can reproduce from this repo) is preserved in
 `archive/workflow-runs/` for provenance and comparison. MIT licensed — data,

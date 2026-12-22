@@ -21,7 +21,10 @@ assumptions.
   "duration_s": 42.5,                // wall-clock, or null
   "cost_usd": 0.1234,                // computed at your price basis, or null (the
                                      // aggregator recomputes it from `usage` for
-                                     // known families, so a price fix re-prices all)
+                                     // known families, so a price fix re-prices all;
+                                     // without `usage` it takes the CLI's own cost if
+                                     // that day's complete records of the family
+                                     // reproduce our prices, see docs/methodology.md)
   "cost_basis": "standard list prices, USD/MTok",
   "cli": { ... },                    // claude-code only: per-attempt served models,
                                      // stop_reason, num_turns, thinking tokens and the

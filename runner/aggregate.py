@@ -45,21 +45,25 @@ def cli_cost(rec, trusted):
     at the output cap before any answer arrived; records made before 2026-10-08
     did not keep the usage of such attempts). Claude Code still reports what it
     billed per attempt, and where the CLI's own figure reproduces our list-price
-    computation on that family's complete records (`trusted`), the sum of those
-    figures is the honest cost of the cell. Where it does not (the CLI had no
-    price for claude-sonnet-5-5 during its window), the cost stays None and the
-    report flags the sweep total as approximate rather than understating it
-    silently. Falls back to the record's own cost_usd, else None."""
+    computation on that family's complete records of the same day (`trusted`),
+    the sum of those figures is the honest cost of the cell. Where it does not
+    (until 2026-10-03 the CLI billed claude-sonnet-5-5 at Opus 5.5 rates), or
+    where the CLI reported no cost at all, the cost stays None; a cell with no
+    priced sample makes the report flag the sweep total as approximate rather
+    than understating it silently. The figure keeps the prices of the day it was
+    measured: without token counts it cannot be re-priced. Falls back to the
+    record's own cost_usd, else None."""
     att = (rec.get("cli") or {}).get("attempts") or []
     known = [a.get("total_cost_usd") for a in att if a.get("total_cost_usd")]
-    if known and rec["family"] in trusted:
+    if known and (rec["family"], rec.get("date")) in trusted:
         return round(sum(known), 4)
     return rec.get("cost_usd")
 
 
-def trusted_cli_families(recs, tol=0.05):
-    """Families whose CLI-reported cost matches ours (median ratio within tol)
-    over records that carry usage."""
+def trusted_cli_days(recs, tol=0.05):
+    """(family, date) pairs on which the CLI-reported cost matches ours (median
+    ratio within tol) over that day's records that carry usage. Per day, not per
+    family, because a CLI update can fix a model's price mid-window."""
     import statistics
     ratios = {}
     for rec in recs:
@@ -69,8 +73,8 @@ def trusted_cli_families(recs, tol=0.05):
         cli = sum(a.get("total_cost_usd") or 0 for a in att)
         ours = cost_usd(rec["usage"], rec["family"], rec.get("harness", "api"))
         if cli and ours:
-            ratios.setdefault(rec["family"], []).append(cli / ours)
-    return {f for f, r in ratios.items() if abs(statistics.median(r) - 1) <= tol}
+            ratios.setdefault((rec["family"], rec.get("date")), []).append(cli / ours)
+    return {k for k, r in ratios.items() if abs(statistics.median(r) - 1) <= tol}
 
 
 def grader(task):
@@ -89,7 +93,7 @@ def main():
     skipped = []
     files = sorted(glob.glob(os.path.join(ROOT, "results", "runs", "*.json")))
     recs = [json.load(open(f)) for f in files]
-    trusted = trusted_cli_families(recs)
+    trusted = trusted_cli_days(recs)
     for f, rec in zip(files, recs):
         if rec.get("invalid"):
             skipped.append(os.path.basename(f))
