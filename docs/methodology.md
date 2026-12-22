@@ -75,9 +75,16 @@
 - **Capped runs are still billed.** A run cut off at the output cap carries no
   token usage in records made before 2026-10-08 (the runner now keeps it); for
   those, the aggregator uses the CLI's own list-basis cost for the attempt,
-  but only for families whose CLI figure reproduces our pricing on complete
-  records (every family except Sonnet 5.5, which the CLI could not price in its
-  window). Cells it cannot price stay `null` and mark their sweep total ≈.
+  but only if the CLI's figures reproduce our pricing (median within 5%) on the
+  same family's complete records of the same day. The check is per day because
+  a CLI update can fix a price mid-window: Sonnet 5.5 was billed at Opus 5.5
+  rates until 2026-10-02 and correctly on 2026-10-03, so only its capped runs
+  from the latter day are billed. We do not convert the earlier figures by the
+  rate ratio. A figure taken from the CLI keeps the prices of its day, because
+  there are no token counts to re-price (for Sonnet 5.5 that means cache reads
+  at the launch $0.20/MTok, a difference of under a cent a run). Runs that
+  cannot be priced stay `null` and are left out of their cell's cost; a cell
+  with no priced run marks its sweep total ≈.
 
 ## Known limits
 
