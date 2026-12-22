@@ -91,8 +91,9 @@ def build_map(summary):
                 floors[fam] = (cfg, tot_cost, tot_dur)
         meta = model_meta(fam)
         if fam != last_fam:
+            tag = " · prior generation" if meta.get("prior_generation") else ""
             rows.append(f'<div class="rl grp" style="color:{meta["color"]}">'
-                        f'{html.escape(meta["name"])} · {meta["price"]}</div>')
+                        f'{html.escape(meta["name"])} · {meta["price"]}{tag}</div>')
             last_fam = fam
         star = " ★" if perfect else ""
         label = f'<b>@{eff}{star}</b>' if perfect else f'@{eff}'
@@ -120,6 +121,11 @@ def build_scatter(sweep_stats, summary):
     the 1000-point Quarry Duel weighs the same as the 6-point ledger. Replicated
     configs (n>=2 on all core tasks) render solid; single-sample render
     outlined. A continuous encoding: no binary perfect/imperfect flag.
+
+    Families flagged "prior_generation" in config.json are hidden by default.
+    Axes and label positions are computed here, not in the browser, so the
+    chart is drawn twice (current families only, and all) and the page's
+    toggle swaps the two.
     """
     import csv as _csv
     by_cell = {}
@@ -142,7 +148,176 @@ def build_scatter(sweep_stats, summary):
             / TOTALS[t] for t in covered) / len(covered)
         n_rep = min(len(by_cell[(cfg, t)]) for t in covered)
         pts.append((cfg, cost, dur, avg_dropped, n_rep))
+    current = [p for p in pts if not is_prior(p[0])]
+    if not current or len(current) == len(pts):  # nothing to hide
+        return scatter_legend(pts, False) + "\n" + scatter_svg(pts)
+    return (scatter_legend(pts, True)
+            + '\n<div data-view="current">\n' + scatter_svg(current)
+            + '\n</div>\n<div data-view="all" hidden>\n' + scatter_svg(pts)
+            + '\n</div>')
+
+
+def is_prior(cfg):
+    return bool(model_meta(cfg.split("@")[0]).get("prior_generation"))
+
+
+# Plot rectangle (inside the axis lines) that every label must stay within.
+PLOT = (63, 21, 699, 357)
+
+
+def place_labels(dots):
+    """Choose a spot for each point label: {cfg: (box, leader or None) or None}.
+
+    dots: (cfg, x, y, radius, is_prior). Each label picks from a ring of
+    candidate boxes around its dot, scored by distance plus heavy penalties for
+    covering a label, dot or leader line; labels are then re-placed in turn
+    until none can improve. Current models settle first, prior-generation ones
+    fit around them, and a prior label with no clean spot is dropped.
+    Deterministic: no randomness, ties go to the earlier candidate.
+    """
     import math
+    hard = 1000.0
+
+    def hits(a, b, pad=0.0):
+        return (a[0] < b[2] + pad and a[2] > b[0] - pad
+                and a[1] < b[3] + pad and a[3] > b[1] - pad)
+
+    def box_dist(b, x, y):
+        return math.hypot(max(b[0] - x, 0, x - b[2]), max(b[1] - y, 0, y - b[3]))
+
+    def seg_dist(s, x, y):
+        dx, dy = s[2] - s[0], s[3] - s[1]
+        t = ((x - s[0]) * dx + (y - s[1]) * dy) / ((dx * dx + dy * dy) or 1)
+        t = min(1, max(0, t))
+        return math.hypot(s[0] + t * dx - x, s[1] + t * dy - y)
+
+    def seg_hits_box(s, b, pad=1.0):
+        t0, t1 = 0.0, 1.0
+        for k in (0, 1):
+            d, lo, hi = s[k + 2] - s[k], b[k] - pad - s[k], b[k + 2] + pad - s[k]
+            if abs(d) < 1e-9:
+                if lo > 0 or hi < 0:
+                    return False
+                continue
+            t0, t1 = max(t0, min(lo / d, hi / d)), min(t1, max(lo / d, hi / d))
+        return t0 <= t1
+
+    def segs_cross(a, b):
+        def side(s, x, y):
+            return (s[2] - s[0]) * (y - s[1]) - (s[3] - s[1]) * (x - s[0])
+        return (side(a, b[0], b[1]) * side(a, b[2], b[3]) < 0
+                and side(b, a[0], a[1]) * side(b, a[2], a[3]) < 0)
+
+    def candidates(i):
+        """(fixed cost, box, leader) options, the clash-free-of-dots part."""
+        cfg, x, y, r, _ = dots[i]
+        w, h = len(cfg) * 5.15 + 1, 9.5
+        out = []
+        for gap in (3, 7, 12, 18, 25, 33, 42, 52, 64):
+            for k in range(24):
+                a = math.radians(15 * k - 90)  # start above, go clockwise
+                ux, uy = math.cos(a), math.sin(a)
+                # slide the box out along the ray until it clears the dot by gap
+                d, b = 0.0, (x, y, x, y)
+                while box_dist(b, x, y) < r + gap:
+                    d += 0.5
+                    cx, cy = x + ux * d, y + uy * d
+                    b = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
+                if (b[0] < PLOT[0] or b[1] < PLOT[1]
+                        or b[2] > PLOT[2] or b[3] > PLOT[3]):
+                    continue
+                near = box_dist(b, x, y)
+                others = [o for j, o in enumerate(dots) if j != i]
+                cost = near
+                cost += hard * sum(box_dist(b, o[1], o[2]) < o[3] + 1
+                                   for o in others)
+                # a leader wherever the label is not plainly next to its own dot
+                line = None
+                if near > r + 5 or any(box_dist(b, o[1], o[2]) < near + 3
+                                       for o in others):
+                    ex = min(max(x, b[0] - 1), b[2] + 1)  # stop short of the text
+                    ey = min(max(y, b[1]), b[3])
+                    f = r / math.hypot(ex - x, ey - y)  # start at the dot's rim
+                    line = (x + f * (ex - x), y + f * (ey - y), ex, ey)
+                    cost += 6
+                    # dots that overlap this one get no margin
+                    cost += hard / 4 * sum(
+                        seg_dist(line, o[1], o[2]) < o[3]
+                        + (math.hypot(o[1] - x, o[2] - y) > r + o[3] + 1)
+                        for o in others)
+                out.append((cost, b, line))
+        return out
+
+    def clash(b, line, other):
+        ob, oline = other
+        c = hard if hits(b, ob, 1.0) else 0.0
+        if line and seg_hits_box(line, ob):
+            c += hard / 2
+        if oline and seg_hits_box(oline, b):
+            c += hard / 2
+        if line and oline and segs_cross(line, oline):
+            c += hard / 4
+        return c
+
+    chosen = {}
+    options = [candidates(i) for i in range(len(dots))]
+
+    def total(group):
+        """Summed cost of the group's labels, each clash seen from both ends."""
+        return sum(best(i, [chosen[i]])[0] for i in group)
+
+    def best(i, only=None):
+        rest = [v for j, v in chosen.items() if j != i]
+        return min(((c + sum(clash(b, ln, o) for o in rest), k)
+                    for k, (c, b, ln) in enumerate(options[i])
+                    if only is None or (b, ln) in only))
+
+    for tier in (False, True):
+        group = [i for i, d in enumerate(dots) if d[4] == tier]
+        # most crowded first, so they get the pick of the space
+        group.sort(key=lambda i: (-sum(
+            math.hypot(dots[i][1] - o[1], dots[i][2] - o[2]) < 60 for o in dots), i))
+        for _ in range(30):
+            moved = False
+            for i in group:
+                k = best(i)[1]
+                if chosen.get(i) != options[i][k][1:]:
+                    chosen[i] = options[i][k][1:]
+                    moved = True
+            if not moved:
+                break
+        # a label still in trouble may take a spot and push its neighbours on
+        for i in group:
+            if best(i)[0] < hard / 4:
+                continue
+            score, keep = total(group), dict(chosen)
+            for c, b, ln in options[i]:
+                if c >= hard / 4:
+                    continue
+                trial = dict(keep)
+                trial[i] = (b, ln)
+                chosen.clear()
+                chosen.update(trial)
+                for j in group:
+                    if j != i and clash(b, ln, trial[j]):
+                        chosen[j] = options[j][best(j)[1]][1:]
+                new = total(group)
+                if new < score - 1e-6:
+                    score, keep = new, dict(chosen)
+            chosen.clear()
+            chosen.update(keep)
+        if tier:
+            for i in sorted(group, key=lambda i: (-best(i)[0], i)):
+                if best(i)[0] >= hard / 4:
+                    del chosen[i]
+    return {d[0]: chosen.get(i) for i, d in enumerate(dots)}
+
+
+def scatter_svg(pts):
+    """One SVG, with axes and label placement fitted to the given points."""
+    import math
+    # current models claim label space first
+    pts = sorted(pts, key=lambda p: is_prior(p[0]))
     # log scale on both axes: spreads the congested low-cost/low-time cluster
     min_c = min(p[1] for p in pts) / 1.25
     max_c = max(p[1] for p in pts) * 1.25
@@ -157,39 +332,13 @@ def build_scatter(sweep_stats, summary):
         return 360 - (math.log(dur) - math.log(min_d)) / \
             (math.log(max_d) - math.log(min_d)) * 340
 
-    placed = []  # (x0, y0, x1, y1) of claimed label boxes + point discs
-
-    def claim(x, y, w, h):
-        box = (x, y, x + w, y + h)
-        for b in placed:
-            if box[0] < b[2] and box[2] > b[0] and box[1] < b[3] and box[3] > b[1]:
-                return None
-        placed.append(box)
-        return box
-
-    def place_label(px, py, text):
-        w = len(text) * 5.3 + 3
-        # candidates: above, below, right, left, then vertical nudges
-        cands = [(px - w / 2, py - 20, "middle", px),
-                 (px - w / 2, py + 9, "middle", px),
-                 (px + 9, py - 5, "start", px + 11),
-                 (px - w - 9, py - 5, "end", px - 11)]
-        for dy in range(1, 12):
-            cands.append((px - w / 2, py - 20 - dy * 8, "middle", px))
-            cands.append((px - w / 2, py + 9 + dy * 8, "middle", px))
-        for bx, by, anchor, tx in cands:
-            if bx < 2 or bx + w > 718 or by < 12 or by + 10 > 372:
-                continue
-            if claim(bx, by, w, 10):
-                return tx, by + 8, anchor, by + 8
-        return px, py - 13, "middle", py - 13  # fallback: accept overlap
-
-    coords = []
-    for cfg, cost, dur, avg_dropped, n_rep in pts:
-        x = sx(cost)
-        y = sy(dur)
-        claim(x - 9, y - 9, 18, 18)  # reserve the disc area
-        coords.append((cfg, cost, dur, avg_dropped, n_rep, x, y))
+    coords = [(cfg, cost, dur, avg_dropped, n_rep, sx(cost), sy(dur),
+               # exponential size decay: -1 pt barely shrinks, -5 pts halves,
+               # -10 pts is a bare dot; a couple of mistakes shouldn't dominate
+               max(1.3, 4.0 * 2 ** (-avg_dropped / 4.0)))
+              for cfg, cost, dur, avg_dropped, n_rep in pts]
+    labels = place_labels([(c[0], c[5], c[6], c[7], is_prior(c[0]))
+                           for c in coords])
 
     svg = ['<svg viewBox="0 0 720 400" role="img" aria-label="cost vs time">']
     for v in [0.5, 1, 2, 3, 5, 7, 10, 15]:
@@ -213,37 +362,45 @@ def build_scatter(sweep_stats, summary):
                f'hover a point for its stats</text>')
     svg.append('<text class="axis" x="14" y="190" transform="rotate(-90 14 190)" '
                'text-anchor="middle">total wall-clock (minutes, log scale)</text>')
-    for cfg, cost, dur, avg_dropped, n_rep, x, y in coords:
+    marks = []
+    for cfg, cost, dur, avg_dropped, n_rep, x, y, r in coords:
         fam = cfg.split("@")[0]
         color = model_meta(fam)["color"]
-        # exponential size decay: -1 pt barely shrinks, -5 pts halves,
-        # -10 pts is a bare dot; a couple of mistakes shouldn't dominate
-        r = max(1.3, 4.0 * 2 ** (-avg_dropped / 4.0))
         drop_txt = ("0" if avg_dropped < 0.005
                     else f"{avg_dropped:.1f}".rstrip("0").rstrip("."))
         stats = (f"${cost:.2f} · {dur:.0f} min · −{drop_txt}% of points/task avg "
                  f"· n={n_rep}")
         replicated = n_rep >= 2
-        lx, ly, anchor, _ = place_label(x, y, cfg)
-        disc = (f'<circle class="dot" cx="{x:.0f}" cy="{y:.0f}" r="{r:.1f}" '
+        disc = (f'<circle class="dot" cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" '
                 f'fill="{color}"></circle>' if replicated else
-                f'<circle class="dot" cx="{x:.0f}" cy="{y:.0f}" r="{r:.1f}" '
+                f'<circle class="dot" cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" '
                 f'fill="{color}" fill-opacity=".22" stroke="{color}" '
                 f'stroke-width="1.4"></circle>')
-        leader = ""
-        if abs(ly - y) > 30:
-            ey = ly + 2 if ly < y else ly - 9
-            leader = (f'<line class="leader" x1="{x:.0f}" y1="{y:.0f}" '
-                      f'x2="{lx:.0f}" y2="{ey:.0f}"></line>')
-        svg.append(
-            f'<g class="pt" data-fam="{html.escape(fam)}" '
+        leader = text = ""
+        if labels[cfg]:  # None: no clean spot, the hover tooltip names it
+            (x0, y0, x1, y1), line = labels[cfg]
+            text = (f'<text class="pt-label" x="{(x0 + x1) / 2:.1f}" '
+                    f'y="{y1 - 2:.1f}" text-anchor="middle" fill="{color}">'
+                    f'{html.escape(cfg)}</text>')
+            if line:
+                leader = (f'<line class="leader" x1="{line[0]:.1f}" '
+                          f'y1="{line[1]:.1f}" x2="{line[2]:.1f}" '
+                          f'y2="{line[3]:.1f}" style="stroke:{color}"></line>')
+        klass = "pt prior" if is_prior(cfg) else "pt"
+        marks.append(
+            f'<g class="{klass}" data-fam="{html.escape(fam)}" '
             f'data-stats="{html.escape(stats)}" '
             f'data-cfg="{html.escape(cfg)}">{leader}'
-            f'<circle class="hit" cx="{x:.0f}" cy="{y:.0f}" r="14" fill="transparent"></circle>'
+            f'<circle class="hit" cx="{x:.1f}" cy="{y:.1f}" r="14" fill="transparent"></circle>'
             f'{disc}'
-            f'<text class="pt-label" x="{lx:.0f}" y="{ly:.0f}" '
-            f'text-anchor="{anchor}" fill="{color}">{html.escape(cfg)}</text></g>')
+            f'{text}</g>')
+    svg.extend(reversed(marks))  # current models paint on top
     svg.append("</svg>")
+    return "\n".join(svg)
+
+
+def scatter_legend(pts, toggle):
+    """Per-family checkboxes, plus the prior-generation toggle if wanted."""
     fams_present = []
     for cfg, *_ in pts:
         f = cfg.split("@")[0]
@@ -251,18 +408,24 @@ def build_scatter(sweep_stats, summary):
             fams_present.append(f)
     fams_present.sort(key=lambda f: [m["family"] for m in CFG["models"]].index(f)
                       if f in [m["family"] for m in CFG["models"]] else 99)
-    legend = ['<div class="famtoggle">'
-              '<span class="ft-hint">show:</span>']
-    for f in fams_present:
+    def box(f):
         meta = model_meta(f)
-        checked = "" if meta.get("prior_generation") else " checked"
-        suffix = " (prior gen)" if meta.get("prior_generation") else ""
-        legend.append(
-            f'<label style="color:{meta["color"]}">'
-            f'<input type="checkbox"{checked} data-famtoggle="{html.escape(f)}">'
-            f'{html.escape(meta["name"] + suffix)}</label>')
+        return (f'<label style="color:{meta["color"]}">'
+                f'<input type="checkbox" checked data-famtoggle="{html.escape(f)}">'
+                f'{html.escape(meta["name"])}</label>')
+
+    prior = [f for f in fams_present if toggle and is_prior(f)]
+    legend = ['<div class="famtoggle"><span class="ft-hint">show:</span>']
+    legend += [box(f) for f in fams_present if f not in prior]
     legend.append('</div>')
-    return "\n".join(legend) + "\n" + "\n".join(svg)
+    if prior:
+        legend.append('<div class="famtoggle"><label class="ft-prior">'
+                      '<input type="checkbox" data-priortoggle autocomplete="off">'
+                      f'Show prior generation ({len(prior)})</label>'
+                      '<span class="ft-group" data-priorfams hidden>')
+        legend += [box(f) for f in prior]
+        legend.append('</span></div>')
+    return "\n".join(legend)
 
 
 def build_cards():

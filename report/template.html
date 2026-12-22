@@ -107,15 +107,20 @@
   .scatter text { font-family: var(--mono); font-size: 11px; fill: var(--ink); }
   .scatter .axis { fill: var(--muted); font-size: 11px; }
   .scatter .grid { stroke: var(--line); }
-  .scatter .leader { stroke: var(--line); stroke-width: 1; }
+  .scatter .leader { stroke: var(--line); stroke-width: .8; opacity: .55; }
   .scatter .pt-label { font-weight: 500; font-size: 8.5px; opacity: .8; }
   .scatter .pt-label.perf { font-weight: 800; opacity: 1; }
   .scatter .pt { cursor: pointer; }
   .scatter .pt:hover .dot { stroke: var(--ink); stroke-width: 1.6; }
   .scatter .pt:hover .pt-label { opacity: 1; }
+  .scatter .pt.prior { opacity: .4; }
+  .scatter .pt.prior:hover { opacity: 1; }
   .famtoggle { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center;
     font-family: var(--mono); font-size: 12.5px; font-weight: 700;
     margin: 0 0 10px; }
+  .famtoggle .ft-prior { color: var(--muted); }
+  .famtoggle .ft-group { display: inline-flex; flex-wrap: wrap; gap: 6px 18px; font-weight: 400; }
+  .famtoggle .ft-group[hidden] { display: none; }
   .famtoggle .ft-hint { color: var(--muted); font-weight: 400; }
   .famtoggle label { display: inline-flex; align-items: center; gap: 6px;
     cursor: pointer; user-select: none; }
@@ -181,7 +186,7 @@
         never max.</div></div>
     </div>
     <div class="panel scatter" style="margin-top:16px">
-      <div class="ctitle">Full-coverage configurations · total cost (→) vs total wall-clock (↓) · circle size = reliability (mean % of points dropped per task; bigger = fewer) · solid = replicated n≥2 · hover/tap for stats</div>
+      <div class="ctitle">Full-coverage configurations · total cost (→) vs total wall-clock (↓) · circle size = reliability (mean % of points dropped per task; bigger = fewer) · solid = replicated n≥2 · hover/tap for stats · prior-generation models hidden by default</div>
       {{SCATTER}}
     </div>
   </section>
@@ -261,7 +266,19 @@
 <script>
 (function () {
   var tip = document.getElementById("tip");
+  // Hit areas overlap where dots crowd: name the visible dot nearest the pointer.
+  function nearest(g, ev) {
+    var best = g, min = Infinity;
+    g.parentNode.querySelectorAll(".pt").forEach(function (o) {
+      if (o.style.display === "none") return;
+      var r = o.querySelector(".dot").getBoundingClientRect();
+      var d = Math.hypot(r.left + r.width / 2 - ev.clientX, r.top + r.height / 2 - ev.clientY);
+      if (d < min) { min = d; best = o; }
+    });
+    return min < 20 ? best : g;  // over a label far from its dot: keep that point
+  }
   function show(g, ev) {
+    if (!ev.target.closest || !ev.target.closest(".pt-label")) g = nearest(g, ev);
     tip.innerHTML = "<b>" + g.dataset.cfg + "</b>" + g.dataset.stats;
     tip.style.display = "block";
     move(ev);
@@ -277,23 +294,39 @@
   }
   document.querySelectorAll(".scatter .pt").forEach(function (g) {
     g.addEventListener("mouseenter", function (ev) { show(g, ev); });
-    g.addEventListener("mousemove", move);
+    g.addEventListener("mousemove", function (ev) { show(g, ev); });
     g.addEventListener("mouseleave", function () { tip.style.display = "none"; });
     g.addEventListener("click", function (ev) { show(g, ev); ev.stopPropagation(); });
   });
   document.addEventListener("click", function () { tip.style.display = "none"; });
+  function applyFam(cb) {
+    document.querySelectorAll(
+      '.scatter .pt[data-fam="' + cb.dataset.famtoggle + '"]'
+    ).forEach(function (g) {
+      g.style.display = cb.checked ? "" : "none";
+    });
+    tip.style.display = "none";
+  }
   document.querySelectorAll("[data-famtoggle]").forEach(function (cb) {
-    function apply() {
-      document.querySelectorAll(
-        '.scatter .pt[data-fam="' + cb.dataset.famtoggle + '"]'
-      ).forEach(function (g) {
-        g.style.display = cb.checked ? "" : "none";
-      });
-      tip.style.display = "none";
-    }
-    cb.addEventListener("change", apply);
-    if (!cb.checked) apply();
+    cb.addEventListener("change", function () { applyFam(cb); });
+    applyFam(cb);
   });
+  // Prior generation: swap between the two pre-drawn charts, each with its own axes.
+  var prior = document.querySelector("[data-priortoggle]");
+  if (prior) {
+    var applyPrior = function () {
+      document.querySelector('[data-view="current"]').hidden = prior.checked;
+      document.querySelector('[data-view="all"]').hidden = !prior.checked;
+      var fams = document.querySelector("[data-priorfams]");
+      fams.hidden = !prior.checked;
+      fams.querySelectorAll("[data-famtoggle]").forEach(function (cb) {
+        cb.checked = true;
+        applyFam(cb);
+      });
+    };
+    prior.addEventListener("change", applyPrior);
+    applyPrior();
+  }
 })();
 </script>
 </body>
