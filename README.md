@@ -12,7 +12,7 @@ cheapest config), and the tasks that don't define each tier's **perfection floor
 | Haiku 4.5 | never | $1.84–2.43/sweep | 43–60 min |
 | Haiku 5.5 | never | $0.18–1.12/sweep | 18–111 min |
 | Sonnet 5 | never | $1.57–13.81/sweep | 11–162 min |
-| Sonnet 5.5 | never | $1.69–11.24/sweep | 12–150 min |
+| Sonnet 5.5 | never | $1.68–11.23/sweep | 12–150 min |
 | **Sonnet 5.6** | **`@medium`** | **$1.29** | **8 min** |
 | Opus 4.8 | never | $11.63–25.46/sweep | 61–203 min |
 | Opus 5 | never | $5.24–16.93/sweep | 23–84 min |
