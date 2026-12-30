@@ -10,7 +10,9 @@ Grading is recomputed from raw answers every time — nothing is trusted from
 the stored records except the answers themselves. Cost is likewise recomputed
 from the stored token usage at the current price table (runner/run.py
 DEFAULT_PRICES, harness-aware cache-write rate), so a price correction
-re-prices the whole dataset on the next build. This is the verification
+re-prices the whole dataset on the next build. A model that ran locally has no
+cost_usd; it gets hosted_cost_usd instead, its tokens at a hosted provider's price
+(runner/run.py HOSTED_PRICES), which is an equivalent and not spending. This is the verification
 path: if you doubt our numbers, delete scores.csv and run this.
 """
 import csv
@@ -22,7 +24,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "runner"))
-from run import cost_usd  # noqa: E402  (price table lives with the runner)
+from run import cost_usd, hosted_cost_usd  # noqa: E402  (price table lives with the runner)
 TASK_DIR = {
     "T1": "t01-mental-math", "T2": "t02-code-trace", "T3": "t03-ledger-audit",
     "T4": "t04-constraint-gauntlet", "T5A": "t05-logic-puzzles-5attr",
@@ -35,7 +37,7 @@ TASK_DIR = {
     "T15": "t15-quarry-duel",
 }
 EFFORT_ORDER = ["none", "low", "medium", "high", "xhigh", "max"]
-FAMILY_ORDER = ["haiku", "haiku55", "sonnet", "sonnet55", "sonnet56", "opus48", "opus5", "opus55", "opus56", "fable", "fable51", "fable52"]
+FAMILY_ORDER = ["haiku", "haiku55", "sonnet", "sonnet55", "sonnet56", "opus48", "opus5", "opus55", "opus56", "fable", "fable51", "fable52", "glimmer15"]
 
 _graders = {}
 
@@ -121,6 +123,7 @@ def main():
             "duration_s": rec.get("duration_s"),
             "output_tokens": (rec.get("usage") or {}).get("output"),
             "date": rec.get("date"), "harness": rec.get("harness"),
+            "hosted_cost_usd": hosted_cost_usd(rec.get("usage"), rec["family"]),
         })
 
     out_csv = os.path.join(ROOT, "results", "scores.csv")
@@ -137,6 +140,8 @@ def main():
         cell["scores"].append(r["score"])
         if r["cost_usd"] is not None:
             cell["cost_usd"].append(r["cost_usd"])
+        if r["hosted_cost_usd"] is not None:
+            cell.setdefault("hosted_cost_usd", []).append(r["hosted_cost_usd"])
         if r["duration_s"] is not None:
             cell["duration_s"].append(r["duration_s"])
     for cfg, tasks in summary.items():
@@ -146,6 +151,9 @@ def main():
             c["score_max"] = max(c["scores"])
             c["cost_usd"] = round(sorted(c["cost_usd"])[len(c["cost_usd"]) // 2], 4) \
                 if c["cost_usd"] else None
+            if "hosted_cost_usd" in c:  # same rule: the median, or the higher of two
+                hosted = sorted(c["hosted_cost_usd"])
+                c["hosted_cost_usd"] = hosted[len(hosted) // 2]
             c["duration_s"] = round(sorted(c["duration_s"])[len(c["duration_s"]) // 2], 1) \
                 if c["duration_s"] else None
             del c["scores"]

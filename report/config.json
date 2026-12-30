@@ -1,12 +1,40 @@
 {
-  "dates": "2026-07-25 → 2026-07-26 (Fable 5.1: 2026-09-01 → 2026-09-02; Opus 5.5: 2026-09-26; Sonnet 5.5 + hard tier T13–T15: 2026-09-27 → 2026-10-03; Haiku 5.5: 2026-10-08; Fable 5.2: 2026-11-28; Opus 5.6 + Sonnet 5.6: 2026-12-22)",
+  "dates_short": "July to December 2026",
+  "dates": [
+    "Haiku 4.5, Sonnet 5, Opus 4.8, Opus 5, Fable 5: 2026-07-25 → 2026-07-26",
+    "Fable 5.1: 2026-09-01 → 2026-09-02",
+    "Opus 5.5: 2026-09-26",
+    "Sonnet 5.5, and the three simulations (T13–T15) for every model measured so far: 2026-09-27 → 2026-10-03",
+    "Haiku 5.5: 2026-10-08",
+    "Fable 5.2: 2026-11-28",
+    "Opus 5.6 and Sonnet 5.6: 2026-12-22",
+    "Muse Glimmer 1.5 30B (local): from 2026-12-29"
+  ],
+  "groups": [
+    {
+      "key": "claude",
+      "name": "Claude models"
+    },
+    {
+      "key": "open",
+      "name": "Open models",
+      "side_comparison": true,
+      "marker": "diamond"
+    }
+  ],
+  "local_run_assumptions": {
+    "gpu": "5090-class GPU",
+    "rent_usd_per_hour": 0.70,
+    "watts": 450,
+    "usd_per_kwh": 0.30
+  },
   "models": [
     {
       "family": "haiku",
       "name": "Haiku 4.5",
       "model_id": "claude-haiku-4-5-20251001",
       "color": "var(--haiku)",
-      "price": "$1/$5 per MTok",
+      "price": "$1 in / $5 out per million tokens",
       "note": "no effort parameter; low/high map to thinking settings in Claude Code",
       "prior_generation": true
     },
@@ -15,14 +43,14 @@
       "name": "Haiku 5.5",
       "model_id": "claude-haiku-5-5",
       "color": "var(--haiku55)",
-      "price": "$0.10/$0.50 (prompts ≤100k tokens)"
+      "price": "$0.10 in / $0.50 out per million tokens (prompts up to 100k tokens)"
     },
     {
       "family": "sonnet",
       "name": "Sonnet 5",
       "model_id": "claude-sonnet-5",
       "color": "var(--sonnet)",
-      "price": "$2/$10",
+      "price": "$2 in / $10 out per million tokens",
       "prior_generation": true
     },
     {
@@ -30,21 +58,21 @@
       "name": "Sonnet 5.5",
       "model_id": "claude-sonnet-5-5",
       "color": "var(--sonnet55)",
-      "price": "$2/$10"
+      "price": "$2 in / $10 out per million tokens"
     },
     {
       "family": "sonnet56",
       "name": "Sonnet 5.6",
       "model_id": "claude-sonnet-5-6",
       "color": "var(--sonnet56)",
-      "price": "$2/$10"
+      "price": "$2 in / $10 out per million tokens"
     },
     {
       "family": "opus48",
       "name": "Opus 4.8",
       "model_id": "claude-opus-4-8",
       "color": "var(--opus48)",
-      "price": "$5/$25",
+      "price": "$5 in / $25 out per million tokens",
       "prior_generation": true
     },
     {
@@ -52,7 +80,7 @@
       "name": "Opus 5",
       "model_id": "claude-opus-5",
       "color": "var(--opus)",
-      "price": "$5/$25",
+      "price": "$5 in / $25 out per million tokens",
       "prior_generation": true
     },
     {
@@ -60,21 +88,21 @@
       "name": "Opus 5.5",
       "model_id": "claude-opus-5-5",
       "color": "var(--opus55)",
-      "price": "$4/$20"
+      "price": "$4 in / $20 out per million tokens"
     },
     {
       "family": "opus56",
       "name": "Opus 5.6",
       "model_id": "claude-opus-5-6",
       "color": "var(--opus56)",
-      "price": "$4/$20"
+      "price": "$4 in / $20 out per million tokens"
     },
     {
       "family": "fable",
       "name": "Fable 5",
       "model_id": "claude-fable-5",
       "color": "var(--fable)",
-      "price": "$10/$50",
+      "price": "$10 in / $50 out per million tokens",
       "prior_generation": true
     },
     {
@@ -82,14 +110,22 @@
       "name": "Fable 5.1",
       "model_id": "claude-fable-5-1",
       "color": "var(--fable51)",
-      "price": "$10/$50"
+      "price": "$10 in / $50 out per million tokens"
     },
     {
       "family": "fable52",
       "name": "Fable 5.2",
       "model_id": "claude-fable-5-2",
       "color": "var(--fable52)",
-      "price": "$8/$40"
+      "price": "$8 in / $40 out per million tokens"
+    },
+    {
+      "family": "glimmer15",
+      "name": "Muse Glimmer 1.5 30B",
+      "chart_name": "Glimmer 1.5",
+      "model_id": "local/muse-glimmer-1.5-30b",
+      "color": "var(--glimmer15)",
+      "group": "open"
     }
   ]
 }

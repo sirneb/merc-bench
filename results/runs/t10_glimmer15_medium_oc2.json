@@ -1,0 +1,73 @@
+{
+ "task": "T10",
+ "model": "local/muse-glimmer-1.5-30b",
+ "family": "glimmer15",
+ "effort": "medium",
+ "sample": "oc2",
+ "harness": "opencode",
+ "date": "2026-12-29",
+ "answer": {
+  "robots": [
+   {
+    "id": "R1",
+    "x": 1,
+    "y": 3,
+    "carrying": 1
+   },
+   {
+    "id": "R2",
+    "x": 4,
+    "y": 3,
+    "carrying": 0
+   },
+   {
+    "id": "R3",
+    "x": 3,
+    "y": 3,
+    "carrying": 0
+   }
+  ],
+  "floor_boxes": [
+   {
+    "x": 2,
+    "y": 4,
+    "count": 2
+   },
+   {
+    "x": 5,
+    "y": 4,
+    "count": 1
+   },
+   {
+    "x": 0,
+    "y": 3,
+    "count": 2
+   },
+   {
+    "x": 4,
+    "y": 3,
+    "count": 2
+   }
+  ]
+ },
+ "usage": {
+  "input": 1549,
+  "cache_write": 0,
+  "cache_read": 0,
+  "output": 831
+ },
+ "duration_s": 3.8,
+ "cost_usd": 0,
+ "cost_basis": "opencode step_finish cost (harness-reported)",
+ "cost_estimated": false,
+ "opencode": {
+  "selector": "local/muse-glimmer-1.5-30b#medium",
+  "session_ids": [
+   "ses_d3ca8098bffeA6Ir8xKgidzCba"
+  ],
+  "finish_reasons": [
+   "stop"
+  ]
+ },
+ "notes": ""
+}

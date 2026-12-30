@@ -12,4 +12,7 @@ Pure deduction with irreducible clue sets. Used for reliability replicates: same
 
 ## What we found
 
-Separates Haiku 4.5 from everyone: every other config, Haiku 5.5, Fable 5.2, Sonnet 5.6 and Opus 5.6 at every effort included, solved all 6 in both replicates (one Fable@low, one Fable 5.1@medium and one Sonnet 5.5@low sample: 5/6). Haiku@high spans 3-6/6 across samples — a wide variance band where the first generation of this study saw a crisp collapse.
+Every configuration solves at least five of the six in every run, except Haiku 4.5@high, which ranges from 3 to 6.
+
+- Fable 5@low, Fable 5.1@medium and Sonnet 5.5@low each missed one puzzle in one run.
+- In the first round of the study Haiku 4.5@high looked like a clear collapse. Repeated runs show a wide spread instead.

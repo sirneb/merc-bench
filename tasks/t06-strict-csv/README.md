@@ -12,4 +12,7 @@ Attention-to-detail transform: date normalization, dedupe-by-latest, conditional
 
 ## What we found
 
-Saturated at every tier and effort (rare frontier-low one-line slips). Rules-following transforms are safe on the cheapest configs — Haiku 5.5@low does the task for under a cent, where Haiku 4.5 spans 7-13/13.
+Only Haiku 4.5 drops lines, down to 7 of 13 in its worst run. Every other configuration is perfect.
+
+- Haiku 4.5 scores 7-13 at low, 11-13 at medium and 12-13 at high.
+- Haiku 5.5@low does the task perfectly for under a cent.

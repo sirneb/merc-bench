@@ -25,6 +25,8 @@ assumptions.
                                      // without `usage` it takes the CLI's own cost if
                                      // that day's complete records of the family
                                      // reproduce our prices, see docs/methodology.md)
+                                     // a locally run model has no cost; see
+                                     // HOSTED_PRICES in docs/adding-a-model.md
   "cost_basis": "standard list prices, USD/MTok",
   "cli": { ... },                    // claude-code only: per-attempt served models,
                                      // stop_reason, num_turns, thinking tokens and the

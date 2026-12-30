@@ -1,34 +1,194 @@
-<p class="lede">Editorial synthesis of the graded data (charts and map regenerate automatically; this prose is curated). Every configuration now carries two full replicates through the reproducible runner; the retired first-generation dataset (a non-reproducible orchestration harness) is preserved in <code>archive/workflow-runs/</code>.</p>
+<p class="lede">Each finding gives the conclusion, the evidence for it, and the rest of the detail folded away. The prose is written by hand from the graded data. Every configuration has at least two full runs of every task.</p>
 
-<h3>F1 · Most tasks saturate — then the cheapest config strictly wins</h3>
-<p>Knowledge recall, classic-bug review, state simulation, 5-attribute puzzles and regex writing were solved by essentially every configuration in every replicate; math, code trace, CSV and the constraint gauntlet sit within a one-or-two-point noise band for everything above Haiku 4.5 (Haiku 5.5 included: its only misses on the saturated ten outside the ledger are single points, once each). Opus 5.6 drops nothing on the saturated ten at any effort, and Sonnet 5.6 only a ledger and a gauntlet point, once each, at low. Same-score price spreads run 5–12×. For transforms, extraction, lookups, format work and classic review: buy the cheapest configuration that has passed the task for you.</p>
+<h3 id="f1">F1 · Most tasks are easy for almost every model</h3>
+<p class="take">Eight of the 13 core tasks were solved with full marks in every run by at least 48 of 56 configurations. For work like that, buy the cheapest configuration that has passed it for you.</p>
+<ul>
+  <li>Knowledge recall (T7), classic bug review (T9), state simulation (T10), 5-attribute puzzles (T5A) and regex writing (T8) were solved by essentially every configuration in every run.</li>
+  <li>The ledger (T3) and the constraint gauntlet (T4) are the exceptions among the ten original tasks: 36 and 38 of 56 configurations got full marks in every run.</li>
+  <li>On each of those eight tasks, the dearest configuration with full marks costs at least 13 times as much as the cheapest, even leaving out the very cheap Haiku 5.5.</li>
+</ul>
+<details><summary>Full detail</summary>
+  <p>Math (T1), code trace (T2), CSV (T6) and the constraint gauntlet (T4) never cost a run of any model above Haiku 4.5 more than two points. That includes Haiku 5.5: outside the ledger, its only misses on the ten original tasks are single points, once each.</p>
+  <p>Opus 5.6 drops nothing on the ten original tasks at any effort. Sonnet 5.6 drops only a ledger point and a gauntlet point, once each, at low.</p>
+  <p>This covers transforms, extraction, lookups, format work and classic review.</p>
+</details>
 
-<h3>F2 · Reliability floors, measured with replicates</h3>
-<p>Defining a config as <i>clean</i> only if it dropped zero points in every replicate of all 13 core tasks, exactly twelve of the 56 configurations qualify: Sonnet 5.6 at medium ($1.29, 8 min), high ($1.51, 9 min), xhigh ($1.78, 11 min) and max ($2.93, 20 min), Opus 5.6 at low ($2.11, 7 min) and max ($6.36, 29 min), Opus 5.5 at xhigh ($7.22, 32 min) and max ($13.43, 65 min), Fable 5.2 at high ($10.81, 28 min) and max ($30.81, 83 min), and Fable 5.1 at xhigh ($19.61, 48 min) and max ($26.44, 67 min). Nobody else is ever clean. The barrier is almost always cold-chain (T14): Opus 5 holds it in only some of its replicates at every effort, Fable 5 never holds it twice, Sonnet 5.5 holds it at medium, xhigh and max but then drops TALLY-12 or Quarry Duel, and Opus 4.8 never exceeds 78 % on it except once. Three families hold cold-chain at every effort — Fable 5.2, Opus 5.6 and Sonnet 5.6 — and the first two are stopped by the opposite task: both hold Quarry Duel at every effort and drop no point on the ten saturated tasks, but slip on TALLY-12, Fable 5.2 in one replicate at low and xhigh and both at medium (69–84 %), Opus 5.6 in one replicate each at medium, high and xhigh (64 %). Sonnet 5.6 has no such gap, and the lowest-cost floor of any family: it holds TALLY-12 and cold-chain in all ten runs, and everything it drops, it drops in one replicate at low — a ledger point, a gauntlet point and a Quarry Duel cascade (31 %). Haiku 5.5 is never clean for a different reason: it drops a ledger point at every effort, and from high its thinking exhausts the 128k output cap on TALLY-12 and Quarry Duel — yet at xhigh and max it holds cold-chain in both replicates, at xhigh for $0.04 a run. On the ten original tasks alone the picture is far flatter — Sonnet 5.6 @ medium ($0.59), Opus 5.6 @ low ($1.03), Sonnet 5.5 @ xhigh ($1.29), Fable 5.2 @ low ($2.41), Opus 5 @ medium ($2.76), Opus 5.5 @ xhigh and Fable 5.1 @ xhigh are all "clean" — which is precisely why those three simulations were added: they turn single-point noise into a ranking.</p>
+<h3 id="f2">F2 · Twelve of the 56 configurations are clean, from five models</h3>
+<p class="take">Of the 44 others, 31 fail the cold-chain simulation (<a href="#t14">T14</a>) in at least one run. The other 13 are stopped elsewhere: twelve by TALLY-12 (<a href="#t13">T13</a>) or Quarry Duel (<a href="#t15">T15</a>), and Opus 5.5 @ high by one gauntlet (T4) point.</p>
+<ul>
+  <li><b>Clean:</b> Sonnet 5.6 from medium up, Opus 5.6 at low and max, Opus 5.5 at xhigh and max, Fable 5.2 at high and max, and Fable 5.1 at xhigh and max. No other configuration is clean.</li>
+  <li><b>Never clean:</b> Haiku 4.5, Haiku 5.5, Sonnet 5, Sonnet 5.5, Opus 4.8, Opus 5 and Fable 5.</li>
+  <li><b>Cold-chain at every effort:</b> only Fable 5.2, Opus 5.6 and Sonnet 5.6 hold it. The first two are stopped by a different task, TALLY-12 (<a href="#t13">T13</a>).</li>
+</ul>
+{{LADDER}}
+<details><summary>Full detail: what stops each model</summary>
+  <ul>
+    <li><b>Opus 5</b> holds cold-chain in only some of its runs at every effort.</li>
+    <li><b>Fable 5</b> never holds cold-chain twice.</li>
+    <li><b>Sonnet 5.5</b> holds cold-chain at medium, xhigh and max, but then drops TALLY-12 or Quarry Duel (T15).</li>
+    <li><b>Opus 4.8</b> never exceeds 78% on cold-chain except once.</li>
+    <li><b>Fable 5.2</b> holds Quarry Duel at every effort and drops no point on the ten original tasks. It slips on TALLY-12 in one run at low and at xhigh, and in both runs at medium (69–84%).</li>
+    <li><b>Opus 5.6</b> also holds Quarry Duel at every effort and drops no point on the ten original tasks. It slips on TALLY-12 in one run each at medium, high and xhigh (64%).</li>
+    <li><b>Sonnet 5.6</b> has no such gap, and the lowest-cost floor of any model. It holds TALLY-12 and cold-chain in all ten runs. Everything it drops, it drops in one run at low: a ledger point, a gauntlet point and a Quarry Duel cascade (31%).</li>
+    <li><b>Haiku 5.5</b> is stopped by something else. It loses ledger points at every effort, and from high its thinking exhausts the 128k output cap on TALLY-12 and Quarry Duel. Yet at xhigh and max it holds cold-chain in both runs, at xhigh for $0.04 a run.</li>
+  </ul>
+  <p>On the ten original tasks alone the picture is far flatter. These are all clean there: Sonnet 5.6 @ medium ($0.59), Opus 5.6 @ low ($1.03), Sonnet 5.5 @ xhigh ($1.29), Fable 5.2 @ low ($2.41), Opus 5 @ medium ($2.76), Opus 5.5 @ xhigh and Fable 5.1 @ xhigh. That is why the three simulations were added: they turn single-point noise into a ranking.</p>
+</details>
 
-<h3>F3 · Sonnet 5.6 is the value frontier; Opus 5.6 is the fastest way to clean</h3>
-<p>Until December 2026 this finding named Opus 5.5 @ xhigh. Sonnet 5.6 @ medium now does the same thirteen tasks clean, twice, for $1.29 against $7.22 and in 8 minutes against 32 — and the same config is the cheapest clean one on the saturated ten ($0.59, 3 min), so the grid no longer needs separate recommendations for easy and hard work. It is also the most forgiving floor: the three efforts above it are clean too, for 22 cents more at high and 49 cents more at xhigh, so stepping up for safety costs almost nothing. Opus 5.6 is the runner-up family on price ($2.11 at low) and first on time by about half a minute (7.3 min against 7.7), but its cleanliness is not monotone — medium, high and xhigh each lose one TALLY-12 replicate — so read "low" as a measured point, not a threshold. Fable 5.2 has the same shape one tier up: clean at high ($10.81, 28 min) and max, a TALLY-12 slip at xhigh. Opus 5.5 @ high ($4.77, 19 min) still misses only one gauntlet point in one replicate, but it now costs 3.7× a config that misses nothing, and Fable 5.1 @ xhigh costs 15×. Below them the ordering is by what each model cannot hold: Opus 5 is clean on the ten saturated tasks from medium and on TALLY-12 from xhigh, but cold-chain is a coin flip at every effort; Sonnet 5.5 is clean on the saturated ten from xhigh for $1.29 and on cold-chain at medium, xhigh and max, but never holds Quarry Duel and stops answering TALLY-12 at max; Fable 5 clears all three simulations but cold-chain at xhigh; Sonnet 5 peaks at medium and degrades; Haiku 5.5 at medium ($0.54, 53 min for the 13 tasks) scores 86–89 % on TALLY-12 and 48–100 % on cold-chain before the output cap takes its simulations away from high upward. If you run one configuration for everything, Sonnet 5.6 @ medium is the measured answer; if you want an Opus, Opus 5.6 @ low. Two cautions: both 5.6 rows rest on n=2 like the rest of the grid, and they ran on the lighter tools-disabled harness, so the gap to Opus 5.5 is somewhat smaller like-for-like (about 4.8× rather than 5.6×; see Limits).</p>
+<h3 id="f3">F3 · Use Sonnet 5.6 @ medium by default; Opus 5.6 @ low if you want an Opus</h3>
+<p class="take">Sonnet 5.6 @ medium is the cheapest clean configuration for the 13 tasks and for the ten original tasks, so easy and hard work no longer need separate recommendations.</p>
+<ul>
+  <li>For the 13 tasks it costs $1.29 and takes 8 minutes, against $7.22 and 32 minutes for Opus 5.5 @ xhigh, which this finding recommended until December 2026. For the ten original tasks it costs $0.59 and takes 3 minutes.</li>
+  <li>It is the most forgiving choice: the three efforts above it are clean too, for 22 cents more at high and 49 cents more at xhigh. Stepping up for safety costs almost nothing.</li>
+  <li>Opus 5.6 @ low is the cheapest clean configuration outside Sonnet 5.6 ($2.11) and first on time, by about half a minute (7.3 minutes against 7.7). Read “low” as a measured point, not a threshold: medium, high and xhigh each lose one TALLY-12 (T13) run.</li>
+  <li><b>Two cautions.</b> Both 5.6 results rest on two runs, like the rest of the report. They also ran with a shorter system prompt than Opus 5.5 did on the ten original tasks. On equal terms the gap to Opus 5.5 @ xhigh would be about 4.8-fold, not the 5.6-fold that $7.22 against $1.29 suggests (see <a href="#limits">Limits</a>).</li>
+</ul>
+<details><summary>Full detail: how the other models compare</summary>
+  <ul>
+    <li><b>Fable 5.2</b> has the same shape as Opus 5.6 at a higher price: clean at high ($10.81, 28 minutes) and max, with a TALLY-12 slip at xhigh.</li>
+    <li><b>Opus 5.5 @ high</b> ($4.77, 19 minutes) misses only one gauntlet (T4) point in one run, but it now costs 3.7× a configuration that misses nothing.</li>
+    <li><b>Fable 5.1 @ xhigh</b> costs 15× as much as Sonnet 5.6 @ medium.</li>
+    <li><b>Opus 5</b> is clean on the ten original tasks from medium and on TALLY-12 from xhigh, but cold-chain (T14) is a coin flip at every effort.</li>
+    <li><b>Sonnet 5.5</b> is clean on the ten original tasks from xhigh for $1.29, and on cold-chain at medium, xhigh and max. It never holds Quarry Duel (T15) and stops answering TALLY-12 at max.</li>
+    <li><b>Fable 5</b> at xhigh clears the simulations except cold-chain.</li>
+    <li><b>Sonnet 5</b> peaks at medium on the simulations and does worse above it.</li>
+    <li><b>Haiku 5.5 @ medium</b> ($0.54, 53 minutes for the 13 tasks) scores 86–89% on TALLY-12 and 48–100% on cold-chain. From high upward the output cap takes TALLY-12 and Quarry Duel away.</li>
+  </ul>
+</details>
 
-<h3>F4 · Effort buys the last point — at the wrong price</h3>
-<p>Replication revised our own earlier claim that max never wins: on the ten saturated tasks, max is precisely where Sonnet 5 and Fable 5 first went zero-defect in both samples (Sonnet 5's xhigh and Fable 5's xhigh each still dropped a point in one replicate). The hard tier then revised it back for the Sonnet tier: at max Sonnet 5 and Sonnet 5.5 overrun the output or wall-clock budget and score zero on tasks they partly solve at medium (H3). The 5.6 generation breaks that pattern: neither model overran the budget once in 300 runs, and max is clean for both. But the last point is overpriced: over the 13 tasks Sonnet 5.6's ladder runs $1.18 (low) → $1.29 (medium, clean) → $1.51 → $1.78 → $2.93 (max, still clean, nothing gained); Opus 5.6's $2.11 (low, clean) → $2.18 → $2.34 → $2.91 (a TALLY-12 slip in one replicate at each of the three) → $6.36 (max, clean again, nothing gained over low); Opus 5.5's $3.20 (low) → $7.22 (xhigh, clean) → $13.43 (max, still clean, nothing gained); Fable 5.1's $10.42 → $19.61 (xhigh, clean) → $26.44; Fable 5.2's $5.63 → $10.81 (high, clean) → $13.01 (xhigh, a TALLY-12 slip in one replicate) → $30.81 (max, clean again, nothing gained over high); Fable 5's $11.19 → $50.69 at max without ever going clean; Sonnet 5.5's $1.68 → $17.83, with max the step where it stops answering TALLY-12 at all; Sonnet 5's $1.57 → $12.95 with the same collapse; Haiku 5.5's $0.18 → $1.12, with high already the step where TALLY-12 and Quarry Duel go to zero. The cheapest clean sweep in the grid is Sonnet 5.6 @ medium at $1.29 / 7.7 min; the fastest is Opus 5.6 @ low at $2.11 / 7.3 min. The one step of effort that clearly pays is Sonnet 5.6 low → medium: 11 cents for the last ledger and gauntlet points and a stable Quarry Duel. Below the last point, effort mostly bought nothing; on Haiku 4.5 it correlated with <i>worse</i> ledger scores (best sample 5/6 at low vs 2/6-band at high). Escalate one step when a config fails; buy the tier, not the grind, when you need clean.</p>
+<h3 id="f4">F4 · When a configuration fails, switch model; do not go to max</h3>
+<p class="take">One exception: if Sonnet 5.6 fails at low, try it at medium first, for 11 cents more over the 13 tasks. In every other case go to the model in the “step up to” column of <a href="#decisions">§2</a>.</p>
+<ul>
+  <li>Those 11 cents buy the last ledger (T3) and gauntlet (T4) points and a stable Quarry Duel (T15).</li>
+  <li>At max, the five models that have a clean configuration gain nothing over their cheapest clean one; they only cost more (<a href="#ladder">cost table</a>).</li>
+  <li>At max, Sonnet 5 and Sonnet 5.5 run past the output or time limit and score zero on tasks they partly solve at medium (<a href="#f10">F10</a>).</li>
+</ul>
+<details><summary>Full detail: how this finding changed, and what max does to each model</summary>
+  <p>We first claimed that max never wins. Repeating the runs revised that: on the ten original tasks, max is where Sonnet 5 and Fable 5 first lost no point in either run (at xhigh, each still dropped a point in one run). The simulations then revised it back for the two older Sonnets.</p>
+  <p>The 5.6 models break that pattern. Neither went over the output or time limit once in 300 runs, and max is clean for both. But the last point is overpriced:</p>
+  <ul>
+    <li><b>Opus 5.6</b> is clean at low, slips on TALLY-12 (T13) in one run at each of medium, high and xhigh, and is clean again at max.</li>
+    <li><b>Fable 5.2</b> is clean at high, slips on TALLY-12 in one run at xhigh, and is clean again at max.</li>
+    <li><b>Sonnet 5.6, Opus 5.5 and Fable 5.1</b> stay clean from their floor up and gain nothing.</li>
+    <li><b>Fable 5</b> reaches max without ever being clean on the 13 tasks.</li>
+    <li><b>Sonnet 5.5</b> stops answering TALLY-12 at all at max, and <b>Sonnet 5</b> collapses in the same way.</li>
+    <li><b>Haiku 5.5</b> already drops to zero on TALLY-12 and Quarry Duel at high.</li>
+    <li><b>Haiku 4.5</b> gained nothing dependable on the ledger from more effort: 4–5 of 6 at low, 3–4 at medium, 2–5 at high. The clear drop seen in the first runs did not survive a repeat (<a href="#f5">F5</a>).</li>
+  </ul>
+  <p>Below the last point, more effort mostly bought nothing.</p>
+</details>
 
-<h3>F5 · Single-sample crowns die under replication</h3>
-<p>Three cc1 headliners regressed at n=2: Opus 4.8@low's perfect sweep (second ledger sample: 3/6 — its range is now 3–6 at every effort), Sonnet@xhigh's ledger crossing (5–6), and Haiku 4.5's crisp "effort inversions" (now wide variance bands: T3 2–5, T6 7–13, deep puzzles 3–6 at high). What replicated instead: Opus 5's cleanliness, the E generation wall, and Fable's stubborn single gauntlet point at every effort below max — a slip Fable 5.1 then reproduced at every effort below xhigh and Fable 5.2 finally lost (10/10 in all ten runs, as in Opus 5.6's ten). Treat any n=1 surprise as a hypothesis; this repository exists so you can rerun it.</p>
+<h3 id="f5">F5 · Striking results from a single run often disappear on the second</h3>
+<p class="take">Three headline results from the first round of runs (cc1) did not survive a repeat.</p>
+<ul>
+  <li><b>Opus 4.8 @ low’s perfect set.</b> Its second ledger (T3) run scored 3/6. Its range is now 3–6 at low and high.</li>
+  <li><b>Sonnet 5 @ xhigh solving the ledger.</b> It now ranges 5–6.</li>
+  <li><b>Haiku 4.5’s clear-cut drops at higher effort.</b> They are now wide ranges: ledger 2–5 and 4-attribute puzzles (T5B) 3–6 at high, and CSV (T6) 7–13 at low.</li>
+</ul>
+<details><summary>Full detail: what did repeat</summary>
+  <ul>
+    <li>Opus 5 stayed clean on the ten original tasks.</li>
+    <li>The gap between generations on the subtle bugs (E) held (<a href="#f8">F8</a>).</li>
+    <li>Fable 5 lost a single gauntlet (T4) point at every effort below max, on the same constraint except at high. Fable 5.1 then lost that same point at every effort below xhigh. Fable 5.2 no longer does: 10/10 in all ten runs, as in Opus 5.6’s ten.</li>
+  </ul>
+  <p>Treat any surprise from a single run as a hypothesis. This repository exists so that you can rerun it.</p>
+</details>
 
-<h3>F6 · Cheap per token ≠ capable, but it is genuinely cheap</h3>
-<p>Haiku 4.5 was never clean and its variance bands are the widest in the grid — it scores 3–17 % on the three simulations at every effort — yet a full 13-task sweep costs $1.84–2.43, and inside the saturated zone it matched every tier in both samples. Haiku 5.5 replaces it at a tenth of the list price ($0.10/$0.50): the ten saturated tasks cost $0.04 at low and 3 minutes, every puzzle set, CSV, math and knowledge item is clean at every effort, and the simulations stop being noise — 86–89 % on TALLY-12 and a clean cold-chain pair at xhigh. What it cannot do is the ledger (3–6/6, never clean) or finish a 200-turn simulation inside the 128k output budget at high effort or above. Route mechanical work to Haiku 5.5 at low; route long exact simulation and precision aggregation elsewhere.</p>
+<h3 id="f6">F6 · Haiku 5.5 is very cheap and right for mechanical work</h3>
+<p class="take">It never holds the ledger (<a href="#t3">T3</a>) in both runs, and from high effort up it cannot finish TALLY-12 (<a href="#t13">T13</a>) or Quarry Duel (<a href="#t15">T15</a>) within the output cap.</p>
+<ul>
+  <li>At low, the ten original tasks cost $0.04 and take 3 minutes, at a tenth of Haiku 4.5’s list price.</li>
+  <li>Every puzzle set, CSV, math and knowledge task is clean at every effort.</li>
+  <li>Use Haiku 5.5 @ low for mechanical work. Send long exact simulations and exact aggregation elsewhere.</li>
+</ul>
+<details><summary>Full detail</summary>
+  <p>Haiku 5.5’s list price is $0.10 in / $0.50 out per million tokens. On the simulations it is no longer just noise: 86–89% on TALLY-12 at medium and two clean cold-chain (T14) runs at xhigh. On the ledger it scores 3–6 of 6 where it finishes, and is never clean.</p>
+  <p>Haiku 4.5 was never clean, and its ranges on the ten original tasks are the widest in the report. It averages 3–17% on each of the three simulations, at every effort. Yet all 13 tasks cost only $1.84–2.43, and it got full marks in every run at every effort on knowledge recall (<a href="#t7">T7</a>), classic bug review (<a href="#t9">T9</a>) and state simulation (<a href="#t10">T10</a>).</p>
+</details>
 
-<h3>F7 · The bill is verbosity: effort multiplies cost for the same scores</h3>
-<p>Within every family, the 13-task sweep cost rises 1.3–11× from low to max (Haiku 4.5 $1.84→$2.43; Haiku 5.5 $0.18→$1.12; Sonnet 5 $1.57→$12.95; Sonnet 5.5 $1.68→$17.83; Sonnet 5.6 $1.18→$2.93; Opus 5 $5.24→$16.93; Opus 5.5 $3.20→$13.43; Opus 5.6 $2.11→$6.36; Fable 5 $11.19→$50.69; Fable 5.1 $10.42→$26.44; Fable 5.2 $5.63→$30.81) and time usually rises faster (Opus 5.5: 11→65 min; Opus 5.6: 7→29 min; Sonnet 5.6: 7→20 min; Fable 5.2: 13→83 min; Sonnet 5.5: 13→150 min; Sonnet 5: 11→162 min; Haiku 5.5: 18→111 min) — above xhigh mostly for identical scores, and on Sonnet 5 and 5.5 for worse ones. The 5.6 generation is cheaper because it is terser, not because its tokens are: list prices match the 5.5 generation, but on TALLY-12 at high Opus 5.6 writes about 16k output tokens where Opus 5.5 writes 42–45k, and Sonnet 5.6 about 23k where Sonnet 5.5 writes 67–71k. Opus 5.5 shows what the top step buys: max costs 1.9× its already-clean xhigh and takes twice as long for the same 13/13. Fable 5.2's max costs 2.9× its clean high, and two runs carry most of it: the ledger and Quarry Duel each ran past the 128k output cap into a continuation turn ($11.51 and $10.02) for answers the same model gets at low for $1.53 and $1.46. Grind-prone precision work belongs at Sonnet 5.6's floor, or Opus 5.6's — or give the model tools: in the archived tool-enabled rounds, execution access saturated these tasks for every tier.</p>
+<h3 id="f7">F7 · Higher effort mostly buys longer answers, not better scores</h3>
+<p class="take">From low to max, the 13-task cost rises 1.3–11× within each model; above xhigh the scores are mostly identical.</p>
+<ul>
+  <li>Time usually rises faster than cost (<a href="#ladder">cost table</a>).</li>
+  <li>On Sonnet 5 and Sonnet 5.5, average scores on the simulations get worse above xhigh, not better.</li>
+  <li>The 5.6 models are cheaper because they write less, not because their tokens are cheaper: list prices match the 5.5 models.</li>
+</ul>
+<details><summary>Full detail</summary>
+  <ul>
+    <li><b>Answer length.</b> On TALLY-12 (T13) at high, Opus 5.6 writes about 16k output tokens where Opus 5.5 writes 42–45k. Sonnet 5.6 writes about 23k where Sonnet 5.5 writes 67–71k.</li>
+    <li><b>Opus 5.5</b> shows what the top step buys: max costs 1.9× its already-clean xhigh and takes twice as long, for the same 13 of 13 tasks.</li>
+    <li><b>Fable 5.2</b> at max costs 2.9× its clean high. Two runs carry most of that: the ledger (T3) and Quarry Duel (T15) each ran past the 128k output cap into a second turn ($11.51 and $10.02), for answers the same model gives at low for $1.53 and $1.46.</li>
+    <li><b>Long, exact work</b> belongs at Sonnet 5.6’s floor, or Opus 5.6’s. Or give the model tools: in the archived rounds with tools, being able to run code let every model solve these tasks.</li>
+  </ul>
+</details>
 
-<h3>F8 · The generation gap lives in novel semantics — and in reliability</h3>
-<p>Opus 4.8 stalls at 4/5 on the subtle semantic bugs at low and high and fixes the fifth only at xhigh — in all four samples across both study generations — while Opus 5 and Fable found 5/5 at every effort, twice. And at the same list price as Opus 5, Opus 4.8 never produced a clean sweep. The same-price generation upgrade is free reliability; take it and re-find your floor a step or two lower. The point releases replicated the pattern in miniature: Fable 5.1 kept 5/5 on the subtle bugs at every effort and moved Fable's clean point down one step (xhigh instead of max); Opus 5.5 also found 5/5 at every effort, but its cheaper list price is paid back in effort — it needs xhigh to be clean where Opus 5 needs medium. Fable 5.2, at a lower list price again ($8/$40), moved the Fable floor a second time: clean at high for $10.81 where Fable 5.1 needs xhigh for $19.61, the gauntlet slip gone at every effort, 5/5 on the subtle bugs at every effort, and cold-chain — which Fable 5 never held twice and Fable 5.1 held only from xhigh — clean from low. What it gives back is a TALLY-12 slip at xhigh that Fable 5.1 does not have. The Sonnet generation went the other way: Sonnet 5.5 finds 5/5 on the subtle bugs at every effort where Sonnet 5 stalled at 4/5 below high, and on the ten saturated tasks moves the Sonnet floor from max ($3.55) to xhigh ($1.29) at the same list price — though over all 13 tasks neither of those two is ever clean. The 5.6 pair is the largest same-price step in the grid: at unchanged list prices, Sonnet 5.6 takes the Sonnet tier from never clean to clean at medium for $1.29 — exactly what Sonnet 5.5 @ xhigh costs for the ten saturated tasks alone — and Opus 5.6 moves the Opus floor from xhigh ($7.22) to low ($2.11). Both find 5/5 on the subtle bugs at every effort. What Opus 5.6 gives back is TALLY-12: Opus 5.5 holds it at every effort from medium, Opus 5.6 only at low and max. The Haiku generation is the largest price step in the grid: Haiku 5.5 costs a tenth of Haiku 4.5 per token, erases Haiku 4.5's variance bands on the saturated ten (puzzles, CSV, math and recall all clean at every effort), finds 5/5 subtle bugs in all but one run (4/5 once, at high) where Haiku 4.5 wandered 3–5, and takes TALLY-12 from 3–6 % to 86–89 % at medium — while inheriting a new failure mode, the output cap, from high upward. Re-find the floor after every release, in both directions.</p>
+<h3 id="f8">F8 · Find your cheapest clean configuration again after every release</h3>
+<p class="take">At unchanged list prices, the 5.6 generation took Sonnet from never clean to clean at medium, and moved Opus from xhigh to low.</p>
+<ul>
+  <li>Newer is not better at everything: Opus 5.6 slips on TALLY-12 (<a href="#t13">T13</a>) at efforts where Opus 5.5 holds it.</li>
+  <li>The gap between generations shows on the subtle bugs (<a href="#e">E</a>), where the meaning of the code is unfamiliar, and in how reliably a model repeats a perfect result.</li>
+</ul>
+<details><summary>Full detail: each generation step</summary>
+  <ul>
+    <li><b>Opus 4.8 → Opus 5, same list price.</b> Opus 4.8 stalls at 4/5 on the subtle bugs at low and high and finds the fifth only at xhigh, in all four samples across both rounds of this study. Opus 5 and Fable 5 found 5/5 at every effort, twice. Opus 4.8 never produced a clean set. The upgrade is free reliability: take it, and look for your floor a step or two lower.</li>
+    <li><b>Opus 5 → Opus 5.5, cheaper.</b> It also finds 5/5 at every effort, but pays its lower list price back in effort. On the ten original tasks it needs xhigh to be clean where Opus 5 needs medium.</li>
+    <li><b>Opus 5.5 → Opus 5.6, same list price.</b> The Opus floor moves from xhigh ($7.22) to low ($2.11), still with 5/5 on the subtle bugs at every effort. What it gives back is TALLY-12: Opus 5.5 holds it at every effort from medium, Opus 5.6 only at low and max.</li>
+    <li><b>Fable 5 → Fable 5.1.</b> It kept 5/5 on the subtle bugs at every effort, and on the ten original tasks moved the clean point down one step, from max to xhigh.</li>
+    <li><b>Fable 5.1 → Fable 5.2, cheaper ($8 in / $40 out).</b> Clean at high for $10.81 where Fable 5.1 needs xhigh for $19.61. The gauntlet (T4) slip is gone at every effort, and it finds 5/5 on the subtle bugs at every effort. Cold-chain (T14), which Fable 5 never held twice and Fable 5.1 held only from xhigh, is clean from low. What it gives back is a TALLY-12 slip at xhigh that Fable 5.1 does not have.</li>
+    <li><b>Sonnet 5 → Sonnet 5.5, same list price.</b> It finds 5/5 on the subtle bugs at every effort where Sonnet 5 stalled at 4/5 below high. For the ten original tasks the floor moves from max ($3.55) to xhigh ($1.29). Over all 13 tasks neither is ever clean.</li>
+    <li><b>Sonnet 5.5 → Sonnet 5.6, same list price.</b> With Opus 5.6, the largest step in the report without a price change: from never clean to clean at medium for $1.29, exactly what Sonnet 5.5 @ xhigh costs for the ten original tasks alone. It finds 5/5 on the subtle bugs at every effort.</li>
+    <li><b>Haiku 4.5 → Haiku 5.5, a tenth of the price per token.</b> The largest price step in the report. The wide ranges on the ten original tasks are gone (puzzles, CSV, math and recall are clean at every effort). It finds 5/5 subtle bugs in all but one run (4/5 once, at high) where Haiku 4.5 ranged 3–5. TALLY-12 goes from 3–8% to 86–89% at medium. In return it has a new way to fail, the output cap, from high upward.</li>
+  </ul>
+</details>
 
-<h3>F9 · Three simulations, and the separator has moved</h3>
-<p>TALLY-12 is held cleanly in both replicates by twenty of the 56 configurations, cold-chain by twenty-five and Quarry Duel by twenty-six. Fifteen of the cold-chain passes come from three families — <b>Fable 5.2, Opus 5.6 and Sonnet 5.6, which hold it at every effort</b>; the rest are Opus 5.5 from high, Fable 5.1 from xhigh, Sonnet 5.5 at medium, xhigh and max, Haiku 5.5 at xhigh and max, and nobody else twice at any effort. Cold-chain is a 30-day, four-depot perishable-inventory simulation with ratio-based rationing; the failure is always one bookkeeping slip around a stockout or expiry day that propagates through every later checkpoint. Opus 5 lands at 100 % in one replicate and 20–50 % in the other at every effort; Opus 4.8 never exceeds 78 % except one perfect xhigh run; Fable 5 never holds it twice. It is the task that separated the frontier up to Fable 5.1, and it costs $0.04–$1.70 a run. For the three newest families it no longer separates anything (60/60 in all thirty runs, from $0.12 on Sonnet 5.6 @ low). TALLY-12 does: it is the only task Fable 5.2 or Opus 5.6 ever drops a point on. Opus 5.6's three misses are the same wrong answer, field for field, at medium, high and xhigh — program A perfect, program B off from its twelfth output and halting two steps early — which looks like one recurring misstep rather than random noise. Sonnet 5.6 never makes it: 80/80 in all ten runs.</p>
+<h3 id="f9">F9 · The task that separates the models has changed</h3>
+<p class="take">Cold-chain (<a href="#t14">T14</a>) did so up to Fable 5.1. Fable 5.2, Opus 5.6 and Sonnet 5.6 hold it in every run; for the first two, TALLY-12 (<a href="#t13">T13</a>) is now the only task that costs points.</p>
+<ul>
+  <li>Of the 56 configurations, 20 hold TALLY-12 in both runs, 25 hold cold-chain and 26 hold Quarry Duel (<a href="#t15">T15</a>).</li>
+  <li>The three newest models score 60/60 on cold-chain in all thirty runs, from $0.12 a run on Sonnet 5.6 @ low.</li>
+  <li>Sonnet 5.6 never slips on TALLY-12: 80/80 in all ten runs.</li>
+</ul>
+<details><summary>Full detail</summary>
+  <p><b>What cold-chain is.</b> A 30-day simulation of perishable stock in four depots, with shortages shared out by ratio. Most failing runs are already wrong at the first checkpoint, day 15. A configuration that holds it costs $0.04–$1.79 a run.</p>
+  <p><b>Who holds cold-chain.</b> Fifteen of the 25 configurations come from <b>Fable 5.2, Opus 5.6 and Sonnet 5.6, which hold it at every effort</b>. The rest are Opus 5.5 from high, Fable 5.1 from xhigh, Sonnet 5.5 at medium, xhigh and max, and Haiku 5.5 at xhigh and max. No other model holds it twice at any effort:</p>
+  <ul>
+    <li>Opus 5 lands at 100% in one run and 20–50% in the others at every effort.</li>
+    <li>Opus 4.8 never exceeds 78%, except for one perfect run at xhigh.</li>
+    <li>Fable 5 never holds it twice.</li>
+  </ul>
+  <p><b>TALLY-12 misses.</b> Opus 5.6’s three misses are the same wrong answer, field for field, at medium, high and xhigh: program A is perfect, program B is off from its twelfth output and halts two steps early. That looks like one recurring misstep rather than random noise.</p>
+</details>
 
-<h3>F10 · The effort axis shows, in both directions</h3>
-<p>Haiku 4.5 never leaves the noise floor on the simulations (3–17 % at every effort). Haiku 5.5 shows the whole axis in one family: at low it scores 25–52 % on TALLY-12, 0–10 % on cold-chain and declines Quarry Duel outright (prose instead of JSON, scored 0); at medium 86–89 %, 48–100 % and 25–44 %; from high its thinking consumes the 128k output budget on TALLY-12 and Quarry Duel (0 in every replicate) while cold-chain keeps improving to a clean pair at xhigh. At low the Sonnet generations are three different models: Sonnet 5 is noise (1–5 %), Sonnet 5.5 is erratic (3–89 %), and Sonnet 5.6 is clean on TALLY-12 and cold-chain and misses only one Quarry Duel run. Above medium the two older Sonnets diverge: Sonnet 5.5 improves through xhigh (cold-chain clean, TALLY-12 85–90 %) and then falls off a cliff at max — 0 % on TALLY-12 in both replicates, because thinking consumes the 128k output budget and no answer arrives. Sonnet 5 peaks at medium (75–81 % everywhere) and degrades from high onwards, ending with two budget overruns at max. Max effort bought Sonnet 5.6, Opus 5.5 and Fable 5.1 nothing they did not already have at xhigh. Opus 5.6 and Fable 5.2 are flat where the others climb — cold-chain and Quarry Duel are clean from low — and non-monotone where they are not: Opus 5.6's TALLY-12 is clean at low, 64–100 % at medium, high and xhigh, and clean at max; Fable 5.2's reads 69–100 % at low, 69–84 % at medium, clean at high, 69–100 % at xhigh and clean at max, with three of the four misses landing on the identical score. Sonnet 5.6 is the first model here for which effort is nearly irrelevant above low: every simulation is clean from medium, and more effort only adds cost.</p>
+<h3 id="f10">F10 · On the simulations, more effort can hurt</h3>
+<p class="take">Haiku 5.5, Sonnet 5 and Sonnet 5.5 run out of output or time budget at high settings. Opus 5.6 and Fable 5.2 slip on TALLY-12 (<a href="#t13">T13</a>) at some efforts and not at others.</p>
+<ul>
+  <li><b>Haiku 5.5</b> from high: 0 on TALLY-12 and Quarry Duel (T15) in every run.</li>
+  <li><b>Sonnet 5.5</b> at max: 0% on TALLY-12 in both runs, because its thinking uses up the 128k output budget and no answer arrives.</li>
+  <li><b>Sonnet 5</b> peaks at medium and degrades from high onwards.</li>
+  <li><b>Sonnet 5.6</b> is the first model here for which effort hardly matters above low: every simulation is clean from medium, and more effort only adds cost.</li>
+</ul>
+<details><summary>Full detail: each model across the effort levels</summary>
+  <p>Percentages are the range of single runs unless marked as averages.</p>
+  <ul>
+    <li><b>Haiku 4.5</b> never gets far: it averages 3–17% on each simulation, at every effort.</li>
+    <li><b>Haiku 5.5</b> at low scores 25–52% on TALLY-12 and 0–10% on cold-chain (T14), and declines Quarry Duel outright (prose instead of JSON, scored 0). At medium it scores 86–89%, 48–100% and 25–44%. From high, cold-chain alone keeps improving, to two clean runs at xhigh.</li>
+    <li><b>The Sonnets at low</b> are three different models. Sonnet 5 gets almost nothing right (averages 1–5%), Sonnet 5.5 is erratic (3–89% in single runs), and Sonnet 5.6 is clean on TALLY-12 and cold-chain and misses only one Quarry Duel run.</li>
+    <li><b>Sonnet 5.5</b> does best at high on TALLY-12 (90% on average, 85% at xhigh, 0 at max) and Quarry Duel (75% on average, 32% at xhigh). Only cold-chain is still clean at xhigh and max, as it already was at medium.</li>
+    <li><b>Sonnet 5</b> averages 75–81% on the simulations at medium. At max, both Quarry Duel runs and one TALLY-12 run go over budget.</li>
+    <li><b>Sonnet 5.6, Opus 5.5 and Fable 5.1</b> gained nothing at max that they did not already have at xhigh.</li>
+    <li><b>Opus 5.6</b> is clean on cold-chain and Quarry Duel from low. Its TALLY-12 is clean at low, 64–100% at medium, high and xhigh, and clean at max.</li>
+    <li><b>Fable 5.2</b> is also clean on cold-chain and Quarry Duel from low. Its TALLY-12 reads 69–100% at low, 69–84% at medium, clean at high, 69–100% at xhigh and clean at max. Three of the four misses have the identical score.</li>
+  </ul>
+</details>
 
-<h3>F11 · Replicates matter more on the simulations than anywhere else</h3>
-<p>The simulation graders award partial credit, but a single state slip cascades through everything after it, so the same configuration can score 30 % and 100 % on consecutive runs — Opus 5 at medium on Quarry Duel, Fable 5 at high on cold-chain, Haiku 5.5 at medium on cold-chain, Sonnet 5.5 at low on Quarry Duel, Sonnet 5.6 at low on the same task (31 % and 100 %). The map's min–max cells carry that spread; treat any cell wider than 30 points of its total as "unreliable here", not as a mean, and read the scatter's circle size (mean share of points dropped) as the honest summary of a config's reliability.</p>
+<h3 id="f11">F11 · One configuration can score 30% and 100% on consecutive runs of the same simulation</h3>
+<p class="take">Read a wide range in the <a href="#map">results table</a> as “unreliable here”, not as an average.</p>
+<ul>
+  <li>The simulation graders give partial credit, but one slip can carry through everything after it.</li>
+  <li>Sonnet 5.6 @ low did this on Quarry Duel (<a href="#t15">T15</a>): 31% and 100%.</li>
+  <li>As a rule of thumb, treat any cell whose range is wider than 30% of its total as unreliable.</li>
+</ul>
+<details><summary>Full detail</summary>
+  <p>Much the same happened to Opus 5 @ medium (30% and 100%) and Sonnet 5.5 @ medium (27% and 100%) on Quarry Duel, and to Fable 5 @ xhigh (37% and 100%) and Haiku 5.5 @ medium (48% and 100%) on cold-chain (T14).</p>
+  <p>In the cost and time chart, the size of a circle (average share of points dropped) is the honest summary of a configuration’s reliability.</p>
+</details>

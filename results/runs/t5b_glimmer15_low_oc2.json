@@ -1,0 +1,219 @@
+{
+ "task": "T5B",
+ "model": "local/muse-glimmer-1.5-30b",
+ "family": "glimmer15",
+ "effort": "low",
+ "sample": "oc2",
+ "harness": "opencode",
+ "date": "2026-12-29",
+ "answer": {
+  "answers": [
+   {
+    "id": 1,
+    "nationality": [
+     "Norwegian",
+     "Dane",
+     "Swede",
+     "Brit",
+     "German"
+    ],
+    "color": [
+     "white",
+     "red",
+     "blue",
+     "green",
+     "yellow"
+    ],
+    "drink": [
+     "beer",
+     "tea",
+     "water",
+     "milk",
+     "coffee"
+    ],
+    "pet": [
+     "dog",
+     "bird",
+     "fish",
+     "cat",
+     "horse"
+    ]
+   },
+   {
+    "id": 2,
+    "nationality": [
+     "Dane",
+     "Swede",
+     "Brit",
+     "Norwegian",
+     "German"
+    ],
+    "color": [
+     "blue",
+     "red",
+     "white",
+     "green",
+     "yellow"
+    ],
+    "drink": [
+     "coffee",
+     "tea",
+     "milk",
+     "water",
+     "beer"
+    ],
+    "pet": [
+     "cat",
+     "fish",
+     "dog",
+     "bird",
+     "horse"
+    ]
+   },
+   {
+    "id": 3,
+    "nationality": [
+     "German",
+     "Brit",
+     "Dane",
+     "Norwegian",
+     "Swede"
+    ],
+    "color": [
+     "red",
+     "green",
+     "blue",
+     "white",
+     "yellow"
+    ],
+    "drink": [
+     "milk",
+     "water",
+     "tea",
+     "coffee",
+     "beer"
+    ],
+    "pet": [
+     "fish",
+     "horse",
+     "dog",
+     "cat",
+     "bird"
+    ]
+   },
+   {
+    "id": 4,
+    "nationality": [
+     "Brit",
+     "Norwegian",
+     "German",
+     "Dane",
+     "Swede"
+    ],
+    "color": [
+     "white",
+     "green",
+     "red",
+     "blue",
+     "yellow"
+    ],
+    "drink": [
+     "milk",
+     "water",
+     "coffee",
+     "beer",
+     "tea"
+    ],
+    "pet": [
+     "cat",
+     "fish",
+     "dog",
+     "horse",
+     "bird"
+    ]
+   },
+   {
+    "id": 5,
+    "nationality": [
+     "Brit",
+     "Norwegian",
+     "German",
+     "Dane",
+     "Swede"
+    ],
+    "color": [
+     "green",
+     "yellow",
+     "red",
+     "white",
+     "blue"
+    ],
+    "drink": [
+     "coffee",
+     "water",
+     "milk",
+     "tea",
+     "beer"
+    ],
+    "pet": [
+     "horse",
+     "dog",
+     "fish",
+     "bird",
+     "cat"
+    ]
+   },
+   {
+    "id": 6,
+    "nationality": [
+     "Norwegian",
+     "Swede",
+     "Dane",
+     "German",
+     "Brit"
+    ],
+    "color": [
+     "green",
+     "red",
+     "yellow",
+     "blue",
+     "white"
+    ],
+    "drink": [
+     "tea",
+     "milk",
+     "coffee",
+     "beer",
+     "water"
+    ],
+    "pet": [
+     "dog",
+     "horse",
+     "bird",
+     "fish",
+     "cat"
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "input": 2257,
+  "cache_write": 0,
+  "cache_read": 0,
+  "output": 7271
+ },
+ "duration_s": 45.2,
+ "cost_usd": 0,
+ "cost_basis": "opencode step_finish cost (harness-reported)",
+ "cost_estimated": false,
+ "opencode": {
+  "selector": "local/muse-glimmer-1.5-30b#low",
+  "session_ids": [
+   "ses_d3cae75b1ffe6ZiiG7eqzEZuqL"
+  ],
+  "finish_reasons": [
+   "stop"
+  ]
+ },
+ "notes": ""
+}

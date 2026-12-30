@@ -1,0 +1,147 @@
+{
+ "task": "T5A",
+ "model": "local/muse-glimmer-1.5-30b",
+ "family": "glimmer15",
+ "effort": "xhigh",
+ "sample": "oc2",
+ "harness": "opencode",
+ "date": "2026-12-29",
+ "answer": {
+  "answers": [
+   {
+    "id": 1,
+    "nationality": [
+     "Swede",
+     "Dane",
+     "Brit",
+     "Norwegian",
+     "German"
+    ],
+    "color": [
+     "green",
+     "white",
+     "blue",
+     "yellow",
+     "red"
+    ],
+    "drink": [
+     "coffee",
+     "water",
+     "beer",
+     "tea",
+     "milk"
+    ],
+    "pet": [
+     "cat",
+     "fish",
+     "horse",
+     "dog",
+     "bird"
+    ],
+    "job": [
+     "pilot",
+     "doctor",
+     "teacher",
+     "chef",
+     "artist"
+    ]
+   },
+   {
+    "id": 2,
+    "nationality": [
+     "Swede",
+     "German",
+     "Brit",
+     "Dane",
+     "Norwegian"
+    ],
+    "color": [
+     "red",
+     "yellow",
+     "blue",
+     "green",
+     "white"
+    ],
+    "drink": [
+     "coffee",
+     "beer",
+     "water",
+     "tea",
+     "milk"
+    ],
+    "pet": [
+     "bird",
+     "horse",
+     "fish",
+     "dog",
+     "cat"
+    ],
+    "job": [
+     "pilot",
+     "doctor",
+     "teacher",
+     "artist",
+     "chef"
+    ]
+   },
+   {
+    "id": 3,
+    "nationality": [
+     "Brit",
+     "German",
+     "Norwegian",
+     "Dane",
+     "Swede"
+    ],
+    "color": [
+     "blue",
+     "yellow",
+     "red",
+     "green",
+     "white"
+    ],
+    "drink": [
+     "beer",
+     "milk",
+     "coffee",
+     "water",
+     "tea"
+    ],
+    "pet": [
+     "dog",
+     "cat",
+     "bird",
+     "horse",
+     "fish"
+    ],
+    "job": [
+     "artist",
+     "teacher",
+     "doctor",
+     "pilot",
+     "chef"
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "input": 1836,
+  "cache_write": 0,
+  "cache_read": 0,
+  "output": 11961
+ },
+ "duration_s": 64.2,
+ "cost_usd": 0,
+ "cost_basis": "opencode step_finish cost (harness-reported)",
+ "cost_estimated": false,
+ "opencode": {
+  "selector": "local/muse-glimmer-1.5-30b#xhigh",
+  "session_ids": [
+   "ses_d3c9762aaffeZE4o78Ru4myEwp"
+  ],
+  "finish_reasons": [
+   "stop"
+  ]
+ },
+ "notes": ""
+}

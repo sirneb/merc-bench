@@ -5,8 +5,8 @@ end the same way: record files land in `results/runs/`, and `make report`
 regrades everything and rebuilds the report with your rows in the map.
 
 That is the **data** half. The report also carries hand-written conclusions
-(findings, decision charts, claims scoreboard, limits, per-task verdicts) that
-do **not** regenerate. If you are adding a model to *this* repository rather
+(the answer in §1, findings, "Which configuration to use", vendor claims, limits,
+per-task verdicts) that do **not** regenerate. If you are adding a model to *this* repository rather
 than running it privately, work through the [complete checklist](#complete-checklist-adding-a-model-to-the-shipped-grid)
 at the end of this document; the first two additions after launch (Fable 5.1
 and Opus 5.5) shipped data-only and left that prose describing a six-model
@@ -59,6 +59,24 @@ You don't need our runner at all:
    into `results/runs/` (unique `sample` tag; exact `model` id; honest `notes`).
 3. `make report`.
 
+**A model you ran locally** has no bill, so it gets no row in `DEFAULT_PRICES` and
+its `cost_usd` stays empty. If a provider hosts the same model, add its price,
+source and the date you checked it to `HOSTED_PRICES` in `runner/run.py`. The
+aggregator then writes `hosted_cost_usd`, the recorded tokens at that price, to
+`scores.csv` and `summary.json`. The report plots and tabulates it with a †
+("equivalent hosted cost, not spent") and never adds it to the inference total.
+The note under the chart also gives GPU rental and electricity for the recorded
+run times, from `local_run_assumptions` in `report/config.json`. If nobody hosts
+the model, don't invent a price: the tables show "n/a" and the chart leaves it out.
+
+**An open model** goes in the "Open models" group: set `"group": "open"` on it in
+`report/config.json`. Models without a `group` are Claude models. The groups are
+defined under `groups` in the same file. A group with `"side_comparison": true`
+gets its own row in the chart legend (with its `marker` shape) and its own block
+in the results and cost tables. The generated counts ("of 56 configurations"),
+floors and "cheapest" lines leave it out, and `make lint-prose` does not ask for
+it in the prose. Say in `limits.html` how its runs differ.
+
 Conditions that keep runs comparable to the shipped dataset:
 
 - **No tools** during the task (no code execution, no web) — this is the single
@@ -107,13 +125,14 @@ generator only warns (`make lint-prose`), it cannot write the conclusions.
 - [ ] `runner/aggregate.py` → `FAMILY_ORDER`: insert in tier order. This fixes
       the row order of the map and every table.
 - [ ] `report/config.json` → append to `models` (`family`, `name`, `model_id`,
-      `color`, `price`, optional `note`/`prior_generation`) in the same tier
-      position, and extend `dates` with the measurement window
-      (`…; <Name>: YYYY-MM-DD → YYYY-MM-DD`).
+      `color`, `price`, optional `note`/`prior_generation`/`group`) in the same tier
+      position, add the measurement window to the `dates` list
+      (`<Name>: YYYY-MM-DD → YYYY-MM-DD`, printed in §7), and extend
+      `dates_short` (the span shown in the page header).
 - [ ] `report/config.json` → set `"prior_generation": true` on any family that is
       now more than one release behind the newest in its tier. It is a manual flag:
       it hides the family from the cost/time chart until the reader turns on
-      "Show prior generation", tags its rows in the map, and exempts it from the
+      "Show older models", tags its rows in the map, and exempts it from the
       `decisions.html` prose lint. Every table and number still includes it.
 - [ ] `report/template.html` → add the `--<family>` colour token in **both** the
       light `:root` block and the dark-mode block.
@@ -153,16 +172,21 @@ generator only warns (`make lint-prose`), it cannot write the conclusions.
 Read each fragment top to bottom asking: *does the new row change, confirm or
 contradict this sentence?* Ranked by how often a new model has broken them:
 
-- [ ] `report/template.html` §1 KPI captions. The three "big" cards summarise
-      the whole grid; the floor card and the "cheap route to zero-defect" card
-      name specific models and must be re-checked every time.
+- [ ] `report/template.html` §1: the answer block, the three takeaways and the
+      "How sure is this?" list. They name models and counts ("48 of the 56",
+      "five models") and must be re-checked every time. Costs and times in the
+      answer block are filled in through `{{COST:family@effort}}`,
+      `{{COST10:…}}` and `{{MIN:…}}`; the floors table (§1), the cost ladder
+      (in F2), the results table and each task card's "Result" line regenerate.
 - [ ] `report/fragments/findings.html` **F2** (floors: must list every family and
       the replicated-clean count) and **F3** (value frontier: is the recommended
       "one config for everything hard" still the cheapest clean one?). Then F4,
-      F7 (effort ladders and low→max cost multipliers per family) and F8
+      F7 (what each effort step buys, and the low→max cost range; the
+      per-family cost ladder itself is the generated table in F2) and F8
       (generation gaps: a same-price successor is exactly the F8 story).
-- [ ] `report/fragments/decisions.html`. Each row's Use/Budget/Escalate cells
-      name models. If the new model is cheaper-and-clean on the evidence the row
+- [ ] `report/fragments/decisions.html` ("Which configuration to use"). Each
+      row's "Use", "Cheaper option" and "step up to" cells name models, and the
+      chip in the last column says how directly the row was measured. If the new model is cheaper-and-clean on the evidence the row
       cites, it replaces the recommendation; if it is not measured for that
       row, leave it out rather than guess.
 - [ ] `report/fragments/scoreboard.html`. Re-grade any claim that names a model
@@ -180,7 +204,7 @@ contradict this sentence?* Ranked by how often a new model has broken them:
 ### 6. Verify and ship
 
 - [ ] `make lint-prose` (also run by `make verify`) — fails if a family in
-      `config.json` is missing from the findings, the decision chart, or the
+      `config.json` is missing from the findings, "Which configuration to use", or the
       README headline table. Passing it is necessary, not sufficient; it cannot
       check that what you wrote is right.
 - [ ] Commit data and prose together, then `make verify` → `VERIFY OK`

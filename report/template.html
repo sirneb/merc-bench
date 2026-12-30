@@ -3,22 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MERC — Model · Effort · Reliability · Cost</title>
+<title>MERC — which Claude model, at which effort?</title>
 <style>
   :root {
     --paper: #F6F7F5; --ink: #1C2126; --muted: #5A6572; --line: #D9DDDA;
     --card: #FFFFFF; --wash: #EEF0ED;
-    --haiku: #0E8A7B; --haiku55: #4C9A2A; --sonnet: #2E5FA3; --opus: #6A4FA3; --opus48: #A04E7C;
-    --fable: #C2521F; --fable51: #B8860B; --fable52: #B23A30; --opus55: #6A4FBF; --sonnet55: #1F7A8C; --opus56: #3F2E9C; --sonnet56: #12566B;
-    --good: #0E8A7B; --warn: #B3830A; --good-bg: #0E8A7B14; --warn-bg: #B3830A1F;
+    --haiku: #0B7265; --haiku55: #3B7A20; --sonnet: #2E5FA3; --opus: #6A4FA3; --opus48: #A04E7C;
+    --fable: #C2521F; --fable51: #8F6808; --fable52: #B23A30; --opus55: #6A4FBF; --sonnet55: #1F7A8C; --opus56: #3F2E9C; --sonnet56: #12566B;
+    --glimmer15: #B5179E;
+    --good: #0B7265; --warn: #7A5C08; --bad: #A3271E;
+    --good-bg: #0B726514; --warn-bg: #B3830A1F; --bad-bg: #A3271E1A;
     --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     --body: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root { --paper:#14181C; --ink:#E8EAE6; --muted:#97A1AB; --line:#2B323A;
       --card:#1B2127; --wash:#1F262D; --haiku:#3BC0AE; --haiku55:#8FD66A; --sonnet:#7AA5E8;
-      --opus:#B29BE8; --opus48:#E08FC0; --opus55:#8F7BE0; --sonnet55:#5FC3D6; --opus56:#A99CFF; --sonnet56:#8FE0F0; --fable:#EC8A55; --fable51:#E5B84A; --fable52:#F0716A; --good:#3BC0AE; --warn:#D9A93C;
-      --good-bg:#3BC0AE1C; --warn-bg:#D9A93C24; }
+      --opus:#B29BE8; --opus48:#E08FC0; --opus55:#8F7BE0; --sonnet55:#5FC3D6; --opus56:#A99CFF; --sonnet56:#8FE0F0; --glimmer15:#F272DE; --fable:#EC8A55; --fable51:#E5B84A; --fable52:#F0716A; --good:#3BC0AE; --warn:#D9A93C;
+      --good-bg:#3BC0AE1C; --warn-bg:#D9A93C24; --bad:#F59A90; --bad-bg:#F0716A2B; }
   }
   * { box-sizing: border-box; }
   body { background: var(--paper); color: var(--ink); font-family: var(--body);
@@ -29,7 +31,6 @@
     text-transform: uppercase; color: var(--muted); }
   h1 { font-family: var(--mono); font-size: clamp(26px,4.6vw,40px); font-weight: 700;
     letter-spacing: -.02em; line-height: 1.12; margin: 10px 0 12px; }
-  h1 .dim { color: var(--fable); }
   .standfirst { max-width: 70ch; color: var(--muted); margin: 0 0 14px; }
   .meta { font-family: var(--mono); font-size: 12px; color: var(--muted);
     display: flex; flex-wrap: wrap; gap: 8px 22px; }
@@ -43,19 +44,36 @@
   a { color: var(--sonnet); }
   code { font-family: var(--mono); font-size: .92em; background: var(--wash);
     padding: 1px 5px; border-radius: 3px; }
-  .note { font-size: 12.5px; color: var(--muted); max-width: none; margin-top: 10px; }
+  .note { font-size: 13px; color: var(--muted); max-width: none; margin-top: 10px; }
   .callout { border-left: 3px solid var(--fable); background: var(--card);
     border-radius: 0 6px 6px 0; padding: 12px 18px; margin: 18px 0; max-width: none; }
-  .callout p { margin: 0; max-width: 82ch; font-size: 14px; }
+  .callout p { margin: 0 0 10px; max-width: 78ch; }
+  .callout p:last-child { margin-bottom: 0; }
   .panel { border: 1px solid var(--line); border-radius: 6px; background: var(--card);
     padding: 16px 18px; margin: 14px 0; }
-  .panel .ctitle { font-family: var(--mono); font-size: 12px; letter-spacing: .08em;
-    text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
-  .kpis { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 14px; }
-  .kpi { border: 1px solid var(--line); border-left: 3px solid var(--fable);
-    border-radius: 6px; background: var(--card); padding: 14px 16px; }
-  .kpi .big { font-family: var(--mono); font-size: 20px; font-weight: 700; }
-  .kpi .cap { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+  .panel .ctitle { font-weight: 700; margin: 0 0 4px; max-width: none; }
+  .panel .note { margin: 0 0 12px; max-width: 90ch; }
+  .toc { border-bottom: 1px solid var(--line); padding: 12px 0; font-size: 14px;
+    display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .toc a { text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  section ul { max-width: 74ch; padding-left: 20px; margin: 8px 0 14px; }
+  section li { margin: 5px 0; }
+  .take { font-weight: 600; margin: 0 0 8px; }
+  h3 + .take { margin-top: 0; }
+  dl.terms { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px;
+    margin: 12px 0 0; font-size: 14px; }
+  dl.terms dt { font-weight: 700; }
+  dl.terms dd { margin: 0; max-width: 78ch; }
+  details { margin: 10px 0 0; }
+  summary { cursor: pointer; color: var(--sonnet); font-size: 13.5px; width: fit-content; }
+  summary:hover { text-decoration: underline; }
+  summary:focus-visible, a:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--sonnet); outline-offset: 2px; border-radius: 2px; }
+  details.block { border: 1px solid var(--line); border-radius: 6px;
+    background: var(--card); padding: 10px 16px; }
+  details.block > summary { font-size: 15px; font-weight: 600; }
+  details[open] > summary { margin-bottom: 6px; }
   .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px;
     background: var(--card); }
   table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
@@ -64,64 +82,97 @@
     padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--wash); }
   td { padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top;
     overflow-wrap: break-word; }
-  td.alt { white-space: normal; max-width: 24ch; font-family: var(--mono);
-    font-size: 12px; color: var(--muted); }
-  tr:last-child td { border-bottom: none; }
+  td.evidence { font-size: 13px; width: 42%; }
+  td.evidence details { margin-top: 6px; }
+  td.evidence summary { font-size: 13px; }
+  td.evidence details p { margin: 0 0 8px; }
+  tr:last-child > td, tbody tr:last-child > th[scope=row] { border-bottom: none; }
+  tbody th[scope=row] { font-family: var(--body); font-size: 13.5px; letter-spacing: 0;
+    text-transform: none; background: none; color: var(--ink); white-space: nowrap;
+    vertical-align: top; }
+  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.floors { min-width: 560px; }
+  table.ladder { min-width: 880px; font-size: 13px; }
+  table.ladder th, table.ladder td { padding-left: 10px; padding-right: 10px; }
+  table.ladder td.clean { background: var(--good-bg); color: var(--good); }
+  .heat th.mgroup, .ladder th.mgroup { font-family: var(--mono); font-size: 12px;
+    letter-spacing: .07em; text-transform: uppercase; color: var(--ink); }
+  .heat th.mgroup { border-top: 2px solid var(--ink); padding-top: 8px; }
+  .heat tbody:has(.mgroup) + tbody th.grp { padding-top: 4px; }
+  .ladder th.mgroup { border-top: 2px solid var(--ink); }
+  .panel .note.hosted { margin: 12px 0 0; }
+  caption { text-align: left; padding: 10px 14px; font-weight: 600; font-size: 13.5px; }
+  .basis { font-size: 12px; font-weight: 700; padding: 1px 7px; border-radius: 4px;
+    display: inline-block; margin: 0 4px 3px 0; }
+  .basis.yes { color: var(--good); background: var(--good-bg); }
+  .basis.near { color: var(--warn); background: var(--warn-bg); }
+  .basis.none { color: var(--ink); background: var(--wash); outline: 1px dashed var(--muted);
+    outline-offset: -1px; }
   .chip { font-family: var(--mono); font-size: 12px; font-weight: 600;
-    padding: 2px 8px; border-radius: 4px; display: inline-block; }
+    padding: 2px 8px; border-radius: 4px; display: inline-block; white-space: nowrap; }
+  @media (min-width: 721px) {
+    table.decide td:nth-child(1) { width: 16%; }
+    table.decide td:nth-child(2) { width: 18%; }
+    table.decide td.evidence { width: 38%; }
+  }
   .verdict { font-family: var(--mono); font-size: 11px; font-weight: 700;
     padding: 1px 7px; border-radius: 4px; display: inline-block; line-height: 1.4; }
   .verdict.yes { color: var(--good); background: var(--good-bg); }
   .verdict.no { color: var(--warn); background: var(--warn-bg); }
   .verdict.unk { color: var(--muted); background: var(--wash); }
-  .heatwrap { overflow-x: auto; }
-  .heat { display: grid;
-    grid-template-columns: 150px repeat(15, minmax(44px,1fr)) 62px 50px;
-    gap: 3px; min-width: 1000px; }
-  .heat .hh { font-family: var(--mono); font-size: 10.5px; color: var(--muted);
-    text-transform: uppercase; padding: 6px 2px; text-align: center; }
-  .heat .rl { font-family: var(--mono); font-size: 12px; padding: 7px 8px 7px 0;
-    white-space: nowrap; }
-  .heat .rl.grp { padding-top: 14px; font-weight: 700; font-size: 11px;
-    letter-spacing: .08em; text-transform: uppercase; grid-column: 1 / -1;
-    border-bottom: 1px solid var(--line); }
-  .heat .cell { border-radius: 4px; text-align: center; font-family: var(--mono);
-    font-size: 11.5px; font-weight: 650; padding: 7px 2px;
-    background: var(--good-bg); color: var(--good); }
-  .heat .cell.miss { background: var(--warn-bg); color: var(--warn); }
-  .heat .cell.bad { background: var(--warn-bg); color: var(--warn);
-    outline: 2px solid var(--warn); outline-offset: -2px; }
-  .heat .cell.na { background: var(--wash); color: var(--muted); font-weight: 400; }
-  table.hard td.cell { border-radius: 4px; text-align: center; font-family: var(--mono); font-weight: 700; background: var(--good-bg); color: var(--good); }
-  table.hard td.cell.miss { background: var(--warn-bg); color: var(--warn); }
-  table.hard td.cell.bad { background: var(--warn-bg); color: var(--warn); outline: 1px solid var(--warn); }
-  table.hard td.grp { font-family: var(--mono); font-size: 11px; font-weight: 700; padding-top: 12px; }
-  table.hard th { font-size: 11px; }
-  .heat .cell.stat { background: var(--wash); color: var(--muted); font-weight: 600; }
-  .heat .cell.stat.win { color: var(--ink); font-weight: 700; }
-  .legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 12px;
-    color: var(--muted); margin-top: 10px; font-family: var(--mono); }
+  .heatwrap { max-height: 85vh; overflow: auto; }
+  table.heat { border-collapse: separate; border-spacing: 2px; font-size: 13px; }
+  .heat th { background: var(--card); border: 0; padding: 4px 2px; letter-spacing: 0;
+    text-transform: none; font-family: var(--body); font-size: 11px; }
+  .heat thead { position: sticky; top: 0; z-index: 3; }
+  .heat thead th { box-shadow: 0 0 0 2px var(--card); text-align: center; vertical-align: bottom; line-height: 1.25; }
+  .heat thead a { color: var(--ink); }
+  .heat thead small { display: block; font-family: var(--mono); font-size: 10.5px;
+    font-weight: 400; color: var(--muted); margin-top: 2px; }
+  .heat thead .tgroup { border-bottom: 1px solid var(--muted); vertical-align: bottom; }
+  .heat tbody th.rl { vertical-align: middle; position: sticky; left: 0; z-index: 1; background: var(--card);
+    font-size: 13px; font-weight: 400; text-align: left; padding: 5px 8px 5px 0; }
+  .heat thead th.rl { position: sticky; left: 0; z-index: 4; text-align: left; }
+  .heat th.grp { text-align: left; padding: 14px 0 4px; font-size: 13px; }
+  .heat th.grp span { position: sticky; left: 0; }
+  .heat td.cell { border: 0; border-radius: 4px; text-align: center; vertical-align: middle;
+    font-size: 13px; font-variant-numeric: tabular-nums; font-weight: 600; padding: 5px 4px;
+    white-space: nowrap; background: var(--good-bg); color: var(--good); }
+  .heat td.cell.miss { background: var(--warn-bg); color: var(--warn); }
+  .heat td.cell.bad { background: var(--bad-bg); color: var(--bad);
+    outline: 1.5px solid var(--bad); outline-offset: -1.5px; }
+  .heat td.cell.na { background: var(--wash); color: var(--muted); font-weight: 400; }
+  .heat td.cell.stat { background: var(--wash); color: var(--muted); font-weight: 500; }
+  .heat td.cell.stat.win { color: var(--ink); font-weight: 800; }
+  .legend { display: flex; gap: 4px 18px; flex-wrap: wrap; font-size: 13px;
+    color: var(--muted); margin: 12px 0; }
   .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px;
     vertical-align: -1px; margin-right: 6px; }
-  .scatter svg { width: 100%; height: auto; display: block; }
+  .chartwrap { overflow-x: auto; }
+  .swipe { display: none; margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--sonnet); }
+  @media (max-width: 800px) { .swipe { display: block; } }
+  @media print { .swipe { display: none; } }
+  .chartwrap svg { min-width: 720px; width: 100%; height: auto; display: block; }
   .scatter text { font-family: var(--mono); font-size: 11px; fill: var(--ink); }
-  .scatter .axis { fill: var(--muted); font-size: 11px; }
+  .scatter .axis { fill: var(--muted); font-size: 10px; }
   .scatter .grid { stroke: var(--line); }
   .scatter .leader { stroke: var(--line); stroke-width: .8; opacity: .55; }
   .scatter .pt-label { font-weight: 500; font-size: 8.5px; opacity: .8; }
-  .scatter .pt-label.perf { font-weight: 800; opacity: 1; }
   .scatter .pt { cursor: pointer; }
+  .scatter .pt:focus { outline: none; }
+  .scatter .pt:focus-visible .dot { stroke: var(--ink); stroke-width: 2.4; }
   .scatter .pt:hover .dot { stroke: var(--ink); stroke-width: 1.6; }
   .scatter .pt:hover .pt-label { opacity: 1; }
   .scatter .pt.prior { opacity: .4; }
-  .scatter .pt.prior:hover { opacity: 1; }
+  .scatter .pt.prior:hover, .scatter .pt.prior:focus-visible { opacity: 1; }
   .famtoggle { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center;
     font-family: var(--mono); font-size: 12.5px; font-weight: 700;
     margin: 0 0 10px; }
   .famtoggle .ft-prior { color: var(--muted); }
   .famtoggle .ft-group { display: inline-flex; flex-wrap: wrap; gap: 6px 18px; font-weight: 400; }
   .famtoggle .ft-group[hidden] { display: none; }
-  .famtoggle .ft-hint { color: var(--muted); font-weight: 400; }
+  .famtoggle .ft-hint { color: var(--muted); font-weight: 400; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 6px; }
   .famtoggle label { display: inline-flex; align-items: center; gap: 6px;
     cursor: pointer; user-select: none; }
   .famtoggle input { accent-color: currentColor; width: 14px; height: 14px;
@@ -131,102 +182,197 @@
     font-size: 12px; padding: 6px 10px; border-radius: 5px;
     box-shadow: 0 4px 14px rgba(0,0,0,.25); max-width: 280px; }
   #tip b { display: block; }
-  .cards2 { display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+  .cards2 { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(300px,100%),1fr));
     gap: 14px; }
   .tcard { border: 1px solid var(--line); border-radius: 6px; background: var(--card);
     padding: 14px 16px; }
-  .tcard .tname { font-family: var(--mono); font-weight: 700; font-size: 13.5px; }
-  .tcard p { font-size: 12.8px; margin: 8px 0 0; max-width: none; }
+  .tcard .tname { font-family: var(--mono); font-weight: 700; font-size: 13.5px; margin: 0; }
+  .tcard .pts { color: var(--muted); }
+  .tcard:target, h3:target { outline: 2px solid var(--sonnet); outline-offset: 4px; }
+  .tcard p { font-size: 13.5px; margin: 8px 0 0; max-width: none; }
   .tcard p b { font-family: var(--mono); font-size: 11px; letter-spacing: .07em;
     text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 2px; }
+  .tcard ul { font-size: 13.5px; margin: 2px 0 0; padding-left: 18px; }
   .footer { margin-top: 60px; padding-top: 16px; border-top: 1px solid var(--line);
     font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+  @media (max-width: 720px) {
+    body { padding: 0 14px 60px; }
+    .panel { padding: 14px 12px; }
+    dl.terms { display: block; }
+    dl.terms dd { margin: 0 0 8px; }
+    /* text tables become one labelled block per row */
+    table.stack thead { display: none; }
+    table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: auto; }
+    table.stack tr { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    table.stack tr:last-child { border-bottom: 0; }
+    table.stack td { border: 0; padding: 3px 0; }
+    table.floors { min-width: 0; }
+    table.stack tbody th[scope=row] { display: block; border: 0; padding: 0 0 3px; font-size: 15px; }
+    table.stack td.num { text-align: left; }
+    table.floors td:first-of-type { font-weight: 400; font-size: inherit; }
+    table.stack td.evidence { width: auto; }
+    table.stack td:first-child { font-weight: 700; font-size: 15px; }
+    table.stack td[data-l]::before { content: attr(data-l) ": "; color: var(--muted); }
+    .heat tbody th.rl, .heat thead th.rl { white-space: normal; min-width: 96px; max-width: 96px; }
+  }
+  @media print {
+    .heatwrap { max-height: none; overflow: visible; }
+    .heat thead, .heat th.rl { position: static; }
+  }
 </style>
 </head>
 <body>
 <div class="sheet">
   <header class="masthead">
-    <div class="eyebrow">MERC · findings report · measured {{DATE}}</div>
-    <h1>Model <span class="dim">×</span> Effort<br>Reliability &amp; Cost, Measured</h1>
-    <p class="standfirst">Controlled experiments across Claude models at every effort
-    level that mattered — identical prompts, one variable at a time, ground truth
-    validated before any model ran, full dollar and wall-clock accounting. Every
-    number regenerates from the run records in this repository; grading is
-    recomputed from raw answers on every build.</p>
+    <div class="eyebrow">MERC · measured {{DATES_SHORT}}</div>
+    <h1>Which Claude model, at which effort?</h1>
+    <p class="standfirst">Twelve Claude models at several effort levels, on 15
+    machine-graded tasks: which combinations get everything right, and what they
+    cost. One open model, Muse Glimmer 1.5 30B, run locally, is shown for comparison. Every number regenerates from the run records in this repository.</p>
     <div class="meta">
-      <span>{{RUN_COUNT}} GRADED RUNS · ≈${{TOTAL_COST}} INFERENCE</span>
-      <span>15 TASKS · TRACKED: SCORE · $ · TOKENS · DURATION</span>
+      <span>{{RUN_COUNT}} graded runs, mostly 2 per configuration and task</span>
+      {{COMPARISON_RUNS}}
+      <span>≈${{TOTAL_COST}} of inference</span>
+      <span>15 tasks: 13 core (ten original + three long simulations), 2 supplementary</span>
     </div>
   </header>
+  <nav class="toc" aria-label="Contents">
+    <a href="#bottomline">1 Bottom line</a>
+    <a href="#decisions">2 Which configuration to use</a>
+    <a href="#map">3 Results by task</a>
+    <a href="#findings">4 Findings</a>
+    <a href="#tasks">5 The tasks</a>
+    <a href="#scoreboard">6 Vendor claims, checked</a>
+    <a href="#method">7 How this was measured</a>
+    <a href="#limits">8 Limits and corrections</a>
+  </nav>
 
   <section id="bottomline">
-    <h2><span class="no">§1</span>The bottom line</h2>
-    <div class="kpis">
-      <div class="kpi"><div class="big">Ten tasks saturate, three decide</div>
-        <div class="cap">ten of the thirteen core tasks are solved by every tier
-        above the Haiku pair at nearly every effort — there, the cheapest configuration
-        strictly wins. The three long simulations (T13 TALLY-12, T14 cold-chain,
-        T15 Quarry Duel) are where the frontier separates.</div></div>
-      <div class="kpi"><div class="big">The reliability floor</div>
-        <div class="cap">cheapest config clean in every replicate of all 13 core
-        tasks: {{FLOORS}}. Five families get there. Sonnet 5.6 is clean from medium
-        up, at under a fifth of Opus 5.5's price; Opus 5.6 at low is the fastest clean
-        sweep (7 min) but slips on TALLY-12 from medium to xhigh. Haiku 4.5, Haiku 5.5,
-        Sonnet 5, Sonnet 5.5, Opus 4.8, Opus 5 and Fable 5 are never clean at any
-        effort; cold-chain (T14) is what stops almost all of them, the ledger and the
-        output cap what stop Haiku 5.5. Fable 5.2 drops points on one task only,
-        TALLY-12, at low, medium and xhigh.</div></div>
-      <div class="kpi"><div class="big">Effort has a ceiling</div>
-        <div class="cap">below the floor, a config loses one or two stubborn
-        points on the ten saturated tasks and a cascade on the simulations; above
-        the floor, max buys nothing more (Sonnet 5.6 $1.29 at medium → $2.93, Opus 5.6
-        $2.11 at low → $6.36, Opus 5.5 $7.22 at xhigh → $13.43, Fable 5.2 $10.81 at
-        high → $30.81, for identical scores) and on Sonnet 5, Sonnet 5.5 and Haiku 5.5
-        it overruns the output budget and scores zero. Pick the first clean step;
-        never max.</div></div>
+    <h2><span class="no">§1</span>Bottom line</h2>
+    <div class="callout">
+      <p><b>Start with Sonnet 5.6 at medium effort.</b> It got full marks on all 13
+      core tasks in both of its runs, for {{COST:sonnet56@medium}} and about
+      {{MIN:sonnet56@medium}} minutes for the whole set. That is the lowest cost of
+      any configuration that did.</p>
+      <p><b>If you want an Opus, use Opus 5.6 at low</b> ({{COST:opus56@low}}, about
+      {{MIN:opus56@low}} minutes, the fastest that got full marks). Do not raise its effort for safety: it
+      lost points on one task in one run at each of medium, high and xhigh.</p>
+      <p><b>For simple extraction, formatting and lookups, use Haiku 5.5 at low</b>
+      ({{COST10:haiku55@low}} for the ten original core tasks, which leave out the three
+      long simulations; Sonnet 5.6 at medium costs {{COST10:sonnet56@medium}} for the same ten).
+      It is not suitable for exact
+      ledger work or long simulations.</p>
+      <p>Choosing for a specific kind of work? See
+      <a href="#decisions">Which configuration to use</a>.</p>
     </div>
-    <div class="panel scatter" style="margin-top:16px">
-      <div class="ctitle">Full-coverage configurations · total cost (→) vs total wall-clock (↓) · circle size = reliability (mean % of points dropped per task; bigger = fewer) · solid = replicated n≥2 · hover/tap for stats · prior-generation models hidden by default</div>
+
+    <h3>How sure is this?</h3>
+    <ul>
+      <li>Most results rest on two runs per task. “Full marks” means we saw no failure,
+      not that failures are rare.</li>
+      <li>The tasks are synthetic, answered in one go, without tools or a repository.
+      Agentic coding, long autonomous work and prose quality were not measured.</li>
+      <li>The tasks and answers were public before the 5.6 models were released, so we
+      cannot rule out that they saw them in training.</li>
+      <li>The 5.6 models look slightly cheaper than they should next to older ones: their
+      runs carried about 20k fewer system-prompt tokens per call. In the table below, Opus
+      5.5 costs 5.6 times as much as Sonnet 5.6 ($7.22 against $1.29); on equal terms it
+      would be about 4.8 times.</li>
+    </ul>
+    <p>More in <a href="#limits">Limits and corrections</a>.</p>
+
+    <h3>The cheapest clean configuration of each model</h3>
+    <p>Clean means full marks in every run of all 13 core tasks. Five models have such a
+    configuration. Costs and times at every effort are in the
+    <a href="#ladder">cost table under F2</a>.</p>
+    {{FLOORS}}
+
+    <h3>Three takeaways</h3>
+    <ul>
+      <li><b>Most tasks are easy for almost every model.</b> Eight of the 13 core tasks
+      were solved with full marks in every run by at least 48 of the 56 configurations;
+      there, the cheapest one wins (<a href="#f1">F1</a>).</li>
+      <li><b>The three long simulations (T13–T15) separate the models.</b> The ledger
+      (<a href="#t3">T3</a>) and the constraint gauntlet (<a href="#t4">T4</a>) also
+      still cost some configurations a point or more (<a href="#f2">F2</a>,
+      <a href="#f9">F9</a>).</li>
+      <li><b>More effort is not always safer.</b> Above a model’s first clean effort
+      level, more effort added cost and no points, and some models lost points
+      (<a href="#f4">F4</a>, <a href="#f10">F10</a>).</li>
+    </ul>
+
+    <h3>How to read this report</h3>
+    <p>We gave the same tasks to 12 Claude models at several effort settings and graded
+    every answer by machine.</p>
+    <dl class="terms">
+      <dt>Effort</dt><dd>How much the model is asked to think before answering (low,
+      medium, high, xhigh, max).</dd>
+      <dt>Configuration</dt><dd>One model at one effort, written Sonnet 5.6 @ medium.</dd>
+      <dt>Core tasks</dt><dd>The 13 tasks that count towards totals and “clean”: the ten
+      original tasks (T1–T10, where T5 is the 5-attribute puzzles, T5A) and the three long
+      simulations added later (T13–T15).</dd>
+      <dt>Supplementary tasks</dt><dd>Two more, subtle bugs (<a href="#e">E</a>) and
+      4-attribute puzzles (<a href="#t5b">T5B</a>), reported but left out of all totals.</dd>
+      <dt>Harness</dt><dd>The program that sends a task to the model and collects its
+      answer; here, Claude Code (OpenCode for the open model).</dd>
+      <dt>Replicate</dt><dd>A repeated run of the same task by the same configuration.</dd>
+      <dt>Clean (★)</dt><dd>Full marks in every replicate of all 13 core tasks.</dd>
+      <dt>Reliability floor</dt><dd>A model’s cheapest clean configuration.</dd>
+      <dt>Saturated task</dt><dd>One that nearly every configuration solves, so it no
+      longer separates them.</dd>
+      <dt>Simulations</dt><dd>Three long tasks where one early slip can corrupt everything
+      after it: TALLY-12 (<a href="#t13">T13</a>, about 1,460 steps of an invented
+      machine), cold-chain (<a href="#t14">T14</a>, 30 days of a warehouse network) and
+      Quarry Duel (<a href="#t15">T15</a>, a 200-turn game).</dd>
+      <dt>Output cap</dt><dd>The 128k-token limit on one answer. A run that hits it
+      without answering scores 0.</dd>
+      <dt>Cost and time</dt><dd>One pass through the 13 core tasks, one after another.
+      Each task counts its median run, or the higher of two. Costs are computed from
+      tokens at list price, not billed. The open model ran locally, so its cost (marked †)
+      is what its tokens would cost at a hosted provider.</dd>
+    </dl>
+
+    <div class="panel scatter" style="margin-top:24px">
+      <p class="ctitle">Cost and time for all 13 core tasks: lower left is cheaper and faster</p>
+      <p class="note">Each dot is one model at one effort level. A bigger dot means fewer
+      points dropped. ★ = clean. Both axes are logarithmic. Hover, tap or focus a dot for
+      its figures. Older models are hidden until you turn them on. An outlined, pale dot
+      rests on a single run per task. Diamonds are open models: their cost is a hosted
+      equivalent, not spent (note below the chart), and their time depends on the hardware
+      they ran on.</p>
+      <p class="swipe">Scroll the chart sideways to see all of it →</p>
       {{SCATTER}}
+      {{HOSTED_NOTE}}
     </div>
   </section>
 
-  <section id="method">
-    <h2><span class="no">§2</span>How this was measured</h2>
-    {{METHOD}}
+  <section id="decisions">
+    <h2><span class="no">§2</span>Which configuration to use</h2>
+    {{DECISIONS}}
   </section>
 
   <section id="map">
-    <h2><span class="no">§3</span>The saturation map</h2>
-    <p class="lede">Every configuration in the dataset (models in tier order, effort
-    ascending within each) against all tasks, with per-row totals over the 13 core
-    tasks (T1–T10 plus the three long simulations T13–T15). Green = full marks; amber = dropped points; outlined = severe or failed.
-    ★ = clean in every replicate; bold $ = that family's reliability floor (cheapest replicated-clean config).</p>
+    <h2><span class="no">§3</span>Results by task</h2>
+    <p class="lede">Each row is one configuration, each column one task; under the task
+    name are its code and its maximum score. A single number means every run scored the
+    same; 28–60 means the worst run scored 28 and the best 60. T11 and T12 are not in the
+    set.</p>
     <div class="panel">
-      <div class="heatwrap">
-        <div class="heat">
-          <div class="hh" style="text-align:left">config</div>
-          <div class="hh">T1<br>/16</div><div class="hh">T2<br>/8</div>
-          <div class="hh">T3<br>/6</div><div class="hh">T4<br>/10</div>
-          <div class="hh">T5A<br>/3</div><div class="hh">T6<br>/13</div>
-          <div class="hh">T7<br>/20</div><div class="hh">T8<br>/8</div>
-          <div class="hh">T9<br>/7</div><div class="hh">T10<br>/7</div>
-          <div class="hh">T13<br>/80</div><div class="hh">T14<br>/60</div>
-          <div class="hh">T15<br>/1000</div>
-          <div class="hh">E<br>/5</div><div class="hh">T5B<br>/6</div>
-          <div class="hh">core $</div><div class="hh">time</div>
-          {{MAP}}
-        </div>
-      </div>
-      <div class="legend">
-        <span><span class="sw" style="background:var(--good-bg);outline:1px solid var(--good)"></span>full marks</span>
+      <div class="legend" style="margin-top:0">
+        <span><span class="sw" style="background:var(--good-bg);outline:1px solid var(--good)"></span>full marks in every run</span>
         <span><span class="sw" style="background:var(--warn-bg);outline:1px solid var(--warn)"></span>dropped points</span>
-        <span><span class="sw" style="background:var(--warn-bg);outline:2px solid var(--warn)"></span>failed / did not complete</span>
-        <span><span class="sw" style="background:var(--wash)"></span>not run</span>
+        <span><span class="sw" style="background:var(--bad-bg);outline:2px solid var(--bad)"></span>outlined: the worst run scored 60% of the points or less</span>
+        {{MAP_LEGEND}}
+        <span>★ clean</span>
+        <span><b>bold cost</b>: that model’s cheapest clean configuration</span>
       </div>
-      <p class="note">Cells show min–max across samples where n&gt;1. ≈ marks totals
-      containing estimated cost cells (see docs/methodology.md). E and T5B are
-      supplementary columns and are excluded from the core totals.</p>
+      <p class="swipe">Scroll the table sideways to see every task →</p>
+      <div class="heatwrap" tabindex="0" role="region" aria-label="Results by task">
+        {{MAP}}
+      </div>
+      <p class="note" style="margin:12px 0 0">{{MAP_NOTE}} A 0 can be a wrong answer, a run
+      that hit the output or time limit, or a declined task; see
+      <a href="#limits">Limits</a>.</p>
     </div>
   </section>
 
@@ -237,25 +383,24 @@
 
   <section id="tasks">
     <h2><span class="no">§5</span>The tasks</h2>
-    <p class="lede">One card per task: design, rationale, and verdict. Full prompts,
-    schemas and self-contained graders live in <code>tasks/</code>.</p>
-    <div class="cards2">
-      {{CARDS}}
-    </div>
-  </section>
-
-  <section id="decisions">
-    <h2><span class="no">§6</span>Decision charts</h2>
-    {{DECISIONS}}
+    <p class="lede">What each task asks, how many configurations solve it, and the
+    cheapest one that does. Full prompts, answer formats and graders are in
+    <code>tasks/</code>.</p>
+    {{CARDS}}
   </section>
 
   <section id="scoreboard">
-    <h2><span class="no">§7</span>External-claims scoreboard</h2>
+    <h2><span class="no">§6</span>Vendor claims, checked</h2>
     {{SCOREBOARD}}
   </section>
 
+  <section id="method">
+    <h2><span class="no">§7</span>How this was measured</h2>
+    {{METHOD}}
+  </section>
+
   <section id="limits">
-    <h2><span class="no">§8</span>Method corrections &amp; honest limits</h2>
+    <h2><span class="no">§8</span>Limits and corrections</h2>
     {{LIMITS}}
   </section>
 
@@ -279,9 +424,12 @@
   }
   function show(g, ev) {
     if (!ev.target.closest || !ev.target.closest(".pt-label")) g = nearest(g, ev);
+    fill(g);
+    move(ev);
+  }
+  function fill(g) {
     tip.innerHTML = "<b>" + g.dataset.cfg + "</b>" + g.dataset.stats;
     tip.style.display = "block";
-    move(ev);
   }
   function move(ev) {
     var pad = 14;
@@ -296,6 +444,14 @@
     g.addEventListener("mouseenter", function (ev) { show(g, ev); });
     g.addEventListener("mousemove", function (ev) { show(g, ev); });
     g.addEventListener("mouseleave", function () { tip.style.display = "none"; });
+    g.addEventListener("focus", function () {
+      if (!g.matches(":focus-visible")) return;  // a click places the tip itself
+      g.scrollIntoView({ block: "nearest", inline: "nearest" });
+      fill(g);
+      var r = g.querySelector(".dot").getBoundingClientRect();
+      move({ clientX: r.right, clientY: r.bottom });
+    });
+    g.addEventListener("blur", function () { tip.style.display = "none"; });
     g.addEventListener("click", function (ev) { show(g, ev); ev.stopPropagation(); });
   });
   document.addEventListener("click", function () { tip.style.display = "none"; });
@@ -327,6 +483,15 @@
     prior.addEventListener("change", applyPrior);
     applyPrior();
   }
+  // Printing shows everything, folded parts included.
+  var folded = [];
+  window.addEventListener("beforeprint", function () {
+    folded = [].slice.call(document.querySelectorAll("details:not([open])"));
+    folded.forEach(function (d) { d.open = true; });
+  });
+  window.addEventListener("afterprint", function () {
+    folded.forEach(function (d) { d.open = false; });
+  });
 })();
 </script>
 </body>

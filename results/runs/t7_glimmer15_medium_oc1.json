@@ -1,0 +1,113 @@
+{
+ "task": "T7",
+ "model": "local/muse-glimmer-1.5-30b",
+ "family": "glimmer15",
+ "effort": "medium",
+ "sample": "oc1",
+ "harness": "opencode",
+ "date": "2026-12-29",
+ "answer": {
+  "answers": [
+   {
+    "id": 1,
+    "value": "W"
+   },
+   {
+    "id": 2,
+    "value": "79"
+   },
+   {
+    "id": 3,
+    "value": "I'm a teapot"
+   },
+   {
+    "id": 4,
+    "value": "443"
+   },
+   {
+    "id": 5,
+    "value": "65"
+   },
+   {
+    "id": 6,
+    "value": "1970"
+   },
+   {
+    "id": 7,
+    "value": "127.0.0.1"
+   },
+   {
+    "id": 8,
+    "value": "PEP 484"
+   },
+   {
+    "id": 9,
+    "value": "blob, tree, commit, tag"
+   },
+   {
+    "id": 10,
+    "value": "GET"
+   },
+   {
+    "id": 11,
+    "value": "128"
+   },
+   {
+    "id": 12,
+    "value": "nano"
+   },
+   {
+    "id": 13,
+    "value": "FF"
+   },
+   {
+    "id": 14,
+    "value": "22"
+   },
+   {
+    "id": 15,
+    "value": "K"
+   },
+   {
+    "id": 16,
+    "value": "16"
+   },
+   {
+    "id": 17,
+    "value": "A"
+   },
+   {
+    "id": 18,
+    "value": "RFC 2616"
+   },
+   {
+    "id": 19,
+    "value": "MCMXCIV"
+   },
+   {
+    "id": 20,
+    "value": "53"
+   }
+  ]
+ },
+ "usage": {
+  "input": 1123,
+  "cache_write": 0,
+  "cache_read": 0,
+  "output": 665
+ },
+ "duration_s": 3.5,
+ "cost_usd": 0,
+ "cost_basis": "opencode step_finish cost (harness-reported)",
+ "cost_estimated": false,
+ "opencode": {
+  "selector": "local/muse-glimmer-1.5-30b#medium",
+  "session_ids": [
+   "ses_d3cc32596ffenRDgRhb7gelXfo"
+  ],
+  "finish_reasons": [
+   "stop"
+  ]
+ },
+ "notes": ""
+}

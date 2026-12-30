@@ -12,4 +12,6 @@ Tests exact arithmetic under load: 4-digit products, signed sums, modular expone
 
 ## What we found
 
-Near-saturated: only Haiku 4.5 drops an item (n=1 cells); every later model, Haiku 5.5 and the 5.6 pair included, is clean at every effort. Effort spends multiples of tokens for identical scores. 2026 models simply do arithmetic.
+Only Haiku 4.5 ever misses an item: one item, in one run each at low and medium.
+
+- More effort spends several times the tokens for the same score.

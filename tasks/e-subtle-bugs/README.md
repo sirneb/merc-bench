@@ -12,4 +12,8 @@ Novel semantic defects (document-frequency semantics, operator precedence, case 
 
 ## What we found
 
-The generation wall: Opus 4.8 stalls at 4/5 below xhigh in both study generations; Opus 5, Opus 5.5, Opus 5.6, Sonnet 5.5, Sonnet 5.6, Fable 5, Fable 5.1 and Fable 5.2 find 5/5 at every effort. Sonnet 5 crosses only at high; Haiku 4.5 is noisy (3-5/5); Haiku 5.5 finds 5/5 at every effort bar one 4/5 sample at high.
+Eight of the twelve models find all five bugs in every run at every effort. Only Haiku 4.5, Haiku 5.5, Sonnet 5 and Opus 4.8 ever miss one.
+
+- Opus 4.8 finds 4/5 at low and high and all five only at xhigh, in both rounds of the study.
+- Sonnet 5 finds 4/5 at low and medium and all five from high.
+- Haiku 4.5 ranges from 3 to 5. Haiku 5.5 missed one bug in one run, at high.

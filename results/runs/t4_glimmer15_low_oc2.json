@@ -1,0 +1,32 @@
+{
+ "task": "T4",
+ "model": "local/muse-glimmer-1.5-30b",
+ "family": "glimmer15",
+ "effort": "low",
+ "sample": "oc2",
+ "harness": "opencode",
+ "date": "2026-12-29",
+ "answer": {
+  "text": "Meanwhile database caching stores hot results nearby; thus later reads skip slow disk scans and return instantly from memory instead of rebuilding costly queries each time users ask cache hits cut latency sharply while misses trigger fresh lookups against storage\n\nHowever stale cache data creates risk; when underlying rows change, cached copies may mislead apps until refresh happens so teams balance speed against accuracy using short lifetimes, explicit invalidations, versioning and careful write-through rules during peak traffic good cache design protects both agility and trust across busy production systems every single day without frequent failure\n\nAlong rapid paths hold prior runs until fresh runs ask again storage stays warm and hits grow sharply while disks wait long in cold starts thus smart timing cuts costly waits and guards many tiny delays\n\nFinally keep memory fresh; monitor hit ratios tune sizes wisely, evict junk promptly, document rules clearly, test often and done."
+ },
+ "usage": {
+  "input": 1097,
+  "cache_write": 0,
+  "cache_read": 0,
+  "output": 1880
+ },
+ "duration_s": 10.5,
+ "cost_usd": 0,
+ "cost_basis": "opencode step_finish cost (harness-reported)",
+ "cost_estimated": false,
+ "opencode": {
+  "selector": "local/muse-glimmer-1.5-30b#low",
+  "session_ids": [
+   "ses_d3cafb2ddffe8x04AtYfGSjNi9"
+  ],
+  "finish_reasons": [
+   "stop"
+  ]
+ },
+ "notes": ""
+}

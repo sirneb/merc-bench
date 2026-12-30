@@ -12,4 +12,7 @@ Write-only correctness: the model cannot test its patterns; the grader executes 
 
 ## What we found
 
-Saturated on score (8/8 everywhere; one Haiku 4.5@low, one Haiku 5.5@low and one Fable 5.1@low sample 7/8) with a large efficiency tell: cost and wall-clock vary by an order of magnitude for the same result.
+Nearly every run passes all eight. Four configurations missed one pattern in one run each.
+
+- They are Haiku 4.5@medium, Haiku 4.5@high, Haiku 5.5@low and Fable 5.1@low.
+- For the same result, the dearest configuration costs over 200 times as much as the cheapest and the slowest takes about 100 times as long as the fastest.

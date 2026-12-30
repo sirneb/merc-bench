@@ -1,0 +1,97 @@
+{
+ "task": "T1",
+ "model": "local/muse-glimmer-1.5-30b",
+ "family": "glimmer15",
+ "effort": "medium",
+ "sample": "oc1",
+ "harness": "opencode",
+ "date": "2026-12-29",
+ "answer": {
+  "answers": [
+   {
+    "id": 1,
+    "value": "696580"
+   },
+   {
+    "id": 2,
+    "value": "2505762"
+   },
+   {
+    "id": 3,
+    "value": "1814384"
+   },
+   {
+    "id": 4,
+    "value": "413336"
+   },
+   {
+    "id": 5,
+    "value": "1841616"
+   },
+   {
+    "id": 6,
+    "value": "-985"
+   },
+   {
+    "id": 7,
+    "value": "-1683"
+   },
+   {
+    "id": 8,
+    "value": "-569"
+   },
+   {
+    "id": 9,
+    "value": "-2194"
+   },
+   {
+    "id": 10,
+    "value": "114"
+   },
+   {
+    "id": 11,
+    "value": "46"
+   },
+   {
+    "id": 12,
+    "value": "114"
+   },
+   {
+    "id": 13,
+    "value": "38614.7"
+   },
+   {
+    "id": 14,
+    "value": "33782.4"
+   },
+   {
+    "id": 15,
+    "value": "10960.32"
+   },
+   {
+    "id": 16,
+    "value": "78036.42"
+   }
+  ]
+ },
+ "usage": {
+  "input": 1297,
+  "cache_write": 0,
+  "cache_read": 0,
+  "output": 1573
+ },
+ "duration_s": 7.4,
+ "cost_usd": 0,
+ "cost_basis": "opencode step_finish cost (harness-reported)",
+ "cost_estimated": false,
+ "opencode": {
+  "selector": "local/muse-glimmer-1.5-30b#medium",
+  "session_ids": [
+   "ses_d3cc5b8b6ffefhJQkp6IpvffgS"
+  ],
+  "finish_reasons": [
+   "stop"
+  ]
+ },
+ "notes": ""
+}

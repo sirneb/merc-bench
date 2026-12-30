@@ -12,4 +12,6 @@ Deduction with a bigger grid. Hypothesis: scale deepens the reasoning wall.
 
 ## What we found
 
-Hypothesis rejected -- saturated for every config above Haiku 4.5, Haiku 5.5, Sonnet 5.6 and Opus 5.6 included at every effort (richer clue sets propagate more easily; difficulty is clue minimality, not grid size). Haiku@medium dropped cells on two puzzles and Sonnet 5.5@high dropped one cell in one replicate — the only misses recorded.
+Only three configurations ever missed a puzzle, in one run each: Haiku 4.5@low, Haiku 4.5@medium and Sonnet 5.5@high.
+
+- The bigger grid did not make the puzzles harder. What makes a puzzle hard is having as few clues as possible, not its size (compare T5B).

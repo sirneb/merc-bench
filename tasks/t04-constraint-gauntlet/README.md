@@ -12,4 +12,10 @@ Instruction-following under load: exact word counts, an e-free paragraph, exact 
 
 ## What we found
 
-Near-saturated (a published correction: the original "Sonnet 3/10 to 10/10 effort ladder" was a grading artifact from scoring JSON-wrapped text). Every tier above Haiku scores 9-10/10; Fable 5 persistently dropped the same single constraint at every effort below max, in both replicates; Fable 5.1 does the same below xhigh; Fable 5.2 is the first Fable to hold all ten at every effort, in both replicates; Opus 5.6 also holds all ten at every effort; Opus 5.5 dropped it in one replicate at medium and high (clean at low, xhigh and max); Sonnet 5.5 dropped it in both replicates at low and once at high; Sonnet 5.6 dropped one point once, at low; Sonnet 5 never dropped it; Haiku 4.5 drops 1-2; Haiku 5.5 dropped one point once at medium and once at high, clean at low, xhigh and max.
+No configuration except Haiku 4.5 ever loses more than one point.
+
+- Never lost a point: Sonnet 5, Opus 4.8, Opus 5.6 and Fable 5.2.
+- Fable 5 missed the same constraint (the word “cache” exactly five times) in both runs at low and in one run at medium and xhigh; its one miss at high was a different constraint. Fable 5.1 missed the “cache” count in one run at low, medium and high.
+- Opus 5 and Sonnet 5.5 lost a point in both runs at low; Sonnet 5.5 did so once more at high.
+- Lost a point in one run: Sonnet 5.6 at low, Opus 5.5 and Haiku 5.5 at medium and high.
+- Correction: an early published result, Sonnet climbing from 3/10 to 10/10 with effort, was a grading error on answers wrapped in JSON.

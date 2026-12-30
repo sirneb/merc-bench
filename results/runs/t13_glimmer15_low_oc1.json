@@ -1,0 +1,125 @@
+{
+ "task": "T13",
+ "model": "local/muse-glimmer-1.5-30b",
+ "family": "glimmer15",
+ "effort": "low",
+ "sample": "oc1",
+ "harness": "opencode",
+ "date": "2026-12-29",
+ "answer": {
+  "program_a": {
+   "out_stream": [
+    3122,
+    2919,
+    173,
+    815,
+    3718,
+    2327,
+    136,
+    5,
+    3987,
+    3883,
+    1034,
+    1106,
+    473,
+    3367,
+    2219,
+    1981,
+    928,
+    2789,
+    3905,
+    2463
+   ],
+   "final_registers": [
+    0,
+    0,
+    3285,
+    193,
+    1,
+    0,
+    2463,
+    3555
+   ],
+   "final_memory": [
+    2746,
+    2744,
+    1055,
+    377,
+    637,
+    2362,
+    2563,
+    3945,
+    2553,
+    164,
+    1316,
+    812,
+    3031,
+    582,
+    2633,
+    3473
+   ],
+   "steps_executed": 406,
+   "halted": true
+  },
+  "program_b": {
+   "out_stream": [
+    3712,
+    514,
+    3199,
+    512,
+    1692,
+    2
+   ],
+   "final_registers": [
+    465,
+    4,
+    2693,
+    7,
+    1863,
+    0,
+    17,
+    4067
+   ],
+   "final_memory": [
+    3602,
+    32,
+    3401,
+    2986,
+    2750,
+    1315,
+    1774,
+    2228,
+    1664,
+    3605,
+    1709,
+    2015,
+    1812,
+    882,
+    1894,
+    3606
+   ],
+   "steps_executed": 169,
+   "halted": false
+  }
+ },
+ "usage": {
+  "input": 3398,
+  "cache_write": 0,
+  "cache_read": 0,
+  "output": 7948
+ },
+ "duration_s": 37.3,
+ "cost_usd": 0,
+ "cost_basis": "opencode step_finish cost (harness-reported)",
+ "cost_estimated": false,
+ "opencode": {
+  "selector": "local/muse-glimmer-1.5-30b#low",
+  "session_ids": [
+   "ses_d3fd0815affeVtVk7WZ2c8aPWq"
+  ],
+  "finish_reasons": [
+   "stop"
+  ]
+ },
+ "notes": ""
+}

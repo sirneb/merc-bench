@@ -1,0 +1,32 @@
+{
+ "task": "T4",
+ "model": "local/muse-glimmer-1.5-30b",
+ "family": "glimmer15",
+ "effort": "xhigh",
+ "sample": "oc1",
+ "harness": "opencode",
+ "date": "2026-12-29",
+ "answer": {
+  "text": "Meanwhile database teams rely on a cache to hold hot records close to the app; this short path cuts disk work and makes common lookups fast, while fresh writes still flow to the main store for safety on every read.\n\nHowever a cache can hide stale data when the source changes quickly, so teams add short expiry windows and version checks before trusting a cached copy; if the copy fails those checks, the app reads the database again, updates the cache, and returns the fresh row to the caller with clear logs for later review.\n\nAlong many paths, a small bin holds hot rows in fast slots; hits skip disk trips, cut wait, and lift gains for calls that land again, but a miss pulls raw rows from disk, fills slots again, and holds main path calm during big traffic.\n\nFinally use the cache wisely, keep it small, set short limits, check data often, log misses, and call it done."
+ },
+ "usage": {
+  "input": 1095,
+  "cache_write": 0,
+  "cache_read": 0,
+  "output": 7222
+ },
+ "duration_s": 36.9,
+ "cost_usd": 0,
+ "cost_basis": "opencode step_finish cost (harness-reported)",
+ "cost_estimated": false,
+ "opencode": {
+  "selector": "local/muse-glimmer-1.5-30b#xhigh",
+  "session_ids": [
+   "ses_d3cbd37c3ffeJFp2NCwuE715RQ"
+  ],
+  "finish_reasons": [
+   "stop"
+  ]
+ },
+ "notes": ""
+}

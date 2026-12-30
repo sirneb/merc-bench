@@ -1,5 +1,7 @@
 # Cold-chain depot network (T14)
 
+Run a warehouse network of five sites for 30 days from a written manual (deliveries, expiry dates, shortages, rationing) and report the exact stock and totals, no tools.
+
 30-day, 5-node perishable-inventory simulation from a written operating manual: lead times, FEFO lot expiry with per-delivery shelf lives, backorders, (s, S) ordering and ratio-based central rationing with cancel-not-backlog; 60 points over 51 independently graded items.
 
 **Revision note (post-critic).** This package was revised after the breaker and statistician
@@ -203,4 +205,10 @@ percentage fill rate score 60; draft-then-final text scores 60 and final-then-dr
 
 ## What we found
 
-The grid's real separator up to Fable 5.1: replicated-clean for 25 of 56 configs, 15 of them from the three newest families — Sonnet 5.6 (from $0.12 a run at low), Opus 5.6 (from $0.21) and Fable 5.2 (from $0.50) hold it at every effort; Opus 5.5 at high, xhigh and max; Fable 5.1 at xhigh and max; Sonnet 5.5 at medium, xhigh and max; Haiku 5.5 at xhigh and max. Opus 5 and Opus 4.8 score 100 % in one replicate and 20–50 % in the other at nearly every effort (P(clean) 0.33–0.5); Fable 5 never holds it twice (best 70 % mean at max); Sonnet 5 tops out at 75 % (medium); Haiku 4.5 10–22 %. Haiku 5.5 climbs the ladder the task was built to show: 0–10 % at low, 48–100 % at medium, 68–100 % at high, then 60/60 twice at xhigh and max. The failure mode is always one bookkeeping slip around a stockout or expiry day — usually at the day-18/20 demand spike — that propagates through every later checkpoint. Cheapest clean: Haiku 5.5 @ xhigh at $0.04 a run and under five minutes, then Sonnet 5.6 @ low at $0.12 and under a minute.
+This task best separated the models up to Fable 5.1. The three newest, Fable 5.2, Opus 5.6 and Sonnet 5.6, get full marks at every effort.
+
+- Most failing runs are already wrong at the first checkpoint, day 15, and still wrong at day 22. Many have the right stock again by day 30, but their running totals stay wrong.
+- Opus 5 scores 100% in one run and 20-50% in the others at every effort.
+- Opus 4.8 swings like that only at xhigh (100% and 23%). It scores 75-78% at low and 55-67% at high.
+- Haiku 5.5 climbs steadily with effort, from 0-10% at low to full marks in both runs at xhigh and max.
+- Haiku 4.5 averages 12-17%.
