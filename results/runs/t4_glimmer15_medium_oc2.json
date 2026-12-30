@@ -1,0 +1,32 @@
+{
+ "task": "T4",
+ "model": "local/muse-glimmer-1.5-30b",
+ "family": "glimmer15",
+ "effort": "medium",
+ "sample": "oc2",
+ "harness": "opencode",
+ "date": "2026-12-29",
+ "answer": {
+  "text": "Meanwhile, database caching improves speed by caching frequent query results in memory instead of rereading disk each time a request arrives; which cuts latency and lowers load on primary servers during peak traffic hours for many modern web applications today.\n\nHowever, a cache is not always beneficial because stale data can mislead users when underlying records change quickly; therefore teams must choose expiration policies, invalidation rules, and refresh strategies carefully to balance speed against accuracy across distributed systems. They monitor hit ratios, memory pressure, and failure modes to tune settings before problems affect customers noticeably.\n\nAlong this path, a smart cache can hold hot rows, cut wait time, and lift throughput for many apps; good tuning finds balance, avoids waste, and guards against sudden spikes, bad storms, and costly churn.\n\nFinally, a good cache design tracks usage, refreshes data, handles errors, and keeps systems fast and reliable for growth done."
+ },
+ "usage": {
+  "input": 1093,
+  "cache_write": 0,
+  "cache_read": 0,
+  "output": 2158
+ },
+ "duration_s": 12.0,
+ "cost_usd": 0,
+ "cost_basis": "opencode step_finish cost (harness-reported)",
+ "cost_estimated": false,
+ "opencode": {
+  "selector": "local/muse-glimmer-1.5-30b#medium",
+  "session_ids": [
+   "ses_d3caaf4e6ffe3w0RHJtRqSSegF"
+  ],
+  "finish_reasons": [
+   "stop"
+  ]
+ },
+ "notes": ""
+}

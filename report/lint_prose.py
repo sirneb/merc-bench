@@ -7,7 +7,10 @@ common failure of adding a model's runs without revisiting the prose that
 interprets them. It checks presence only — it cannot tell whether what the
 prose says about a model is still true. See docs/adding-a-model.md, step 5.
 
-Exit 1 if any family is missing from any checked file.
+Families in a "side_comparison" group of config.json (the open models) are
+exempt: they appear in the tables and charts, but the conclusions are deliberately not about them.
+
+Exit 1 if any other family is missing from any checked file.
 """
 import json
 import os
@@ -27,6 +30,9 @@ CHECKS = [
 ]
 
 
+SIDE_GROUPS = {g["key"] for g in CFG["groups"] if g.get("side_comparison")}
+
+
 def mentions(text, model):
     """A family counts as mentioned by display name ('Opus 5.5'), family key
     ('opus55', as in 'opus55@xhigh') or model id ('claude-opus-5-5')."""
@@ -37,6 +43,9 @@ def mentions(text, model):
 
 def main():
     bad = 0
+    exempt = [m["name"] for m in CFG["models"] if m.get("group") in SIDE_GROUPS]
+    if exempt:
+        print(f"lint-prose: exempt (side comparison): {', '.join(exempt)}")
     for rel, why in CHECKS:
         path = os.path.join(ROOT, rel)
         if not os.path.exists(path):
@@ -45,6 +54,8 @@ def main():
             continue
         text = re.sub(r"<[^>]+>", " ", open(path).read())
         for m in CFG["models"]:
+            if m.get("group") in SIDE_GROUPS:
+                continue
             if m.get("prior_generation") and rel.startswith("report/fragments/decisions"):
                 continue  # retired tiers need not be recommended
             if not mentions(text, m):
@@ -55,7 +66,7 @@ def main():
         print(f"lint-prose: {bad} gap(s). The report's conclusions are hand-written; "
               "see docs/adding-a-model.md step 5.")
         sys.exit(1)
-    print("lint-prose OK: every grid family appears in the curated prose")
+    print("lint-prose OK: every family it covers appears in the curated prose")
 
 
 if __name__ == "__main__":

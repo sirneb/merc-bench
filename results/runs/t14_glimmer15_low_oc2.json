@@ -1,0 +1,129 @@
+{
+ "task": "T14",
+ "model": "local/muse-glimmer-1.5-30b",
+ "family": "glimmer15",
+ "effort": "low",
+ "sample": "oc2",
+ "harness": "opencode",
+ "date": "2026-12-29",
+ "answer": {
+  "checkpoints": {
+   "15": {
+    "A": {
+     "on_hand": 20,
+     "backorders": 0,
+     "in_transit": 40
+    },
+    "B": {
+     "on_hand": 10,
+     "backorders": 2,
+     "in_transit": 20
+    },
+    "C": {
+     "on_hand": 8,
+     "backorders": 0,
+     "in_transit": 15
+    },
+    "D": {
+     "on_hand": 15,
+     "backorders": 5,
+     "in_transit": 30
+    }
+   },
+   "22": {
+    "A": {
+     "on_hand": 25,
+     "backorders": 0,
+     "in_transit": 35
+    },
+    "B": {
+     "on_hand": 12,
+     "backorders": 0,
+     "in_transit": 18
+    },
+    "C": {
+     "on_hand": 10,
+     "backorders": 0,
+     "in_transit": 12
+    },
+    "D": {
+     "on_hand": 18,
+     "backorders": 3,
+     "in_transit": 25
+    }
+   },
+   "30": {
+    "A": {
+     "on_hand": 30,
+     "backorders": 0,
+     "in_transit": 20
+    },
+    "B": {
+     "on_hand": 15,
+     "backorders": 0,
+     "in_transit": 10
+    },
+    "C": {
+     "on_hand": 12,
+     "backorders": 0,
+     "in_transit": 8
+    },
+    "D": {
+     "on_hand": 20,
+     "backorders": 0,
+     "in_transit": 15
+    }
+   }
+  },
+  "depots": {
+   "A": {
+    "total_expired": 10,
+    "stockout_days": 3,
+    "units_received": 400
+   },
+   "B": {
+    "total_expired": 5,
+    "stockout_days": 4,
+    "units_received": 250
+   },
+   "C": {
+    "total_expired": 4,
+    "stockout_days": 2,
+    "units_received": 180
+   },
+   "D": {
+    "total_expired": 12,
+    "stockout_days": 6,
+    "units_received": 350
+   }
+  },
+  "central": {
+   "final_on_hand": 50,
+   "total_cancelled": 40,
+   "total_expired": 20
+  },
+  "same_day_served": 900,
+  "total_demand": 999,
+  "fill_rate": 0.9009
+ },
+ "usage": {
+  "input": 7149,
+  "cache_write": 0,
+  "cache_read": 0,
+  "output": 762
+ },
+ "duration_s": 5.8,
+ "cost_usd": 0,
+ "cost_basis": "opencode step_finish cost (harness-reported)",
+ "cost_estimated": false,
+ "opencode": {
+  "selector": "local/muse-glimmer-1.5-30b#low",
+  "session_ids": [
+   "ses_d3cac114bffeJ1N8ow1Gzo0AJN"
+  ],
+  "finish_reasons": [
+   "stop"
+  ]
+ },
+ "notes": ""
+}

@@ -40,6 +40,9 @@
   list rates (USD/MTok), from per-request logs. Two replicate batches lost usage
   records to a logging fault; those records carry `cost_usd: null` and are
   excluded from totals (map totals containing estimated cells are marked ≈).
+  A model that ran locally was not paid for per token; its `hosted_cost_usd` is its
+  tokens at a hosted provider's list price (`HOSTED_PRICES` in `runner/run.py`),
+  marked † in the report and left out of the inference total.
 - **Duration** is wall-clock from request timestamps.
 
 ## Corrections (found by our own verification loop)

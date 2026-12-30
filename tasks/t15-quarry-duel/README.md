@@ -1,5 +1,7 @@
 # Quarry Duel (T15)
 
+Play out 200 turns of a two-player card game with fixed rules, and report the card played on every turn and the state at 19 checkpoints, no tools.
+
 200 turns (`hard` preset, the default) of a fully deterministic two-player card-and-track game,
 played from a rulebook rendered out of the simulator's own constants; report the card played on
 every turn, 19 checkpoints and a final block, no tools. The prompt prints the complete game state
@@ -195,4 +197,8 @@ checker), `grade.py`, `prompt.txt`, `schema.json`, `key.json`, `trace.json`, `me
 
 ## What we found
 
-Replicated-clean for 26 of 56 configs: Sonnet 5.6 from medium (the cheapest, $0.37 a run), Opus 5.6 at every effort (from $0.54 at low), Opus 5.5 from high, Opus 5 at high and xhigh, Opus 4.8 at low and xhigh, Fable 5 at xhigh, Fable 5.1 from medium, Fable 5.2 at every effort (from $1.46 at low; one max run went past the output cap into a continuation turn, $10.02 for the same 1000/1000). The cascade grader makes it bimodal below those floors: the same config lands at 30 % and 100 % in consecutive runs (Opus 5 @ medium, Sonnet 5.6 @ low, Fable 5.1 @ low), so P(clean) is the number to read. Sonnet 5.5 never holds it (best 75 % at high; 31–34 % at xhigh); Sonnet 5 overran the 128k output cap at max in both replicates, scored 0. Haiku 4.5 scores under 10 % at every effort. Haiku 5.5 scores 25–44 % at medium and 0 from high upward (output cap, both replicates); at low it declined the simulation outright, returning prose instead of the JSON in every attempt — recorded as a null answer. The 200-turn play log is where every miss starts: once a stale position or hand count enters, the checkpoints and final block follow it.
+Often all or nothing: the same configuration can score 30% in one run and 100% in the next.
+
+- Once a position or a hand count is wrong, the turns that follow usually go wrong too. Read a wide range as "unreliable here", not as an average.
+- Opus 5.6 and Fable 5.2 get full marks at every effort. Sonnet 5, Sonnet 5.5 and both Haiku models never do so in both runs.
+- Zeros are runs without an answer. Haiku 5.5 from high and Sonnet 5 at max ran out of budget in every run; Haiku 5.5@low declined the task and replied in prose.

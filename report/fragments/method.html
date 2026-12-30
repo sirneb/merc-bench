@@ -1,13 +1,15 @@
 <div class="tablewrap">
-  <table>
-    <thead><tr><th>Control</th><th>How</th></tr></thead>
+  <table class="stack">
+    <thead><tr><th scope="col">Rule</th><th scope="col">What we did</th></tr></thead>
     <tbody>
-      <tr><td>Reproducible harness</td><td>Every active record came through the shipped runner (<code>runner/run.py</code>, Claude Code headless path) with answer validation and up to 3 corrective retries; transport failures are quarantined as <code>invalid</code>, never scored. One command reruns any cell; <code>runner/sweep.py</code> reruns the whole grid.</td></tr>
-      <tr><td>Ground truth first</td><td>Reference implementations cross-checked against independently-written oracles and fuzzing (which caught two harness bugs before any model ran); solver-verified unique puzzles; executed code snippets; generator-computed ledger and simulation answers. All ground truth ships in <code>tasks/*/</code>.</td></tr>
-      <tr><td>One variable at a time</td><td>Identical prompts per task across every configuration; only the model or its effort setting changes. Prompts ship verbatim in <code>tasks/*/prompt.txt</code>.</td></tr>
-      <tr><td>Grading recomputed</td><td>Nothing is trusted from stored records except raw answers. <code>runner/aggregate.py</code> regrades every answer through the shipped graders on every build; <code>make verify</code> is the audit path.</td></tr>
-      <tr><td>Cost accounting</td><td>Per-run dollars (input + cache writes + cache reads + output, including retries) from the CLI's per-run usage report, priced at standard list rates, with cache writes at the harness's TTL rate (1-hour, 2× input, under Claude Code) and every price row verified against the CLI's list-basis cost fields. Costs are recomputed from stored token usage on every build. Subscription serving — costs are imputed, not billed.</td></tr>
-      <tr><td>No tools</td><td>Tasks forbid tool use (tool access lets every tier self-verify to perfection, masking differences — measured in the archived tool-enabled rounds).</td></tr>
+      <tr><td>No tools</td><td>Models answered from the prompt alone, without running code or using tools. In earlier rounds with tools (archived), every model checked its own work to a perfect score, which hid the differences.</td></tr>
+      <tr><td>One variable at a time</td><td>Every configuration got the identical prompt for a task; only the model or its effort setting changed. The prompts are in <code>tasks/*/prompt.txt</code>.</td></tr>
+      <tr><td>Ground truth first</td><td>The correct answers were fixed and checked before any model ran. Reference implementations were compared with independently written ones and with random inputs, which caught two harness bugs. Puzzles were proved to have one solution, code snippets were executed, and ledger and simulation answers were computed by their generators. All of it is in <code>tasks/*/</code>.</td></tr>
+      <tr><td>Reproducible harness</td><td>A run that failed for technical reasons was discarded and repeated, never scored. An answer in the wrong format got up to 3 corrective retries. Every run came through the shipped runner (<code>runner/run.py</code>, using Claude Code without its interface). One command reruns any single result; <code>runner/sweep.py</code> reruns the whole grid.</td></tr>
+      <tr><td>Grading recomputed</td><td>Only the raw answers are trusted. <code>runner/aggregate.py</code> grades every answer again with the shipped graders on every build; <code>make verify</code> is the way to audit it.</td></tr>
+      <tr><td>Cost accounting</td><td>Cost is computed from each run’s token counts at list price, retries included; nothing here is an actual bill, because the runs were served on a subscription. It covers input, cache writes, cache reads and output. Cache writes are priced at the harness’s own rate (1-hour, 2× input, under Claude Code). Every price was checked against the list-price cost that Claude Code reports, and costs are recomputed on every build.</td></tr>
     </tbody>
   </table>
 </div>
+<h3>When each model was measured</h3>
+<ul>{{DATES}}</ul>

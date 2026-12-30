@@ -12,4 +12,6 @@ Review with no execution: boundary conditions, off-by-ones, mutable default shar
 
 ## What we found
 
-Saturated -- every config found all 7. Classic-pattern bugs are within every tier's reach; only novel semantic bugs (see e-subtle-bugs) separate.
+Every configuration found all seven bugs in every run.
+
+- Classic bug patterns are within every model's reach. Unfamiliar bugs are what separates them (see the subtle bugs task, E).

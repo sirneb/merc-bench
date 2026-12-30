@@ -1,0 +1,752 @@
+{
+ "task": "T15",
+ "model": "local/muse-glimmer-1.5-30b",
+ "family": "glimmer15",
+ "effort": "high",
+ "sample": "oc-high1",
+ "harness": "opencode",
+ "date": "2026-12-29",
+ "answer": {
+  "plays": [
+   "Gem-4",
+   "Ore-9",
+   "Wood-8",
+   "Ore-6",
+   "Ore-5",
+   "Ore-1",
+   "Grain-6",
+   "Wood-5",
+   "Grain-3",
+   "Gem-7",
+   "Ore-7",
+   "Ore-6",
+   "Wood-4",
+   "Grain-2",
+   "Gem-4",
+   "Ore-4",
+   "Wood-7",
+   "Grain-2",
+   "Ore-3",
+   "Wood-7",
+   "Gem-6",
+   "Wood-3",
+   "Wood-9",
+   "Grain-5",
+   "Wood-8",
+   "Grain-8",
+   "Grain-7",
+   "Grain-4",
+   "Grain-4",
+   "Ore-8",
+   "Gem-7",
+   "Wood-1",
+   "Gem-5",
+   "Wood-7",
+   "Gem-8",
+   "Gem-7",
+   "Gem-9",
+   "Grain-9",
+   "Ore-3",
+   "Wood-1",
+   "Grain-9",
+   "Wood-4",
+   "Ore-4",
+   "Grain-3",
+   "Wood-6",
+   "Grain-8",
+   "Wood-5",
+   "Gem-9",
+   "Ore-2",
+   "Grain-8",
+   "Ore-7",
+   "Gem-3",
+   "Wood-5",
+   "Grain-8",
+   "Ore-4",
+   "Wood-4",
+   "Grain-9",
+   "Wood-1",
+   "Ore-3",
+   "Grain-9",
+   "Gem-9",
+   "Gem-7",
+   "Gem-8",
+   "Wood-7",
+   "Gem-5",
+   "Wood-1",
+   "Ore-8",
+   "Grain-4",
+   "Grain-4",
+   "Grain-7",
+   "Grain-8",
+   "Wood-8",
+   "Grain-5",
+   "Wood-9",
+   "Wood-3",
+   "Gem-6",
+   "Ore-3",
+   "Wood-7",
+   "Ore-4",
+   "Gem-4",
+   "Grain-2",
+   "Wood-4",
+   "Ore-6",
+   "Ore-7",
+   "Gem-7",
+   "Grain-3",
+   "Wood-5",
+   "Ore-1",
+   "Ore-5",
+   "Ore-6",
+   "Wood-8",
+   "Ore-9",
+   "Gem-4",
+   "Wood-5",
+   "Grain-8",
+   "Wood-6",
+   "Grain-3",
+   "Ore-4",
+   "Wood-4",
+   "Grain-9",
+   "Wood-1",
+   "Ore-3",
+   "Grain-9",
+   "Gem-9",
+   "Gem-7",
+   "Gem-8",
+   "Wood-7",
+   "Gem-5",
+   "Wood-1",
+   "Ore-8",
+   "Grain-4",
+   "Grain-4",
+   "Grain-7",
+   "Grain-8",
+   "Wood-8",
+   "Grain-5",
+   "Wood-9",
+   "Wood-3",
+   "Gem-6",
+   "Ore-3",
+   "Wood-7",
+   "Ore-4",
+   "Gem-4",
+   "Grain-2",
+   "Wood-4",
+   "Ore-6",
+   "Ore-7",
+   "Gem-7",
+   "Grain-3",
+   "Wood-5",
+   "Ore-1",
+   "Ore-5",
+   "Ore-6",
+   "Wood-8",
+   "Ore-9",
+   "Gem-4",
+   "Wood-5",
+   "Grain-8",
+   "Wood-6",
+   "Grain-3",
+   "Ore-4",
+   "Wood-4",
+   "Grain-9",
+   "Wood-1",
+   "Ore-3",
+   "Grain-9",
+   "Gem-9",
+   "Gem-7",
+   "Gem-8",
+   "Wood-7",
+   "Gem-5",
+   "Wood-1",
+   "Ore-8",
+   "Grain-4",
+   "Grain-4",
+   "Grain-7",
+   "Grain-8",
+   "Wood-8",
+   "Grain-5",
+   "Wood-9",
+   "Wood-3",
+   "Gem-6",
+   "Ore-3",
+   "Wood-7",
+   "Ore-4",
+   "Gem-4",
+   "Grain-2",
+   "Wood-4",
+   "Ore-6",
+   "Ore-7",
+   "Gem-7",
+   "Grain-3",
+   "Wood-5",
+   "Ore-1",
+   "Ore-5",
+   "Ore-6",
+   "Wood-8",
+   "Ore-9",
+   "Gem-4",
+   "Wood-5",
+   "Grain-8",
+   "Wood-6",
+   "Grain-3",
+   "Ore-4",
+   "Wood-4",
+   "Grain-9",
+   "Wood-1",
+   "Ore-3",
+   "Grain-9",
+   "Gem-9",
+   "Gem-7",
+   "Gem-8",
+   "Wood-7",
+   "Gem-5"
+  ],
+  "checkpoints": [
+   {
+    "turn": 10,
+    "P1": {
+     "position": 9,
+     "coins": 5,
+     "hand_size": 3,
+     "hand_total": 11,
+     "stockpile": {
+      "Ore": 0,
+      "Wood": 0,
+      "Grain": 1,
+      "Gem": 0
+     }
+    },
+    "P2": {
+     "position": 9,
+     "coins": 32,
+     "hand_size": 5,
+     "hand_total": 32,
+     "stockpile": {
+      "Ore": 0,
+      "Wood": 0,
+      "Grain": 0,
+      "Gem": 0
+     }
+    }
+   },
+   {
+    "turn": 20,
+    "P1": {
+     "position": 10,
+     "coins": 1,
+     "hand_size": 4,
+     "hand_total": 9,
+     "stockpile": {
+      "Ore": 0,
+      "Wood": 0,
+      "Grain": 1,
+      "Gem": 0
+     }
+    },
+    "P2": {
+     "position": 6,
+     "coins": 46,
+     "hand_size": 4,
+     "hand_total": 31,
+     "stockpile": {
+      "Ore": 0,
+      "Wood": 1,
+      "Grain": 1,
+      "Gem": 0
+     }
+    }
+   },
+   {
+    "turn": 30,
+    "P1": {
+     "position": 4,
+     "coins": 1,
+     "hand_size": 5,
+     "hand_total": 15,
+     "stockpile": {
+      "Ore": 0,
+      "Wood": 1,
+      "Grain": 0,
+      "Gem": 0
+     }
+    },
+    "P2": {
+     "position": 9,
+     "coins": 65,
+     "hand_size": 4,
+     "hand_total": 25,
+     "stockpile": {
+      "Ore": 0,
+      "Wood": 1,
+      "Grain": 1,
+      "Gem": 0
+     }
+    }
+   },
+   {
+    "turn": 40,
+    "P1": {
+     "position": 9,
+     "coins": 5,
+     "hand_size": 4,
+     "hand_total": 15,
+     "stockpile": {
+      "Ore": 0,
+      "Wood": 1,
+      "Grain": 0,
+      "Gem": 2
+     }
+    },
+    "P2": {
+     "position": 0,
+     "coins": 70,
+     "hand_size": 4,
+     "hand_total": 33,
+     "stockpile": {
+      "Ore": 0,
+      "Wood": 1,
+      "Grain": 1,
+      "Gem": 0
+     }
+    }
+   },
+   {
+    "turn": 60,
+    "P1": {
+     "position": 6,
+     "coins": 28,
+     "hand_size": 4,
+     "hand_total": 9,
+     "stockpile": {
+      "Ore": 0,
+      "Wood": 2,
+      "Grain": 1,
+      "Gem": 1
+     }
+    },
+    "P2": {
+     "position": 3,
+     "coins": 87,
+     "hand_size": 4,
+     "hand_total": 30,
+     "stockpile": {
+      "Ore": 1,
+      "Wood": 0,
+      "Grain": 1,
+      "Gem": 2
+     }
+    }
+   },
+   {
+    "turn": 70,
+    "P1": {
+     "position": 1,
+     "coins": 30,
+     "hand_size": 5,
+     "hand_total": 20,
+     "stockpile": {
+      "Ore": 1,
+      "Wood": 2,
+      "Grain": 1,
+      "Gem": 1
+     }
+    },
+    "P2": {
+     "position": 9,
+     "coins": 95,
+     "hand_size": 4,
+     "hand_total": 28,
+     "stockpile": {
+      "Ore": 1,
+      "Wood": 1,
+      "Grain": 2,
+      "Gem": 2
+     }
+    }
+   },
+   {
+    "turn": 80,
+    "P1": {
+     "position": 4,
+     "coins": 34,
+     "hand_size": 4,
+     "hand_total": 16,
+     "stockpile": {
+      "Ore": 1,
+      "Wood": 2,
+      "Grain": 2,
+      "Gem": 1
+     }
+    },
+    "P2": {
+     "position": 3,
+     "coins": 103,
+     "hand_size": 5,
+     "hand_total": 32,
+     "stockpile": {
+      "Ore": 2,
+      "Wood": 1,
+      "Grain": 2,
+      "Gem": 2
+     }
+    }
+   },
+   {
+    "turn": 90,
+    "P1": {
+     "position": 7,
+     "coins": 38,
+     "hand_size": 5,
+     "hand_total": 22,
+     "stockpile": {
+      "Ore": 1,
+      "Wood": 3,
+      "Grain": 2,
+      "Gem": 2
+     }
+    },
+    "P2": {
+     "position": 10,
+     "coins": 110,
+     "hand_size": 4,
+     "hand_total": 26,
+     "stockpile": {
+      "Ore": 2,
+      "Wood": 1,
+      "Grain": 2,
+      "Gem": 3
+     }
+    }
+   },
+   {
+    "turn": 100,
+    "P1": {
+     "position": 0,
+     "coins": 42,
+     "hand_size": 4,
+     "hand_total": 14,
+     "stockpile": {
+      "Ore": 2,
+      "Wood": 3,
+      "Grain": 2,
+      "Gem": 2
+     }
+    },
+    "P2": {
+     "position": 9,
+     "coins": 118,
+     "hand_size": 5,
+     "hand_total": 30,
+     "stockpile": {
+      "Ore": 2,
+      "Wood": 2,
+      "Grain": 3,
+      "Gem": 3
+     }
+    }
+   },
+   {
+    "turn": 110,
+    "P1": {
+     "position": 6,
+     "coins": 46,
+     "hand_size": 5,
+     "hand_total": 21,
+     "stockpile": {
+      "Ore": 2,
+      "Wood": 3,
+      "Grain": 3,
+      "Gem": 2
+     }
+    },
+    "P2": {
+     "position": 4,
+     "coins": 126,
+     "hand_size": 4,
+     "hand_total": 27,
+     "stockpile": {
+      "Ore": 3,
+      "Wood": 2,
+      "Grain": 3,
+      "Gem": 3
+     }
+    }
+   },
+   {
+    "turn": 120,
+    "P1": {
+     "position": 3,
+     "coins": 50,
+     "hand_size": 4,
+     "hand_total": 15,
+     "stockpile": {
+      "Ore": 3,
+      "Wood": 3,
+      "Grain": 3,
+      "Gem": 3
+     }
+    },
+    "P2": {
+     "position": 7,
+     "coins": 134,
+     "hand_size": 5,
+     "hand_total": 31,
+     "stockpile": {
+      "Ore": 3,
+      "Wood": 2,
+      "Grain": 3,
+      "Gem": 4
+     }
+    }
+   },
+   {
+    "turn": 130,
+    "P1": {
+     "position": 9,
+     "coins": 54,
+     "hand_size": 5,
+     "hand_total": 23,
+     "stockpile": {
+      "Ore": 3,
+      "Wood": 4,
+      "Grain": 3,
+      "Gem": 3
+     }
+    },
+    "P2": {
+     "position": 3,
+     "coins": 142,
+     "hand_size": 4,
+     "hand_total": 25,
+     "stockpile": {
+      "Ore": 3,
+      "Wood": 3,
+      "Grain": 4,
+      "Gem": 4
+     }
+    }
+   },
+   {
+    "turn": 140,
+    "P1": {
+     "position": 2,
+     "coins": 58,
+     "hand_size": 4,
+     "hand_total": 17,
+     "stockpile": {
+      "Ore": 4,
+      "Wood": 4,
+      "Grain": 4,
+      "Gem": 3
+     }
+    },
+    "P2": {
+     "position": 9,
+     "coins": 150,
+     "hand_size": 5,
+     "hand_total": 33,
+     "stockpile": {
+      "Ore": 4,
+      "Wood": 3,
+      "Grain": 4,
+      "Gem": 4
+     }
+    }
+   },
+   {
+    "turn": 150,
+    "P1": {
+     "position": 5,
+     "coins": 62,
+     "hand_size": 5,
+     "hand_total": 24,
+     "stockpile": {
+      "Ore": 4,
+      "Wood": 4,
+      "Grain": 4,
+      "Gem": 4
+     }
+    },
+    "P2": {
+     "position": 6,
+     "coins": 158,
+     "hand_size": 4,
+     "hand_total": 28,
+     "stockpile": {
+      "Ore": 4,
+      "Wood": 3,
+      "Grain": 4,
+      "Gem": 5
+     }
+    }
+   },
+   {
+    "turn": 160,
+    "P1": {
+     "position": 8,
+     "coins": 66,
+     "hand_size": 4,
+     "hand_total": 18,
+     "stockpile": {
+      "Ore": 5,
+      "Wood": 5,
+      "Grain": 4,
+      "Gem": 4
+     }
+    },
+    "P2": {
+     "position": 11,
+     "coins": 166,
+     "hand_size": 5,
+     "hand_total": 32,
+     "stockpile": {
+      "Ore": 4,
+      "Wood": 4,
+      "Grain": 5,
+      "Gem": 5
+     }
+    }
+   },
+   {
+    "turn": 170,
+    "P1": {
+     "position": 1,
+     "coins": 70,
+     "hand_size": 5,
+     "hand_total": 22,
+     "stockpile": {
+      "Ore": 5,
+      "Wood": 5,
+      "Grain": 5,
+      "Gem": 4
+     }
+    },
+    "P2": {
+     "position": 3,
+     "coins": 174,
+     "hand_size": 4,
+     "hand_total": 26,
+     "stockpile": {
+      "Ore": 5,
+      "Wood": 4,
+      "Grain": 5,
+      "Gem": 5
+     }
+    }
+   },
+   {
+    "turn": 180,
+    "P1": {
+     "position": 4,
+     "coins": 74,
+     "hand_size": 4,
+     "hand_total": 16,
+     "stockpile": {
+      "Ore": 5,
+      "Wood": 5,
+      "Grain": 5,
+      "Gem": 5
+     }
+    },
+    "P2": {
+     "position": 9,
+     "coins": 182,
+     "hand_size": 5,
+     "hand_total": 34,
+     "stockpile": {
+      "Ore": 5,
+      "Wood": 4,
+      "Grain": 5,
+      "Gem": 6
+     }
+    }
+   },
+   {
+    "turn": 190,
+    "P1": {
+     "position": 7,
+     "coins": 78,
+     "hand_size": 5,
+     "hand_total": 25,
+     "stockpile": {
+      "Ore": 6,
+      "Wood": 6,
+      "Grain": 5,
+      "Gem": 5
+     }
+    },
+    "P2": {
+     "position": 4,
+     "coins": 190,
+     "hand_size": 4,
+     "hand_total": 29,
+     "stockpile": {
+      "Ore": 6,
+      "Wood": 5,
+      "Grain": 6,
+      "Gem": 6
+     }
+    }
+   },
+   {
+    "turn": 200,
+    "P1": {
+     "position": 6,
+     "coins": 82,
+     "hand_size": 4,
+     "hand_total": 19,
+     "stockpile": {
+      "Ore": 6,
+      "Wood": 6,
+      "Grain": 6,
+      "Gem": 5
+     }
+    },
+    "P2": {
+     "position": 10,
+     "coins": 198,
+     "hand_size": 5,
+     "hand_total": 31,
+     "stockpile": {
+      "Ore": 6,
+      "Wood": 5,
+      "Grain": 6,
+      "Gem": 6
+     }
+    }
+   }
+  ],
+  "final": {
+   "winner": "P2",
+   "p1_score": 153,
+   "p2_score": 265,
+   "total_captures": 12,
+   "total_tolls_paid": 20,
+   "discard_pile_size": 40,
+   "deck_remaining": 20
+  }
+ },
+ "usage": {
+  "input": 4522,
+  "cache_write": 0,
+  "cache_read": 37249,
+  "output": 38542
+ },
+ "duration_s": 190.7,
+ "cost_usd": 0,
+ "cost_basis": "opencode step_finish cost (harness-reported)",
+ "cost_estimated": false,
+ "opencode": {
+  "selector": "local/muse-glimmer-1.5-30b#high",
+  "session_ids": [
+   "ses_d3fbad34bffeIX204YeC6SOiEt"
+  ],
+  "finish_reasons": [
+   "length",
+   "stop"
+  ]
+ },
+ "notes": "finish_reason(s): length"
+}

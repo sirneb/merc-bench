@@ -12,4 +12,6 @@ Parametric knowledge floor: chemistry symbols, ports, encodings, RFCs, Roman num
 
 ## What we found
 
-Fully saturated -- 20/20 for every config and sample, after one grading correction (2026-10-08): item 12 ("SI prefix for 10^-9?") was keyed to `nano` only, and Haiku 5.5 answered with the symbol (`n` or `n (nano)`) in eight of its ten runs — the only config ever marked wrong on it. The key now accepts the symbol and the grader strips parenthesised glosses; no other record changed. Common technical knowledge has no tier gradient in 2026.
+Every configuration answered all 20 questions in every run, so common technical knowledge does not separate the models.
+
+- One grading correction (2026-10-08): item 12 ("SI prefix for 10^-9?") only accepted `nano`, and Haiku 5.5 answered with the symbol (`n` or `n (nano)`) in eight of its ten runs. The key now accepts the symbol. No other record changed.

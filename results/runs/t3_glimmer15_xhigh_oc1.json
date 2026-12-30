@@ -1,0 +1,57 @@
+{
+ "task": "T3",
+ "model": "local/muse-glimmer-1.5-30b",
+ "family": "glimmer15",
+ "effort": "xhigh",
+ "sample": "oc1",
+ "harness": "opencode",
+ "date": "2026-12-29",
+ "answer": {
+  "answers": [
+   {
+    "id": 1,
+    "value": "2965.25"
+   },
+   {
+    "id": 2,
+    "value": "64"
+   },
+   {
+    "id": 3,
+    "value": "#0168"
+   },
+   {
+    "id": 4,
+    "value": "899.37"
+   },
+   {
+    "id": 5,
+    "value": "payroll"
+   },
+   {
+    "id": 6,
+    "value": "87"
+   }
+  ]
+ },
+ "usage": {
+  "input": 32903,
+  "cache_write": 0,
+  "cache_read": 0,
+  "output": 24823
+ },
+ "duration_s": 122.2,
+ "cost_usd": 0,
+ "cost_basis": "opencode step_finish cost (harness-reported)",
+ "cost_estimated": false,
+ "opencode": {
+  "selector": "local/muse-glimmer-1.5-30b#xhigh",
+  "session_ids": [
+   "ses_d3cbf15c2ffeO2nnMfM6RTrqUg"
+  ],
+  "finish_reasons": [
+   "stop"
+  ]
+ },
+ "notes": ""
+}

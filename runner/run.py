@@ -66,6 +66,17 @@ DEFAULT_PRICES = {  # $/MTok: input, cache_write (5-minute cache), cache_read, o
     "opus56": (4.0, 5.0, 0.2, 20.0),
     "sonnet56": (2.0, 2.5, 0.1, 10.0),
 }
+# Models that were run locally, so nothing was paid per token. This is what a
+# hosted provider would charge for the same tokens ($/MTok). It is kept out of
+# DEFAULT_PRICES so that it never reaches cost_usd: the aggregator writes it to a
+# field of its own, hosted_cost_usd.
+HOSTED_PRICES = {
+    # The model's headline price on OpenRouter; four of its six main providers charge
+    # exactly this, the cheapest (io.net) $0.26/$1.08. Cache reads $0.04.
+    "glimmer15": {"input": 0.30, "cache_read": 0.04, "output": 1.20,
+                  "source": "OpenRouter list price (openrouter.ai/meta/muse-glimmer-1.5)",
+                  "checked": "2026-12-29"},
+}
 # `claude -p` writes 1-hour caches, billed at 2x input rather than the 5-minute
 # 1.25x above. Verified for every family against the CLI's own costUSD.
 CACHE_WRITE_MULT = {"api": 1.25, "claude-code": 2.0}
@@ -310,6 +321,18 @@ def cost_usd(usage, family, harness="api"):
     cw = p[0] * CACHE_WRITE_MULT.get(harness, 1.25)
     return round((usage["input"] * p[0] + usage["cache_write"] * cw
                   + usage["cache_read"] * p[2] + usage["output"] * p[3]) / 1e6, 4)
+
+
+def hosted_cost_usd(usage, family):
+    """What a locally run model's tokens would cost at its hosted price: a
+    derived equivalent, not money spent. None for every other model. Hosted
+    providers do not charge for cache writes, so those count as plain input."""
+    if not usage or family not in HOSTED_PRICES:
+        return None
+    p = HOSTED_PRICES[family]
+    return round(((usage["input"] + usage["cache_write"]) * p["input"]
+                  + usage["cache_read"] * p["cache_read"]
+                  + usage["output"] * p["output"]) / 1e6, 6)
 
 
 def main():

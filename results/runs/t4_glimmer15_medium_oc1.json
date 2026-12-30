@@ -1,0 +1,32 @@
+{
+ "task": "T4",
+ "model": "local/muse-glimmer-1.5-30b",
+ "family": "glimmer15",
+ "effort": "medium",
+ "sample": "oc1",
+ "harness": "opencode",
+ "date": "2026-12-29",
+ "answer": {
+  "text": "Meanwhile database caching stores recent query results in fast memory; rather than forcing disks to repeat slow work every time. This cache speeds common reads while keeping writes simple, and most apps gain big wins without changing logic much today.\n\nHowever caching brings risks: stale data can mislead users when underlying rows change but cached copies linger. Teams must choose timeouts, invalidation rules, and size limits carefully; a good cache policy balances speed against accuracy during peak traffic, while poor choices cause thrash, memory pressure, and hidden bugs that hurt trust and hurt performance badly.\n\nAlong this path, many firms build layers for static pages, hot rows, and tiny lookups. A sharp plan cuts cost but asks tough talks with owners, coders, and ops. All must match on limits, risk, and who fixes faults fast.\n\nFinally pick tools that fit your load; test hits and misses under real pressure, watch memory growth, fix leaks, done."
+ },
+ "usage": {
+  "input": 1093,
+  "cache_write": 0,
+  "cache_read": 0,
+  "output": 1751
+ },
+ "duration_s": 9.7,
+ "cost_usd": 0,
+ "cost_basis": "opencode step_finish cost (harness-reported)",
+ "cost_estimated": false,
+ "opencode": {
+  "selector": "local/muse-glimmer-1.5-30b#medium",
+  "session_ids": [
+   "ses_d3cc50afeffeZmqSggMVOxq4Nv"
+  ],
+  "finish_reasons": [
+   "stop"
+  ]
+ },
+ "notes": ""
+}

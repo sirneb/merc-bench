@@ -1,0 +1,32 @@
+{
+ "task": "T4",
+ "model": "local/muse-glimmer-1.5-30b",
+ "family": "glimmer15",
+ "effort": "high",
+ "sample": "oc2",
+ "harness": "opencode",
+ "date": "2026-12-29",
+ "answer": {
+  "text": "Meanwhile database caching stores frequent query results in fast memory so later requests skip slow disk reads and return answers almost instantly; this simple trick cuts latency, lowers load on primary servers, and keeps applications responsive during busy traffic spikes.\n\nHowever caching is not magic; stale data can mislead users, memory costs money, and poorly tuned rules waste space on rarely used rows, so teams must choose what to store, when to refresh it, and how long entries may live before invalidation keeps the cache fresh without constant rebuilding while still serving quick accurate responses.\n\nAlong a good plan, put only hot rows in fast RAM, so apps grab info quickly and waits fall by a lot; but fill RAM with big cold rows and stuff slows down, so mark hot stuff, drop old stuff fast, and guard cache with smart, small tags for fast lookups.\n\nFinally a tuned cache brings speed and confidence to systems, so build it carefully and keep improving it until done."
+ },
+ "usage": {
+  "input": 1097,
+  "cache_write": 0,
+  "cache_read": 0,
+  "output": 4361
+ },
+ "duration_s": 20.3,
+ "cost_usd": 0,
+ "cost_basis": "opencode step_finish cost (harness-reported)",
+ "cost_estimated": false,
+ "opencode": {
+  "selector": "local/muse-glimmer-1.5-30b#high",
+  "session_ids": [
+   "ses_d3ca296fbffekzhZKviIGs9yP9"
+  ],
+  "finish_reasons": [
+   "stop"
+  ]
+ },
+ "notes": ""
+}

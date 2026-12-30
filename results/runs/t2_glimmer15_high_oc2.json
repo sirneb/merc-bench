@@ -1,0 +1,65 @@
+{
+ "task": "T2",
+ "model": "local/muse-glimmer-1.5-30b",
+ "family": "glimmer15",
+ "effort": "high",
+ "sample": "oc2",
+ "harness": "opencode",
+ "date": "2026-12-29",
+ "answer": {
+  "answers": [
+   {
+    "id": 1,
+    "stdout": "[1]\n[1, 2]\n[3]\n"
+   },
+   {
+    "id": 2,
+    "stdout": "[2, 2, 2]\n2\n"
+   },
+   {
+    "id": 3,
+    "stdout": "True False True\n"
+   },
+   {
+    "id": 4,
+    "stdout": "[[7, 0], [7, 0]]\n[7, 0] True\n"
+   },
+   {
+    "id": 5,
+    "stdout": "-4 1 -4 -1\n"
+   },
+   {
+    "id": 6,
+    "stdout": "{1: 'c'} 1\n"
+   },
+   {
+    "id": 7,
+    "stdout": "2\n"
+   },
+   {
+    "id": 8,
+    "stdout": "True\n[]\n"
+   }
+  ]
+ },
+ "usage": {
+  "input": 1250,
+  "cache_write": 0,
+  "cache_read": 0,
+  "output": 1766
+ },
+ "duration_s": 9.1,
+ "cost_usd": 0,
+ "cost_basis": "opencode step_finish cost (harness-reported)",
+ "cost_estimated": false,
+ "opencode": {
+  "selector": "local/muse-glimmer-1.5-30b#high",
+  "session_ids": [
+   "ses_d3ca40ec3ffeVwaZHYW6cJORqk"
+  ],
+  "finish_reasons": [
+   "stop"
+  ]
+ },
+ "notes": ""
+}

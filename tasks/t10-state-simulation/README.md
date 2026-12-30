@@ -12,4 +12,6 @@ Sustained state tracking with conflict rules (walls, collisions, capacity, no-op
 
 ## What we found
 
-Saturated for every config on exact state (two mid-effort samples dropped robot cells). Short-horizon state tracking is solved.
+Every run of every configuration scored 7/7.
+
+- Tracking state over 30 steps is solved. The long simulations (T13-T15) show where it stops being easy.
